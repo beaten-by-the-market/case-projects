@@ -32,13 +32,14 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _common import read_json, write_json  # noqa: E402
+from _common import AS_OF, read_json, write_json  # noqa: E402
 import s09a_dividend_excerpt as X  # noqa: E402
 import s09c_dividend_build as C  # noqa: E402
+from s09n_carry_over import carried_codes  # noqa: E402
 
 SFX = "kosdaq"
 BY = "Claude(kospi-charter-9c) 서식 판정"
-AT = "2026-11-16"
+AT = AS_OF.isoformat()
 SM = re.compile(r"소\s*멸\s*시\s*효|消\s*滅\s*時\s*效")
 TAEK = re.compile(r"권리를행사할주주로하거나(?:이사회|이사회의)")
 C354 = re.compile(r"배당을받을자[^.。②③④⑤]{0,80}?정하기위하여[^.。②③④⑤]{0,15}?이사회|이사회[^.。②③④⑤]{0,80}?배당을받을자")
@@ -123,11 +124,13 @@ def main():
     old = read_json(P["review"]) if P["review"].exists() else {}
     out = {k: v for k, v in old.items() if not str(v.get("by", "")).startswith((BY, BY_NOTE))}    # 사람이 따로 적은 것은 둔다
     cnt = Counter()
+    carried = carried_codes(SFX)
     for r in rows:
         code, llm = r["stock_code"], r["llm_tag"]
         if not llm or code in out:
             continue
-        if code in CASES:
+        if code in CASES and (carried is None or code in carried):
+            # 개별 판정은 그 해 정관 원문을 보고 정한 것 — 다음 해에는 정관 조항을 이어받은 회사(s09n carry)에만 쓴다
             tag, kind, why = CASES[code]
         else:
             tag, kind = decide(classify(ex[code]["excerpt"]), llm)

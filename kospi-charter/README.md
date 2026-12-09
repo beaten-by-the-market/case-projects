@@ -121,7 +121,7 @@ cp .env.example .env                     # DART_API_KEY 넣기
 | 3 | `scripts/s03_dart_main.py` | `rcept_no_new` + 첨부문서 목록 (`--prewarm` 은 s02 없이 화면 캐시만 미리) | DART 웹 |
 | 4 | `scripts/s04_charter.py` | 정관 원문 내려받기·정리 (`--limit N` 파일럿) | DART 웹 |
 | 4b | `scripts/s04b_charter_ocr.py` | 스캔 정관 글자 인식 → `charter_ocr.txt` (Windows 전용, 네트워크 없음) | Windows OCR |
-| 4d | `scripts/s04d_charter_llm_ocr.py` | 스캔 쪽 전부를 Claude Opus 5.5 로 전사 (Batches API · `.env` 의 `ANTHROPIC_API_KEY`, 비용 발생) | Anthropic API |
+| 4d | `scripts/s04d_charter_llm_ocr.py` | 스캔 쪽 전부를 Claude Opus 5.5 로 전사 — `pack` → 서브에이전트(`data/interim/s04d_agent/지시.md`) → `ingest`. 이미 전사한 쪽과 이미지가 같으면 이어받음. 처음(2026-11-16)은 Batches API(`--allow-api`) | 서브에이전트 |
 | 4c | `scripts/s04c_charter_pdf.py` | PDF 로 첨부된 정관 → PDF 받기·글자 뽑기 → `charter_pdf.txt` | DART 웹 |
 | 5 | `scripts/s05_agm_list.py` | 주주총회소집공고 최종본 목록 · 행별 기간 | OpenDART |
 | 6 | `scripts/s06_agm_xml.py` | 소집공고 XML 저장 → 정관의 변경 절 txt | OpenDART |
@@ -131,10 +131,10 @@ cp .env.example .env                     # DART_API_KEY 넣기
 | 2d | `scripts/s02d_kind_settle_month.py` | 지금 결산월 (KIND 상장법인목록, 코스피·코스닥) → 배당기준일 탭 결산월 비교 | KIND |
 | 2e | `scripts/s02e_check_group.py` | 확인그룹 · 상장공시시스템 신고 — 사용자가 준 코스피 종목별 엑셀(확인자 이름을 뺀 사본 `source/유가증권시장_확인그룹v2_이름제외.xlsx`)의 그룹 번호와 신고(Y·N·미입력)·신고 배당기준일, 코스닥은 상장공시시스템 배당기준일 현황(회사 담당자 칸을 뺀 사본 `source/코스닥_배당기준일_2026_담당자제외.xlsx`)의 '배당기준일조건' · '배당기준일' → 웹페이지 '확인그룹' 필터, 배당기준일 탭 '신고' 칸·'신고 대조' 필터 | 엑셀 |
 | 3k·4k | `scripts/s03k_kosdaq_main.py` · `s04k_kosdaq_charter.py` | 코스닥 — 첨부문서 목록 · 정관 원문 | DART 웹 |
-| 4ck·4bk·4dk | `scripts/s04ck_kosdaq_pdf.py` · `s04bk_kosdaq_ocr.py` · `s04dk_kosdaq_llm.py` | 코스닥 — PDF 정관 · Windows OCR · Opus 전사(비용 발생) | DART 웹 · Windows OCR · Anthropic API |
+| 4ck·4bk·4dk | `scripts/s04ck_kosdaq_pdf.py` · `s04bk_kosdaq_ocr.py` · `s04dk_kosdaq_llm.py` | 코스닥 — PDF 정관 · Windows OCR · 전사(`pack`·`ingest`, 4d 와 같음) | DART 웹 · Windows OCR · 서브에이전트 |
 | 5k·6k | `scripts/s05k_kosdaq_agm_list.py` · `s06k_kosdaq_agm_xml.py` | 코스닥 — 소집공고 목록 · XML·정관의 변경 절 | OpenDART |
 | 7k | `scripts/s07k_kosdaq_build.py` | 코스닥 결과물 `data/final/kosdaq_*` (그 뒤 8 을 다시) | — |
-| 4e | `scripts/s04e_absent_charter.py` `plan` · `fetch` · `ocr` · `llm pages`/`organize` · `agm` | 사업보고서 없는 회사 — 근거문서 고르기 · 정관 받기 · OCR · 전사 목록(API 없이, 전사는 세션 에이전트) · 소집공고 | DART 웹 · KIND · 홈페이지 · OpenDART |
+| 4e | `scripts/s04e_absent_charter.py` `plan` · `fetch` · `ocr` · `llm pack`/`ingest`/`organize` · `agm` | 사업보고서 없는 회사 — 근거문서 고르기 · 정관 받기 · OCR · 전사(4d 와 같은 단계) · 소집공고 | DART 웹 · KIND · 홈페이지 · OpenDART |
 | 7e | `scripts/s07e_absent_build.py` | 사업보고서 없는 회사 결과물 `data/final/absent_charter.*` (그 뒤 8 을 다시) | — |
 | 9a | `scripts/s09a_dividend_excerpt.py` | 정관에서 배당기준일 관련 대목만 발췌 (한글·한자 키워드 앵커 + 참조 조문) | — |
 | 9b | `scripts/s09b_dividend_tag_llm.py` | 발췌를 Claude Opus 5.5 로 판별 → 태그 (`pilot`·`submit`·`collect` · Batches API, 비용 발생 — 코스닥은 `pack`·`ingest` 로 서브에이전트가 판별) | Anthropic API / 서브에이전트 |
@@ -146,6 +146,7 @@ cp .env.example .env                     # DART_API_KEY 넣기
 | 9c | `scripts/s09c_dividend_build.py` | 인용 대조·독립 규칙 판별·재검토(Claude 원문 대조, `s09_review.json`) 반영 · 지금 태그(`tag_current`)·근거 종류 → `charter_dividend_record_date` (`--queue` 검토 목록) | — |
 | 9g | `scripts/s09g_dividend_evidence.py` | 근거 조항(조 단위) · 스캔 쪽을 OCR 로 다시 읽어 해당 부분만 잘라 `site/evidence/` · 소집공고 대비표 행 | Windows OCR |
 | 10 | `scripts/s10_dividend_site.py` | 웹페이지 배당기준일 탭 3개의 데이터 `site/dividend.js` (s08·data.js 와 따로) | — |
+| 9n | `scripts/s09n_carry_over.py` `archive` · `reset` · `carry` · `compare` | **다음 해 다시 돌릴 때** — 작년 판 보관(`data/prev_year/`) · 해마다 새로 만드는 중간 파일 정리 · 결산배당 기준일 조항(발췌)이 작년과 같은 회사는 판별·재검토 이어받기(s09a 뒤) · 작년↔올해 `tag_current` 비교 `data/final/dividend_yoy.*`. 절차는 docs/01 '다음 해 다시 돌리기' | — |
 
 * 2026-11-17부터 Claude API 는 쓰지 않는다. 9b·9d·9i 판별과 스캔 쪽 전사는 `pack` → 서브에이전트 → `ingest` 로 한다. 사업보고서 없는 상장회사 52사는 9a~9g 에 `--sfx absent` 로 같은 단계를 탄다.
 

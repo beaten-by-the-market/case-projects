@@ -76,7 +76,7 @@ ORIGIN = INTERIM / "s09k_origin.json"
 PREV = INTERIM / "s09k_prev.json"   # blank 이 함께 기록: 글로 찾은 절 (s06 text_fallback) — s10d '다른 항목에 기재' 유형
 REVIEWED = INTERIM / "s09k_reviewed.json"        # '읽음'이 아닌 행을 원문으로 확인한 결과 (판정 바꿀 필요 없음)
 GAP = 0.8
-WINDOWS = [(date(2026, 7, 1), date(2026, 9, 30)), (date(2026, 10, 1), AS_OF)]
+WINDOWS = [(date(AS_OF.year, 7, 1), date(AS_OF.year, 9, 30)), (date(AS_OF.year, 10, 1), AS_OF)]   # 그해 반기보고서 (3개월 구간)
 DIV = re.compile(r"이\s*익\s*배\s*당|배\s*당|기\s*준\s*일|주\s*주\s*명\s*부")
 
 

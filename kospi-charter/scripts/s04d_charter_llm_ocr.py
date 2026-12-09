@@ -20,12 +20,22 @@
                    PDF 정관: charter_pdf.txt 틀 그대로, '[쪽 N · OCR]' 쪽만 Opus 전사로 바꾸고 '[쪽 N · Opus]' 로 표시
   llm_ocr.json     모델·배치 ID·쪽별 {file, sha256, input/output 토큰, stop_reason, chars}·합계·실패
 
-사용법
-  python -X utf8 scripts/s04d_charter_llm_ocr.py pilot --n 3   # 동기 호출로 몇 장 시험, 토큰·예상 비용
-  python -X utf8 scripts/s04d_charter_llm_ocr.py submit        # 결과 없는 쪽 전부 배치로 보냄
-  python -X utf8 scripts/s04d_charter_llm_ocr.py status        # 배치 진행 상황
-  python -X utf8 scripts/s04d_charter_llm_ocr.py collect       # 끝난 배치 결과 받기 → 문서별 정리
-키: .env 의 ANTHROPIC_API_KEY (git 제외)
+사용법 — 2026-11-17 부터 Claude API 를 쓰지 않는다(사용자 지시). 세션 안 서브에이전트가 같은 지시문으로 전사한다.
+  python -X utf8 scripts/s04d_charter_llm_ocr.py pack          # 결과 없는 쪽 → 이어받기 · JPEG · 묶음(packets.json) · 지시.md
+      (서브에이전트: data/interim/s04d_agent/지시.md + 묶음 번호 → out/{id}.txt)
+  python -X utf8 scripts/s04d_charter_llm_ocr.py ingest        # out/ → results.jsonl → 문서별 정리(organize)
+  python -X utf8 scripts/s04d_charter_llm_ocr.py organize      # results.jsonl → charter_llm.txt 만 다시
+
+  pack 의 요청 ID: 이미 있는 쪽(같은 폴더·파일·쪽, 같은 해시)은 그 ID(p00001 … 또는 a…)를 그대로 쓰고, 새 쪽은
+  'a' + md5(폴더|파일|쪽|해시) 12자리 — 폴더 순서로 매기는 p00001 … 은 문서가 더해지면 밀리기 때문이다(s04e 와 같다).
+  이어받기: 쪽 해시(이미지 sha256 · PDF 파일 sha256 + 쪽 번호)가 이미 전사한 쪽과 같으면 그 글을 복사한다
+  (source = 'carried:{옛 ID}'). 다음 해 사업보고서에 같은 스캔을 다시 붙인 정관은 전사하지 않는다(01 '다음 해 다시 돌리기').
+
+  API 로 돌리던 명령(옛 기록 — --allow-api 를 줘야 돈다)
+  python -X utf8 scripts/s04d_charter_llm_ocr.py pilot --n 3 --allow-api   # 동기 호출로 몇 장 시험, 토큰·예상 비용
+  python -X utf8 scripts/s04d_charter_llm_ocr.py submit --allow-api        # 결과 없는 쪽 전부 배치로 보냄
+  python -X utf8 scripts/s04d_charter_llm_ocr.py status | collect --allow-api
+  키: .env 의 ANTHROPIC_API_KEY (git 제외)
 """
 import argparse
 import base64
@@ -53,6 +63,8 @@ PAGES_F = INTERIM / "s04d_pages.json"
 BATCHES_F = INTERIM / "s04d_batches.json"
 RESULTS_F = LLM / "results.jsonl"            # custom_id 별 마지막 결과 (덧붙여 쓰고 읽을 때 마지막 것을 씀)
 INDEX_F = INTERIM / "s04d_llm.json"
+AGENT_DIR = INTERIM / "s04d_agent"           # pack → 서브에이전트 → ingest (gitignore)
+PER_PACKET = 40                              # 묶음 하나의 쪽 수 (서브에이전트 하나가 맡는 양)
 
 SYSTEM = "너는 문서 전사기다. 이미지에 보이는 글자를 그대로 옮겨 적고, 그 밖의 말은 하지 않는다."
 PROMPT = """이 이미지는 한국 상장회사 정관(Articles of Incorporation)의 한 쪽을 스캔한 것이다. 보이는 글자를 빠짐없이 그대로 옮겨 적어라.
@@ -296,6 +308,8 @@ def organize():
     index = {}
     for folder, items in sorted(by_doc.items()):
         d = ROOT / folder
+        if not (d / "meta.json").exists():           # pack 은 지운 문서의 쪽도 이어받기 색인으로 남긴다 — 정리는 건너뛴다
+            continue
         recs = {cid: res.get(cid) for cid, _ in items}
         if not any(r and r.get("ok") for r in recs.values()):
             continue
@@ -371,11 +385,172 @@ def organize():
           f" · 누적 토큰 입력 {tin:,} · 출력 {tout:,}")
 
 
-if __name__ == "__main__":
+# ── API 대신 서브에이전트 (pack → 에이전트 → ingest) ──────────────────────────────────────────────
+_FILE_SHA: dict[Path, str] = {}
+
+
+def page_hash(it: dict) -> str | None:
+    """쪽 해시 — 이미지는 받은 파일의 sha256(meta.json 과 같은 값), PDF 쪽은 PDF 파일 sha256 + ':p쪽'. 파일이 없으면 None."""
+    if it["kind"] == "img" and it.get("sha256"):
+        return it["sha256"]
+    f = ROOT / it["folder"] / it["file"]
+    if not f.exists():
+        return None
+    if f not in _FILE_SHA:
+        _FILE_SHA[f] = hashlib.sha256(f.read_bytes()).hexdigest()
+    return _FILE_SHA[f] + (f":p{it['page']}" if it["kind"] == "pdf" else "")
+
+
+def stable_cid(it: dict, h: str | None) -> str:
+    return "a" + hashlib.md5(f"{it['folder']}|{it['file']}|{it.get('page') or ''}|{h or ''}".encode()).hexdigest()[:12]
+
+
+AGENT_GUIDE = """# 서브에이전트 지시: 스캔 정관 쪽 전사 (s04d — Claude API 대신)
+
+너는 문서 전사기다. 이미지에 보이는 글자를 그대로 옮겨 적고, 그 밖의 말은 하지 않는다.
+Read·Write 도구만 쓴다. 스크립트·셸 명령을 돌리지 않고, 웹을 보지 않으며, 다른 파일을 고치지 않는다.
+
+## 할 일
+1. `{packets}` 에서 너를 부른 메시지의 묶음 번호(o001 …)에 든 쪽 목록을 읽는다(그 묶음만).
+2. 쪽마다 차례로:
+   a. 출력 `{out}/{{id}}.txt` 가 이미 있으면 건너뛴다.
+   b. `image` 경로의 그림을 Read 로 연다.
+   c. 아래 '전사 지시'대로 옮겨 적는다.
+   d. 바로 Write 로 `{out}/{{id}}.txt` 에 전사한 본문만 쓴다(JSON·코드블록 표시 없이, 글 그대로).
+      그림을 열 수 없으면 `{out}/{{id}}.err.txt` 에 이유 한 줄을 쓴다.
+3. 마지막 답: 쪽마다 한 줄 `{{id}} {{folder 의 마지막 두 단계}} {{file}} {{글자 수}}자`. 그 밖의 말은 쓰지 않는다.
+
+## 전사 지시 (s04d PROMPT 와 같다)
+{prompt}
+"""
+
+
+def cmd_pack(per_packet: int = PER_PACKET) -> None:
+    """결과 없는 쪽을 서브에이전트 묶음으로 — API 호출 없음. 해시가 같은 쪽은 전사를 이어받는다."""
+    built = build_pages()
+    pages = read_json(PAGES_F) if PAGES_F.exists() else {}
+    for it in pages.values():                         # 옛 항목(PDF 쪽)에 해시 채우기 — 파일이 남아 있을 때만
+        if not it.get("hash"):
+            h = page_hash(it)
+            if h:
+                it["hash"] = h
+    by_key = {(it["folder"], it["file"], it.get("page"), it.get("hash")): cid for cid, it in pages.items()}
+    live = set()
+    for it in built.values():
+        h = page_hash(it)
+        k = (it["folder"], it["file"], it.get("page"), h)
+        cid = by_key.get(k)
+        if cid is None:
+            cid = stable_cid(it, h)
+            while cid in pages:                       # 같은 자리 · 다른 해시가 또 생긴 경우
+                cid = stable_cid(dict(it, file=it["file"] + "#"), cid)
+            pages[cid] = dict(it, hash=h) if h else dict(it)
+            by_key[k] = cid
+        live.add(cid)
+    live_folders = {pages[c]["folder"] for c in live}
+    for cid in [c for c, it in pages.items() if c not in live and it["folder"] in live_folders]:
+        del pages[cid]                                 # 같은 폴더에서 바뀐 쪽의 옛 항목 (지운 문서의 쪽은 이어받기 색인으로 남긴다)
+    write_json(PAGES_F, pages)
+    res = load_results()
+    done = {c for c, r in res.items() if r.get("ok")}
+    have = {}                                          # 해시 → (ID, 결과) — 이미 전사한 쪽
+    for cid, it in pages.items():
+        if cid in done and it.get("hash"):
+            have.setdefault(it["hash"], (cid, res[cid]))
+    carried = 0
+    for cid in sorted(live - done):
+        h = pages[cid].get("hash")
+        if h in have:
+            old, r = have[h]
+            append_result({**r, "custom_id": cid, "source": f"carried:{old}", "at": now_iso()})
+            done.add(cid)
+            carried += 1
+    # 다른 단계가 전사해 둔 문서(s09f 전년도 정관 — charter_llm.txt 는 있는데 이 결과에는 그 문서 쪽이 하나도 없음)는 건너뛴다
+    by_folder: dict[str, set] = {}
+    for cid in live:
+        by_folder.setdefault(pages[cid]["folder"], set()).add(cid)
+    elsewhere = {f for f, cs in by_folder.items() if not (cs & done) and (ROOT / f / "charter_llm.txt").exists()}
+    if elsewhere:
+        print(f"다른 단계가 전사한 문서 {len(elsewhere)}개는 건너뜀: {sorted(elsewhere)[:5]}")
+    todo = []
+    for cid in sorted((c for c in live - done if pages[c]["folder"] not in elsewhere),
+                      key=lambda c: (pages[c]["folder"], pages[c]["file"], pages[c].get("page") or 0)):
+        it = pages[cid]
+        prepared_jpeg(cid, it)                         # 로컬에서 줄인 JPEG 만 만든다
+        todo.append({"id": cid, "image": str((LLM / "img" / f"{cid}.jpg").resolve()).replace("\\", "/"),
+                     "folder": it["folder"], "file": it["file"], "page": it.get("page")})
+    out = AGENT_DIR / "out"
+    out.mkdir(parents=True, exist_ok=True)
+    packets = {f"o{i // per_packet + 1:03d}": todo[i:i + per_packet] for i in range(0, len(todo), per_packet)}
+    pf = AGENT_DIR / "packets.json"
+    write_json(pf, {"built_at": now_iso(), "prompt_sha256": hashlib.sha256((SYSTEM + PROMPT).encode()).hexdigest()[:16],
+                    "results_jsonl": RESULTS_F.relative_to(ROOT).as_posix(), "packets": packets})
+    posix = lambda p: str(p.resolve()).replace("\\", "/")  # noqa: E731
+    (AGENT_DIR / "지시.md").write_text(AGENT_GUIDE.format(packets=posix(pf), out=posix(out), prompt=PROMPT), encoding="utf-8")
+    print(f"쪽 {len(live):,} · 끝남 {len(live & done) - carried:,} · 이어받음 {carried:,} · 전사할 쪽 {len(todo):,} "
+          f"→ {len(packets)}묶음 · {AGENT_DIR.relative_to(ROOT).as_posix()}")
+
+
+def cmd_ingest(force: bool = False) -> None:
+    """서브에이전트 출력(out/{id}.txt · .err.txt, 옛 형식 .json)을 results.jsonl 에 넣고 문서별로 정리한다."""
+    man = read_json(AGENT_DIR / "packets.json")
+    if man.get("prompt_sha256") != hashlib.sha256((SYSTEM + PROMPT).encode()).hexdigest()[:16]:
+        print("주의: pack 뒤 전사 지시(PROMPT)가 바뀌었습니다")
+    res = load_results()
+    out = AGENT_DIR / "out"
+    n = bad = 0
+    missing: dict[str, int] = {}
+    for pid, items in man["packets"].items():
+        for it in items:
+            cid = it["id"]
+            if res.get(cid, {}).get("ok") and not force:
+                continue
+            txt, err, js = out / f"{cid}.txt", out / f"{cid}.err.txt", out / f"{cid}.json"
+            base = {"custom_id": cid, "stop_reason": "end_turn", "input_tokens": None, "output_tokens": None,
+                    "source": f"agent:{pid}", "runner": "claude-code-subagent", "at": now_iso()}
+            if txt.exists():
+                text = txt.read_text(encoding="utf-8").strip()
+                append_result({**base, "ok": bool(text), "text": text, **({} if text else {"error": "빈 출력"})})
+            elif js.exists():
+                try:
+                    o = json.loads(js.read_text(encoding="utf-8"))
+                    append_result({**base, "ok": bool(o.get("ok")) and bool(o.get("text")), "text": o.get("text") or "",
+                                   **({"error": o["error"]} if o.get("error") else {})})
+                except json.JSONDecodeError as e:
+                    print(f"  {pid}:{cid} json {e}")
+                    bad += 1
+                    continue
+            elif err.exists():
+                append_result({**base, "ok": False, "text": "", "stop_reason": "agent_error",
+                               "error": err.read_text(encoding="utf-8").strip()[:300]})
+                bad += 1
+                continue
+            else:
+                missing[pid] = missing.get(pid, 0) + 1
+                continue
+            n += 1
+    print(f"넣음 {n:,} · 실패 {bad} · 아직 없음 {sum(missing.values())} {missing if missing else ''}")
+    organize()
+
+
+API_CMDS = ("pilot", "submit", "status", "collect")
+
+
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["pilot", "submit", "status", "collect", "organize"])
+    ap.add_argument("cmd", choices=["pack", "ingest", "organize", *API_CMDS])
     ap.add_argument("--n", type=int, default=3)
     ap.add_argument("--ids", nargs="*", default=[])
-    a = ap.parse_args()
-    {"pilot": lambda: cmd_pilot(a.n, a.ids), "submit": cmd_submit, "status": cmd_status,
-     "collect": cmd_collect, "organize": organize}[a.cmd]()
+    ap.add_argument("--per-packet", type=int, default=PER_PACKET, help="pack: 묶음 하나의 쪽 수")
+    ap.add_argument("--force", action="store_true", help="ingest: 이미 결과가 있어도 다시 넣음")
+    ap.add_argument("--allow-api", action="store_true", help="API 명령(pilot·submit·status·collect)을 돌린다 — 2026-11-17 부터 쓰지 않음")
+    a = ap.parse_args(argv)
+    if a.cmd in API_CMDS and not a.allow_api:
+        raise SystemExit("Claude API 는 쓰지 않는다(사용자 지시 2026-11-17) — pack · ingest · organize 를 쓴다")
+    {"pack": lambda: cmd_pack(a.per_packet), "ingest": lambda: cmd_ingest(a.force), "organize": organize,
+     "pilot": lambda: cmd_pilot(a.n, a.ids), "submit": cmd_submit, "status": cmd_status,
+     "collect": cmd_collect}[a.cmd]()
+
+
+if __name__ == "__main__":
+    main()

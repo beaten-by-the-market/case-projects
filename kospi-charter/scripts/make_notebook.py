@@ -162,15 +162,16 @@ s04c_charter_pdf.main()
 pdfi = C.read_json(C.INTERIM / "s04c_pdf.json")
 print("PDF 정관", len(pdfi), "· 쪽", sum(v["pages"] for v in pdfi.values()), "(글자 인식", sum(v["ocr_pages"] for v in pdfi.values()), ") · 글자", sum(v["total_chars"] for v in pdfi.values()))"""),
 
-    md("""## 4d. 스캔 쪽 Opus 전사 (s04d)
+    md("""## 4d. 스캔 쪽 전사 (s04d)
 
-스캔 이미지와 PDF 스캔 쪽을 Claude Opus 5.5 가 직접 읽어 `charter_llm.txt` 로 옮긴다(Message Batches API).
-**요청을 보내면 비용이 든다** — 아래 `RUN_LLM_SUBMIT` 이 False 면 이미 받은 결과만 정리한다. 키는 `.env` 의 `ANTHROPIC_API_KEY`.
-배치를 새로 보냈다면 끝난 뒤(보통 1시간 안) `collect` 를 다시 돌린다. 규칙은 docs/01 R5-9."""),
+스캔 이미지와 PDF 스캔 쪽을 Claude Opus 5.5 가 직접 읽어 `charter_llm.txt` 로 옮긴다. 처음(2026-11-16)은 Message Batches API 로 했고,
+2026-11-17 부터는 **API 를 쓰지 않고** 세션 안 서브에이전트가 같은 지시문으로 전사한다:
+`pack`(전사할 쪽 묶음 · JPEG · 지시.md, 이미지가 이미 전사한 쪽과 같으면 이어받기) → 서브에이전트(`data/interim/s04d_agent/지시.md` + 묶음 번호 → `out/{id}.txt`) → `ingest`.
+아래 `RUN_LLM_PACK` 이 False 면 이미 받은 결과만 정리한다. 규칙은 docs/01 R5-9."""),
     code("""import s04d_charter_llm_ocr as s04d
-RUN_LLM_SUBMIT = False          # True: 결과가 없는 쪽을 배치로 보낸다 (비용 발생)
-if RUN_LLM_SUBMIT:
-    s04d.cmd_submit()
+RUN_LLM_PACK = False            # True: 결과가 없는 쪽을 서브에이전트 묶음으로 (API 호출 없음)
+if RUN_LLM_PACK:
+    s04d.cmd_pack()             # 그다음 서브에이전트가 out/ 을 채우면 s04d.cmd_ingest()
 s04d.organize()                 # 받은 결과 → charter_llm.txt (네트워크 없음)
 llm = C.read_json(C.INTERIM / "s04d_llm.json") if (C.INTERIM / "s04d_llm.json").exists() else {}
 print("Opus 전사 문서", len(llm), "· 쪽", sum(v["pages"] for v in llm.values()), "· 글자", sum(v["total_chars"] for v in llm.values()), "· 실패 쪽", sum(v["errors"] for v in llm.values()))"""),

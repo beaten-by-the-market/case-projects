@@ -25,8 +25,9 @@
   plan                      대상·근거문서 고르기 (네트워크 없음)
   fetch                     DART 근거문서 main.do → 정관 원문·이미지 (DART 웹, 분당 상한 --per-min, 기본 45)
   pdf | ocr                 PDF 정관 받기·글자 / Windows OCR
-  llm pages|organize        스캔 쪽 전사 — Claude API 는 쓰지 않는다(사용자 지시 2026-11-17). pages 로 목록·JPEG 를 만들어
-                            다른 세션 에이전트가 results.jsonl 에 전사를 넣으면 organize 로 charter_llm.txt 를 만든다
+  llm pack|ingest|organize  스캔 쪽 전사 — Claude API 는 쓰지 않는다(사용자 지시 2026-11-17). pack 으로 묶음·JPEG·지시.md 를
+                            만들어(ocr_agent/) 서브에이전트가 out/{id}.txt 를 쓰면 ingest 로 results.jsonl · charter_llm.txt 를 만든다
+                            (s04d 와 같은 단계. pages 는 pack 의 옛 이름)
   agm                       소집공고 목록(캐시) · 원문(OpenDART document.xml)
   build                     결과물
 """
@@ -410,39 +411,26 @@ def cmd_ocr():
 
 
 def cmd_llm(sub: str, n: int):
-    """스캔 쪽 전사 — 사용자 지시(2026-11-17): Claude API 는 쓰지 않는다. 전사는 다른 세션의 에이전트가 한다.
+    """스캔 쪽 전사 — 사용자 지시(2026-11-17): Claude API 는 쓰지 않는다. 전사는 세션 안 서브에이전트가 한다.
 
-    pages     s04d 와 같은 규칙으로 대상 쪽 목록(custom_id → 쪽)과 보낼 JPEG(회색조·긴 변 2,576px)를 만든다. API 호출 없음.
-              → data/interim/absent/s04d_pages.json · data/interim/absent/llm_pages_todo.json(절대 경로 목록)
-    organize  data/raw/llm_ocr_absent/results.jsonl (s04d 와 같은 한 줄 형식 {custom_id, ok, text, stop_reason, source, at})
-              을 읽어 문서마다 charter_llm.txt · llm_ocr.json · s04d_llm.json 을 만든다 (s04d.organize 그대로)
+    pack      s04d.cmd_pack 그대로 — 대상 쪽 목록(custom_id → 쪽) · 보낼 JPEG(회색조·긴 변 2,576px) · 해시가 같은 쪽 이어받기 ·
+              묶음(packets.json) · 지시.md → data/interim/absent/ocr_agent/ (pages 는 옛 이름)
+    ingest    ocr_agent/out/{id}.txt (옛 형식 .json) → data/raw/llm_ocr_absent/results.jsonl → organize
+    organize  results.jsonl 을 읽어 문서마다 charter_llm.txt · llm_ocr.json · s04d_llm.json 을 만든다 (s04d.organize 그대로)
+    요청 ID 는 'a' + md5 — 처음(2026-11-17) 만든 ID 는 그대로 이어 쓴다(s04d.cmd_pack 이 같은 쪽의 옛 ID 를 찾는다)
     """
     import s04d_charter_llm_ocr as s4d
     patch(s4d, CHARTER=A_CHARTER, INTERIM=A_INTERIM, LLM=A_LLM, PAGES_F=A_INTERIM / "s04d_pages.json",
-          BATCHES_F=A_INTERIM / "s04d_batches.json", RESULTS_F=A_LLM / "results.jsonl", INDEX_F=A_INTERIM / "s04d_llm.json")
-    if sub == "pages":
-        # 요청 ID 를 폴더·파일·쪽에서 만든 고정 값으로 — s04d 의 p00001… 은 폴더 순서라 문서가 더해지면 밀린다(넘긴 쪽과 어긋남)
-        pages = read_json(s4d.PAGES_F) if s4d.PAGES_F.exists() else {}
-        for it in s4d.build_pages().values():
-            cid = "a" + hashlib.md5(f"{it['folder']}|{it['file']}|{it.get('page') or ''}".encode()).hexdigest()[:12]
-            pages.setdefault(cid, it)
-        live = {it["folder"] for it in s4d.build_pages().values()}
-        pages = {c: it for c, it in pages.items() if it["folder"] in live}       # 지운 문서의 쪽은 뺀다
-        write_json(s4d.PAGES_F, pages)
-        done = {k for k, r in s4d.load_results().items() if r.get("ok")}
-        todo = []
-        for cid, it in pages.items():
-            if cid in done:
-                continue
-            s4d.prepared_jpeg(cid, it)                             # 로컬에서 줄인 JPEG 만 만든다
-            todo.append({"custom_id": cid, "image": str((A_LLM / "img" / f"{cid}.jpg").resolve()), **it})
-        write_json(A_INTERIM / "llm_pages_todo.json", {"prompt_system": s4d.SYSTEM, "prompt": s4d.PROMPT,
-                                                        "results_jsonl": str(s4d.RESULTS_F.resolve()), "pages": todo})
-        print(f"쪽 {len(pages)} · 끝남 {len(done)} · 전사할 쪽 {len(todo)} → {A_INTERIM / 'llm_pages_todo.json'}")
+          BATCHES_F=A_INTERIM / "s04d_batches.json", RESULTS_F=A_LLM / "results.jsonl", INDEX_F=A_INTERIM / "s04d_llm.json",
+          AGENT_DIR=A_INTERIM / "ocr_agent")
+    if sub in ("pack", "pages"):
+        s4d.cmd_pack()
+    elif sub == "ingest":
+        s4d.cmd_ingest()
     elif sub == "organize":
         s4d.organize()
     else:
-        raise SystemExit("Claude API 는 쓰지 않는다(사용자 지시 2026-11-17) — llm pages | llm organize 만")
+        raise SystemExit("Claude API 는 쓰지 않는다(사용자 지시 2026-11-17) — llm pack | ingest | organize 만")
 
 
 # ── agm ─────────────────────────────────────────────────────────────────────

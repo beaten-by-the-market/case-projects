@@ -36,11 +36,11 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _common import FINAL, RAW, ROOT, Http, dart_keys, now_iso, read_json, write_json  # noqa: E402
+from _common import AS_OF, FINAL, RAW, ROOT, Http, dart_keys, now_iso, read_json, write_json  # noqa: E402
 import s09a_dividend_excerpt as X  # noqa: E402
 import s09i_pre_agm as I  # noqa: E402
 
-EARLY_FROM = "20240101"          # 처음 2025-01-01 → 사용자 지시(2026-11-19)로 2024-01-01
+EARLY_FROM = f"{AS_OF.year - 2}0101"   # 기준일 2년 전 해의 1월 1일 (2026-11-16 → 20240101). 처음 2025-01-01 → 사용자 지시(2026-11-19)로 2024-01-01
 LIST_WINDOWS = [(date(2024, 1, 1), date(2024, 3, 31)), (date(2024, 4, 1), date(2024, 6, 30)),
                 (date(2024, 7, 1), date(2024, 9, 30)), (date(2024, 10, 1), date(2024, 12, 31)),
                 (date(2025, 1, 1), date(2025, 3, 31)), (date(2025, 4, 1), date(2025, 6, 30)),
