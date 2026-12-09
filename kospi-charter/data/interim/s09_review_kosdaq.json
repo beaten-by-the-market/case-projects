@@ -1927,14 +1927,6 @@
   "llm_tag": "정관yesorno",
   "kind": "메모 대조"
  },
- "352770": {
-  "tag": "정관yes",
-  "by": "Claude(kospi-charter-9c) 메모·규칙 대조",
-  "at": "2026-11-16",
-  "why": "서브에이전트 메모와 규칙 판별 대조 — 태그 유지",
-  "llm_tag": "정관yes",
-  "kind": "메모 대조"
- },
  "007330": {
   "tag": "정관yes",
   "by": "Claude(kospi-charter-9c) 메모·규칙 대조",
