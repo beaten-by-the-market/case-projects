@@ -7,7 +7,8 @@
 대상  근거가 첨부 정관 · 소집공고인 회사 전부(s09i 와 같음). 소집공고는 OpenDART 목록(E006, 최종본)에서
       접수일이 [EARLY_FROM, 원본 접수일 - 90일) 인 것 — s09i 창(원본 접수일 전 90일)과 겹치지 않게.
 단계
-  list     OpenDART list.json E006 을 2024-01-01 ~ 2025-11-04 (목록 캐시가 2025-11-05 부터라) 3개월 구간으로 받기
+  list     OpenDART list.json E006 을 EARLY_FROM ~ s05 목록 시작 전날(list_windows) 분기 구간으로 받기
+           (2026-11-16: 2024-01-01 ~ 2025-11-04 — s05 · s05k · s04e agm 의 셈 기간 시작 중 가장 이른 날이 2025-11-05)
            → data/raw/opendart_list/E006_Y_*.json (s05 의 fetch 그대로, 캐시 있으면 다시 안 부름)
   targets  위 목록 → data/interim/s09j_targets{_sfx}.json
   fetch    OpenDART document.xml(요청 사이 0.8초 — 분당 75건) → '정관의 변경' 절 → data/agm_early{_sfx}/{종목}_{회사}/{접수일}_{접수번호}/정관의변경.txt
@@ -32,19 +33,39 @@ import re
 import sys
 import time
 import zipfile
+from calendar import monthrange
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _common import AS_OF, FINAL, RAW, ROOT, Http, dart_keys, now_iso, read_json, write_json  # noqa: E402
+from _common import AS_OF, FINAL, INTERIM, RAW, ROOT, Http, dart_keys, now_iso, read_json, write_json  # noqa: E402
 import s09a_dividend_excerpt as X  # noqa: E402
 import s09i_pre_agm as I  # noqa: E402
 
 EARLY_FROM = f"{AS_OF.year - 2}0101"   # 기준일 2년 전 해의 1월 1일 (2026-11-16 → 20240101). 처음 2025-01-01 → 사용자 지시(2026-11-19)로 2024-01-01
-LIST_WINDOWS = [(date(2024, 1, 1), date(2024, 3, 31)), (date(2024, 4, 1), date(2024, 6, 30)),
-                (date(2024, 7, 1), date(2024, 9, 30)), (date(2024, 10, 1), date(2024, 12, 31)),
-                (date(2025, 1, 1), date(2025, 3, 31)), (date(2025, 4, 1), date(2025, 6, 30)),
-                (date(2025, 7, 1), date(2025, 9, 30)), (date(2025, 10, 1), date(2025, 11, 4))]
+AGM_MAPS = [INTERIM / "s05_agm_map.json", INTERIM / "kosdaq" / "s05_agm_map.json", INTERIM / "absent" / "s05_agm_map.json"]
+
+
+def list_windows() -> list[tuple[date, date]]:
+    """s09j 가 받을 E006 목록 구간 — EARLY_FROM 부터 s05 목록이 시작하는 날의 전날까지, 달력 분기로 자른다.
+
+    s05 · s05k · s04e agm 은 셈 기간 시작(사업보고서 · 근거문서 원본 최초 접수일) 중 가장 이른 날부터 기준일까지 받으므로,
+    그 전날까지 받으면 목록이 빈틈 없이 이어진다(s09i 의 90일 창도 이 둘로 채운다). 겹쳐도 notice_list 가 접수번호로 거른다.
+    2026-12-10 전에는 2024-01-01 ~ 2025-11-04 를 코드에 박아 두었다 — 같은 기준일에서는 같은 구간이 나온다.
+    """
+    origs = [v["orig_rcept_dt"] for f in AGM_MAPS if f.exists() for v in read_json(f).values() if v.get("orig_rcept_dt")]
+    if not origs:
+        raise SystemExit("s05 · s05k · s04e agm 을 먼저 돌린다 (s05_agm_map.json 의 셈 기간 시작이 필요)")
+    o = min(origs)
+    end = date(int(o[:4]), int(o[4:6]), int(o[6:8])) - timedelta(days=1)
+    b = date(int(EARLY_FROM[:4]), int(EARLY_FROM[4:6]), int(EARLY_FROM[6:8]))
+    out = []
+    while b <= end:
+        qm = (b.month - 1) // 3 * 3 + 3                  # 그 분기의 끝 달
+        q_end = date(b.year, qm, monthrange(b.year, qm)[1])
+        out.append((b, min(q_end, end)))
+        b = min(q_end, end) + timedelta(days=1)
+    return out
 GAP = 0.8
 CACHE = RAW / "opendart_doc_early"
 
@@ -61,9 +82,10 @@ def cmd_list() -> None:
     import s05_agm_list as L
     http, keys = Http(delay=0.35), dart_keys()
     n = 0
-    for b, e in LIST_WINDOWS:
+    ws = list_windows()
+    for b, e in ws:
         n += len(L.fetch(http, keys, b, e))
-    print(f"{now_iso()} E006 목록 {n}건 ({LIST_WINDOWS[0][0]} ~ {LIST_WINDOWS[-1][1]}) → data/raw/opendart_list/")
+    print(f"{now_iso()} E006 목록 {n}건 ({ws[0][0]} ~ {ws[-1][1]}) → data/raw/opendart_list/")
 
 
 def targets(sfx: str) -> list[dict]:
