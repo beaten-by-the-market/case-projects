@@ -1,5 +1,10 @@
 # kospi-charter — 최근 1년 사업보고서 목록 + 코스피·코스닥 정관 원문
 
+> **이 작업을 새로 맡는 분께.** 코드를 몰라도 됩니다 — 실제 작업은 Claude Code 가 합니다.
+> 1. [안내 페이지](https://beaten-by-the-market.github.io/case-projects/kospi-charter/site/next-year.html)를 먼저 읽습니다.
+> 2. [처음 맡을 때 한 번만](docs/01-수집사양.md#처음-맡을-때-한-번만--새-컴퓨터-준비) 대로 컴퓨터를 준비합니다 — DART 인증키를 `.env` 에 넣고, 인수인계 zip 을 이 폴더에 넣어 풉니다.
+> 3. [다음 해 다시 돌리기](docs/01-수집사양.md#다음-해-다시-돌리기) 의 '맡은 사람이 할 일'대로 Claude 에게 말합니다.
+
 ## 한 줄 요약
 
 OpenDART 에서 **최근 1년(2025-11-16 ~ 2026-11-16) 사업보고서 최종본 목록**을 JSON 으로 받아 **회사마다 가장 최근 1건**만 남기고,
@@ -115,6 +120,7 @@ cp .env.example .env                     # DART_API_KEY 넣기
 
 | 순서 | 스크립트 | 하는 일 | 출처 |
 |---|---|---|---|
+| 0 | `scripts/s00_handover.py` `pack` · `unpack` · `check` | **인수인계** — 깃허브에 없는 파일(전사 결과 `results.jsonl` · 정관 이미지 · 소집공고 XML · PDF 쪽 그림)을 zip 하나로 묶기 · 새 컴퓨터에서 풀기(sha256 확인) · 준비 확인(키 개수 · 패키지 · 한국어 OCR). docs/01 '처음 맡을 때 한 번만' | — |
 | 1 | `scripts/s01_list.py` | 사업보고서 최종본 목록 | OpenDART |
 | 2 | `scripts/s02_market.py` | 소속시장 (기준일 현재) | KIND |
 | 2b | `scripts/s02b_kospi_absent.py` | KIND 코스피 상장회사 중 목록에 없는 회사와 근거 | OpenDART · KIND |
