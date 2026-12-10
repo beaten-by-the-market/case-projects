@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e4eaea);--muted:light-dark(#5b6168,#9aa6a8);--rule:light-dark(#d5d9dc,#2b383b);--shelf:light-dark(#f1f3f3,#142226);--teal:light-dark(#0b5d63,#5cc3c9);--onteal:light-dark(#ffffff,#0d1416)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 .band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
 .band.alt{background:var(--shelf)}
 .wrap{max-width:1100px;margin:0 auto}
@@ -180,7 +180,6 @@ td:first-child{font-weight:600;white-space:nowrap}
 <h2>미리 알아 둘 것</h2>
 <ul>
 <li><b>DART는 천천히.</b> DART 공시 사이트는 1분에 받을 수 있는 횟수가 정해져 있습니다. 한꺼번에 여러 작업을 돌리지 않도록 Claude가 지킵니다.</li>
-<li><b>유료 API는 쓰지 않습니다.</b> 그림 정관을 글자로 옮기고 태그를 다는 일은 Claude가 대화 안에서 나눠 맡아 합니다. 2026년 11월에 정한 방식입니다.</li>
 <li><b>DART 인증키</b>가 만료됐으면 OpenDART에서 새로 받아 <code>.env</code>를 고칩니다(「처음 맡을 때 한 번만」의 키 넣기).</li>
 <li><b>결과는 Claude가 확인한 것입니다.</b> 웹페이지의 "재검토"는 사람이 아니라 Claude가 근거 문서로 다시 본 것입니다.</li>
 </ul>
