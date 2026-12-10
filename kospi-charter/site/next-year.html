@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내년 다시 돌리기 절차</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Noto+Serif+KR:wght@600&display=swap">
+<style>
+/* VOICE 인계 안내서 — 코딩을 모르는 사람에게, 짧은 문장과 일상어
+   IDEA 할 일 순서표: 맡은 사람 차례만 진하게, 나머지는 Claude 차례
+   PICTURE 다섯 단계 카드 + '같으면 그대로' 갈림길 하나
+   COLOUR 흰 바탕, 먹 #14161a, 맡은 사람 차례만 청록 #0b5d63
+   TYPE Noto Serif KR 600 제목 + IBM Plex Sans KR 본문
+   LAYOUT 결론 → 맡은 사람 할 일 → 흐름 → 갈림길 → 정정공시 · 주의 → 마지막 결정 → 기술 참고(접힘) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e4eaea);--muted:light-dark(#5b6168,#9aa6a8);--rule:light-dark(#d5d9dc,#2b383b);--shelf:light-dark(#f1f3f3,#142226);--teal:light-dark(#0b5d63,#5cc3c9);--onteal:light-dark(#ffffff,#0d1416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.band.alt{background:var(--shelf)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:600 clamp(30px,4.4vw,44px)/1.15 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:600 25px/1.3 "Noto Serif KR",serif;margin:0 0 12px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}
+.lede{font-size:19px;max-width:60ch}
+.lede b,.you{color:var(--teal)}
+.note{color:var(--muted);font-size:15px}
+ol.todo{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;counter-reset:t}
+ol.todo li{counter-increment:t;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 18px;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
+ol.todo li::before{content:counter(t);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--teal);color:var(--onteal);font-weight:600;font-size:18px}
+ol.todo p{margin:0}
+.say{margin-top:10px;border:1px solid var(--teal);border-radius:8px;padding:14px 16px;background:var(--shelf)}
+.say q{display:block;quotes:none;font-size:16px}
+.sayhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px;font-size:14px;color:var(--muted)}
+button{font:600 15px "IBM Plex Sans KR",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:20px;counter-reset:s}
+.step{counter-increment:s;position:relative;border:1px solid var(--rule);border-radius:8px;padding:16px;background:var(--bg)}
+.step::before{content:counter(s) "단계";display:block;font-size:13px;color:var(--muted);font-weight:600}
+.step h3{font:600 19px/1.3 "Noto Serif KR",serif;margin:4px 0 8px}
+.step p{font-size:15px;line-height:1.6;margin:0 0 8px}
+.who{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
+.who.y{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:translateY(-50%) rotate(45deg)}
+.fork{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-top:18px;align-items:stretch}
+.q{border:2px solid var(--ink);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center}
+.q b{font-size:19px}
+.ans{display:grid;gap:10px}
+.ans div{border-radius:8px;padding:12px 16px}
+.ans .same{background:var(--teal);color:var(--onteal)}
+.ans .diff{border:1.5px dashed var(--ink)}
+.ans strong{display:block;font-size:16px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+ul{padding-left:1.2em;margin:8px 0}
+li{margin:6px 0}
+dl{margin:10px 0 0;display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px 16px}
+dt{font-weight:600}
+dd{margin:0}
+details{border:1px solid var(--rule);border-radius:8px;padding:0 18px}
+summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
+pre{background:var(--shelf);padding:16px;border-radius:6px;font-size:13.5px;line-height:1.55;margin:0 0 16px;overflow-x:auto}
+code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translateX(-50%) rotate(135deg)}.fork,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+<h1>내년에 이 조사를 다시 할 때</h1>
+<p class="lede">실제 작업은 <b>Claude가 합니다</b>. 맡은 사람은 준비물을 넣어 두고, 시작하라고 말하고, 중간에 묻는 것에 답하고, 마지막에 세 가지를 정하면 됩니다. 코드는 몰라도 됩니다.</p>
+<p class="note">아래 날짜는 내년 조사 기준일을 2027년 11월 16일로 잡은 예시입니다.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>맡은 사람이 할 일</h2>
+<ol class="todo">
+<li><div><h3>조사 기준일을 정합니다</h3><p>이 날까지 접수된 공시만 보고 결과를 냅니다. 올해는 2026년 11월 16일이었습니다. 배당기준일과는 다른 날짜입니다.</p></div></li>
+<li><div><h3>엑셀 두 개의 새 판을 받아 넣습니다</h3><p>상장공시시스템에 회사들이 신고한 배당기준일 현황입니다. 코스피는 확인그룹·신고 엑셀, 코스닥은 배당기준일 현황 엑셀입니다. 결과가 웹페이지에 공개되므로 <b>확인자 이름과 회사 담당자 칸은 지운 사본</b>을 <code>kospi-charter/source</code> 폴더에 넣습니다.</p></div></li>
+<li><div><h3>Claude에게 시작하라고 말합니다</h3><p>이 컴퓨터에서 Claude Code를 <code>kospi-charter</code> 폴더로 열고 아래처럼 말합니다. 날짜만 바꾸면 됩니다.</p>
+<div class="say"><div class="sayhead"><span>Claude에게 하는 말</span><button id="copy" type="button">복사</button></div>
+<q id="prompt">kospi-charter 조사를 올해 판으로 다시 하려고 해. 조사 기준일은 2027-11-16이야. docs/01-수집사양.md 의 '다음 해 다시 돌리기' 절 차례대로 진행해 줘. 새 엑셀은 source 폴더에 넣어 두었어. 단계마다 무엇을 했는지 쉬운 말로 알려 주고, 내가 정해야 할 것이 있으면 물어봐.</q></div>
+<p class="note" id="copied" aria-live="polite"></p></div></li>
+<li><div><h3>중간에 묻는 것에 답합니다</h3><p>작업은 여러 번에 나눠 진행됩니다. DART 공시 사이트에서 문서를 천천히 받아야 해서 받는 데만 시간이 꽤 걸립니다. Claude가 확인을 구하면 답하고, 다음 단계로 넘어가라고 말하면 됩니다.</p></div></li>
+<li><div><h3>결과를 보고 세 가지를 정합니다</h3><p>맨 아래 「마지막에 정할 세 가지」를 보세요. 정한 뒤 "올려 줘"라고 말해야 웹페이지에 반영됩니다.</p></div></li>
+</ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Claude가 하는 다섯 단계</h2>
+<p>맡은 사람이 시작을 말하면 아래 차례로 진행됩니다.</p>
+<div class="steps">
+<div class="step"><h3>작년 것 보관</h3><p>작년 웹페이지와 결과 표를 통째로 복사해 둡니다. 나중에 작년과 비교할 때 씁니다.</p><span class="who">Claude</span></div>
+<div class="step"><h3>새 공시 받기</h3><p>기준일까지 나온 사업보고서, 거기 붙은 정관, 주주총회 소집공고를 DART에서 새로 받습니다.</p><span class="who">Claude</span></div>
+<div class="step"><h3>정관 읽고 태그 달기</h3><p>작년과 같은 정관은 작년 판정을 그대로 쓰고, 바뀐 정관만 새로 읽습니다.</p><span class="who">Claude</span></div>
+<div class="step"><h3>다시 확인</h3><p>작년과 판정이 달라진 회사, 상장공시시스템 신고와 맞지 않는 회사를 근거 문서로 다시 봅니다.</p><span class="who">Claude</span></div>
+<div class="step"><h3>웹페이지 새로 만들기</h3><p>새 결과로 웹페이지를 다시 만들고, 작년과 달라진 회사 목록을 함께 냅니다.</p><span class="who">Claude</span> <span class="who y">맡은 사람: 세 가지 결정</span></div>
+</div>
+<dl>
+<dt>태그</dt><dd>정관에서 결산배당을 받을 주주를 정하는 날(배당기준일)을 어떻게 정해 두었는지입니다. <b>정관no</b> 이사회가 정함 · <b>정관yes</b> 결산일로 고정 · <b>정관yesorno</b> 결산일이 원칙이지만 이사회가 따로 정할 수 있음.</dd>
+<dt>주주총회 소집공고</dt><dd>사업보고서에 붙은 정관이 최신이 아닐 수 있습니다. 그래서 앞뒤의 주주총회에서 정관을 바꾸는 안건이 있었는지, 가결됐는지 함께 봅니다.</dd>
+</dl>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>정관을 다시 읽을지는 이렇게 정합니다</h2>
+<p>대부분 회사는 정관을 해마다 바꾸지 않습니다. 그래서 회사마다 한 가지만 묻습니다.</p>
+<div class="fork">
+<div class="q"><b>배당기준일 조항이 작년 글자와 똑같은가?</b><span class="note">그림(스캔)으로 된 정관은 쪽마다 작년 그림과 똑같은지 먼저 봅니다. 똑같으면 작년에 글자로 옮겨 둔 것을 다시 씁니다.</span></div>
+<div class="ans">
+<div class="same"><strong>똑같다 → 작년 판정 그대로</strong>작년에 Claude가 다시 확인한 내용까지 함께 가져옵니다.</div>
+<div class="diff"><strong>달라졌다 → 새로 읽기</strong>Claude가 바뀐 조항을 읽고 태그를 새로 답니다. 작년 확인 내용은 "다시 볼 것"으로 넘깁니다.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div>
+<h2>고쳐 낸 공시(정정공시)</h2>
+<p>회사가 이미 낸 공시를 고쳐 다시 내는 경우입니다.</p>
+<ul>
+<li>공시를 새로 받으면 고친 판이 자동으로 들어오고, 고치기 전 판은 빠집니다.</li>
+<li>공시를 다 받은 뒤에 나온 정정은 이번 결과에 들어가지 않습니다.</li>
+<li>작년 사업보고서의 정정은 보지 않습니다. 올해 새 사업보고서가 있기 때문입니다.</li>
+</ul>
+</div>
+<div>
+<h2>미리 알아 둘 것</h2>
+<ul>
+<li><b>DART는 천천히.</b> DART 공시 사이트는 1분에 받을 수 있는 횟수가 정해져 있습니다. 한꺼번에 여러 작업을 돌리지 않도록 Claude가 지킵니다.</li>
+<li><b>유료 API는 쓰지 않습니다.</b> 그림 정관을 글자로 옮기고 태그를 다는 일은 Claude가 대화 안에서 나눠 맡아 합니다. 2026년 11월에 정한 방식입니다.</li>
+<li><b>DART 인증키</b>가 만료됐으면 DART 오픈API 사이트에서 새로 받아 Claude에게 넣어 달라고 하세요.</li>
+<li><b>결과는 Claude가 확인한 것입니다.</b> 웹페이지의 "재검토"는 사람이 아니라 Claude가 근거 문서로 다시 본 것입니다.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>마지막에 정할 세 가지</h2>
+<ol class="todo">
+<li><div><h3>작년 웹페이지를 남길까요?</h3><p>새 웹페이지가 작년 것을 덮어씁니다. 작년 판을 따로 볼 수 있게 남길지 정합니다.</p></div></li>
+<li><div><h3>'작년과 비교' 탭을 웹페이지에 둘까요?</h3><p>회사마다 작년과 같음 · 바뀜 · 새로 들어옴 · 빠짐을 적은 표가 만들어집니다. 내부에서만 볼지, 웹페이지에 탭으로 보일지 정합니다.</p></div></li>
+<li><div><h3>'판정 변경 이력' 탭을 비울까요?</h3><p>올해 공개 뒤 판정을 고친 기록이 쌓여 있습니다. 내년 판에서 비우고 새로 시작할지, 이어서 쌓을지 정합니다.</p></div></li>
+</ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+<details>
+<summary>기술 참고 — Claude 세션이나 개발자가 볼 내용</summary>
+<p>자세한 절차는 <code>docs/01-수집사양.md</code> 의 「다음 해 다시 돌리기」 절에 있습니다. 명령 차례는 아래와 같습니다.</p>
+<pre><code># 0 — 작년 판 (KC_AS_OF 를 바꾸기 전)
+git tag kospi-charter-2026-11-16
+python -X utf8 scripts/s09n_carry_over.py archive
+python -X utf8 scripts/s09n_carry_over.py reset --label 2026-11-16 --yes
+#   data/raw 정리 (llm_ocr*/results.jsonl 은 남김)
+#   손으로 고칠 곳: make_notebook 기준일 · make_flow_svg 문구 · s10 상장협 집계 표 · s10 회사별 주석
+# 1 — 올해 (KC_AS_OF=2027-11-16)
+#   s01 · s02 · s02b~e · s03 · s04 · s04c · s03k · s04k · s04ck
+#   s05 · s06 · s05k · s06k · s04e (fetch · agm) · s09j list
+# 2
+python -X utf8 scripts/s04d_charter_llm_ocr.py pack    # → 서브에이전트 → ingest
+python -X utf8 scripts/s04dk_kosdaq_llm.py pack        # 코스닥도
+#   s07 · s07k · s07e → s09a (세 표)
+python -X utf8 scripts/s09n_carry_over.py carry --prev 2026-11-16 --apply
+#   (--sfx kosdaq · --sfx absent 도)
+#   s09b pack → 서브에이전트 → ingest · s09i · s09j · s09d · s09e · s09f
+# 3 · 4
+#   s09c · s09h · s09k · s09g · s08 · s10 · s10c · s10d
+python -X utf8 scripts/s09n_carry_over.py compare --prev 2026-11-16</code></pre>
+</details>
+</div></section>
+
+<script>
+{
+const btn=document.getElementById('copy'),msg=document.getElementById('copied');
+btn.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(document.getElementById('prompt').textContent);msg.textContent='복사했습니다. Claude Code 입력창에 붙여 넣으세요.'}
+ catch(e){msg.textContent='복사하지 못했습니다. 글을 직접 선택해 주세요.'}
+});
+}
+</script>
+</body>
+</html>
