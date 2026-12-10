@@ -138,9 +138,9 @@ code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 
 <section class="band alt"><div class="wrap">
 <h2>정관을 다시 읽을지는 이렇게 정합니다</h2>
-<p>대부분 회사는 정관을 해마다 바꾸지 않습니다. 그래서 회사마다 한 가지만 묻습니다.</p>
+<p>대부분 회사는 정관을 해마다 바꾸지 않습니다. 그래서 <b>프로그램이</b> 회사마다 작년 것과 기계적으로 맞춰 봅니다. 사람이나 Claude의 판단은 들어가지 않고, Claude는 다르다고 나온 것만 읽습니다.</p>
 <div class="fork">
-<div class="q"><b>배당기준일 조항이 작년 글자와 똑같은가?</b><span class="note">그림(스캔)으로 된 정관은 쪽마다 작년 그림과 똑같은지 먼저 봅니다. 똑같으면 작년에 글자로 옮겨 둔 것을 다시 씁니다.</span></div>
+<div class="q"><b>배당기준일 조항이 작년 글자와 똑같은가?</b><span class="note">띄어쓰기·줄바꿈·쪽 표시만 지우고 비교해, 한 글자라도 다르면 다르다고 봅니다. 그림(스캔)으로 된 정관은 쪽마다 이미지 파일의 해시(파일 지문)를 작년 것과 먼저 비교합니다. 같으면 작년에 Claude가 글자로 옮겨 둔 것을 다시 쓰고, 다르면 Claude가 새로 옮깁니다.</span></div>
 <div class="ans">
 <div class="same"><strong>똑같다 → 작년 판정 그대로</strong>작년에 Claude가 다시 확인한 내용까지 함께 가져옵니다.</div>
 <div class="diff"><strong>달라졌다 → 새로 읽기</strong>Claude가 바뀐 조항을 읽고 태그를 새로 답니다. 작년 확인 내용은 "다시 볼 것"으로 넘깁니다.</div>
