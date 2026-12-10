@@ -63,6 +63,11 @@ details{border:1px solid var(--rule);border-radius:8px;padding:0 18px}
 summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
 pre{background:var(--shelf);padding:16px;border-radius:6px;font-size:13.5px;line-height:1.55;margin:0 0 16px;overflow-x:auto}
 code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin-top:8px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td:first-child{font-weight:600;white-space:nowrap}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;border:0;padding:2px 0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--muted);font-weight:400}}
 @media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translateX(-50%) rotate(135deg)}.fork,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:8px}}
 </style>
@@ -148,17 +153,29 @@ code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 </div>
 </div></section>
 
-<section class="band"><div class="wrap cols">
-<div>
-<h2>고쳐 낸 공시(정정공시)</h2>
-<p>회사가 이미 낸 공시를 고쳐 다시 내는 경우입니다.</p>
+<section class="band"><div class="wrap">
+<h2>받는 공시와 정정공시</h2>
+<p>받는 공시는 다섯 가지입니다.</p>
+<table class="stack">
+<thead><tr><th>공시</th><th>어디서</th><th>왜 받나</th><th>정정되면</th></tr></thead>
+<tbody>
+<tr><td data-l="공시">사업보고서</td><td data-l="어디서">DART</td><td data-l="왜 받나">핵심. 정관이 여기 첨부돼 있습니다</td><td data-l="정정되면">정정된 최종본을 받습니다</td></tr>
+<tr><td data-l="공시">주주총회 소집공고</td><td data-l="어디서">DART</td><td data-l="왜 받나">정관을 바꾸는 안건이 있는지 봅니다</td><td data-l="정정되면">정정된 최종본을 받습니다. 정정 전 공고는 빠집니다</td></tr>
+<tr><td data-l="공시">주주총회 결과</td><td data-l="어디서">KIND</td><td data-l="왜 받나">그 안건이 가결됐는지 봅니다</td><td data-l="정정되면">KIND가 정정본을 최신본으로 보여 줍니다</td></tr>
+<tr><td data-l="공시">반기보고서</td><td data-l="어디서">DART</td><td data-l="왜 받나">정관 변경 이력을 한 번 더 대조합니다</td><td data-l="정정되면">정정된 최종본을 받습니다</td></tr>
+<tr><td data-l="공시">증권신고서 등</td><td data-l="어디서">DART · KIND</td><td data-l="왜 받나">사업보고서가 아직 없는 회사(신규상장 등)의 정관</td><td data-l="정정되면">정정된 최종본을 받습니다</td></tr>
+</tbody>
+</table>
+<p class="note" style="margin-top:10px">공시가 아닌 자료도 받습니다: KIND 상장회사 목록·상장법인목록(결산월), 맡은 사람이 넣는 상장공시시스템 엑셀.</p>
+<h3 style="margin-top:22px">정정공시(회사가 이미 낸 공시를 고쳐 다시 낸 것)는 이렇게 다룹니다</h3>
 <ul>
-<li>공시를 새로 받으면 고친 판이 자동으로 들어오고, 고치기 전 판은 빠집니다.</li>
-<li>공시를 다 받은 뒤에 나온 정정은 이번 결과에 들어가지 않습니다.</li>
-<li>작년 사업보고서의 정정은 보지 않습니다. 올해 새 사업보고서가 있기 때문입니다.</li>
+<li>모든 공시는 받는 날 기준 정정된 최종본으로 받습니다.</li>
+<li>다 받은 뒤에 나온 정정은 이번 결과에 들어가지 않습니다.</li>
+<li>사업보고서는 회사마다 가장 최근 1건만 씁니다. 그래서 작년 사업보고서는 정정이 나와도 다시 보지 않습니다. 다만 정관을 읽을 수 없어 '확인필요'인 몇 곳은 전년도 사업보고서를 그때의 최종본으로 받습니다.</li>
 </ul>
-</div>
-<div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
 <h2>미리 알아 둘 것</h2>
 <ul>
 <li><b>DART는 천천히.</b> DART 공시 사이트는 1분에 받을 수 있는 횟수가 정해져 있습니다. 한꺼번에 여러 작업을 돌리지 않도록 Claude가 지킵니다.</li>
@@ -166,7 +183,6 @@ code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 <li><b>DART 인증키</b>가 만료됐으면 OpenDART에서 새로 받아 <code>.env</code>를 고칩니다(「처음 맡을 때 한 번만」의 키 넣기).</li>
 <li><b>결과는 Claude가 확인한 것입니다.</b> 웹페이지의 "재검토"는 사람이 아니라 Claude가 근거 문서로 다시 본 것입니다.</li>
 </ul>
-</div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
