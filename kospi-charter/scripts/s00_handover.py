@@ -151,7 +151,7 @@ def cmd_check() -> None:
 
     print("새 컴퓨터 준비 확인")
     line(sys.version_info >= (3, 11), f"파이썬 {platform.python_version()}", "3.11 이상")
-    line(platform.system() == "Windows", f"운영체제 {platform.system()}", "스캔 정관 글자 인식(s04b)이 Windows 기능")
+    line(platform.system() == "Windows", f"운영체제 {platform.system()}", "보조 글자 인식(s04c PDF 스캔 쪽 · s09g 근거 그림 위치 · s09k)이 Windows 기능")
     try:
         n = len(dart_keys())
         line(True, f"DART 인증키 {n}개", ".env")
