@@ -205,6 +205,8 @@ python -X utf8 scripts/s09n_carry_over.py reset --label 2026-11-16 --yes
 #   data/raw 정리 (llm_ocr*/results.jsonl 은 남김)
 #   손으로 고칠 곳: make_notebook 기준일 · make_flow_svg 문구 · s10 상장협 집계 표 · s10 회사별 주석
 # 1 — 올해 (KC_AS_OF=2027-11-16)
+#   건너뛸 수 있는 것은 s01 · s02 · s03 · s03k 뿐 — s02b · s02c 를 건너뛰면 s04e plan 이
+#   plan.json 을 덮어쓰고, s05 · s05k 를 건너뛰면 s04e agm 이 ValueError 로 죽는다
 #   s01 · s02 · s02b~e · s03 · s04 · s04c · s03k · s04k · s04ck
 #   s05 · s06 · s05k · s06k · s04e (fetch · agm) · s09j list
 # 2

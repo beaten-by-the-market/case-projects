@@ -8,6 +8,8 @@ pillow>=10.0
 krx-kind-data-api @ git+https://github.com/beaten-by-the-market/krx-kind-data-api.git
 # 검증 셀에서만 씀 — attach_docs() 결과가 이 파이프라인 파서와 같은지 대조
 opendartreader
+# PDF 정관 쪽 쪼개기·그림 변환(s04c · s04d · s09f) — import fitz
+pymupdf
 # 스캔 정관 글자 인식(s04b) — Windows 내장 OCR(Windows.Media.Ocr, 한국어 'ko' 언어팩 필요). Windows 에서만 동작
 winocr>=0.0.15
 opencv-python-headless
