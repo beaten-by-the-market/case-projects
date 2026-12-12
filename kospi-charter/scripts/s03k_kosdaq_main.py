@@ -14,7 +14,8 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _common import RAW, Http, attach_docs_from_html, cached_text, main_url, read_json, select_options, write_json  # noqa: E402
+from _common import (RAW, Http, attach_docs_from_html, cached_text, main_url, read_json, same_reports,  # noqa: E402
+                     select_options, write_json)
 from _kosdaq import KQ_INTERIM, kosdaq_rows  # noqa: E402
 from s03_dart_main import ATTACH_CORR  # noqa: E402
 
@@ -40,10 +41,15 @@ def main():
     out_f = KQ_INTERIM / "s03_main.json"
     out = read_json(out_f) if out_f.exists() else {}
     http = Http(delay=1.0)
-    cached = sum((RAW / "dart_main" / f"{r['rcept_no']}.html").exists() for r in rows)
-    print(f"코스닥 {len(rows)}행 · 화면 저장본 있음 {cached} · 받을 것 {len(rows) - cached}", flush=True)
+    same = same_reports()
+    skip = {r["rcept_no"] for r in rows if r["rcept_no"] in same and r["rcept_no"] in out}
+    cached = sum((RAW / "dart_main" / f"{r['rcept_no']}.html").exists() for r in rows if r["rcept_no"] not in skip)
+    print(f"코스닥 {len(rows)}행 · 작년과 같은 보고서(저장된 기록) {len(skip)} · 화면 저장본 있음 {cached} · "
+          f"받을 것 {len(rows) - len(skip) - cached}", flush=True)
     for i, r in enumerate(rows, 1):
         rno = r["rcept_no"]
+        if rno in skip:
+            continue
         f = RAW / "dart_main" / f"{rno}.html"
         try:
             html = cached_text(f, lambda: http.get(main_url(rno)).text)

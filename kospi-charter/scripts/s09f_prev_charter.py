@@ -295,8 +295,10 @@ def pack(sfx: str, codes: list[str] | None = None):
         if not rec.get("charter_fulltext_txt"):
             u = no_charter_text(rec, t, code)
         else:
-            full = ROOT / rec["charter_fulltext_txt"]
-            if rec.get("charter_n_images") and full.name == "charter.txt":
+            llm_f = ROOT / rec["charter_folder"] / "charter_llm.txt"
+            if llm_f.exists():                         # 전사본이 있으면 그것 (ingest 와 같은 규칙)
+                rec["charter_fulltext_txt"] = llm_f.relative_to(ROOT).as_posix()
+            elif rec.get("charter_n_images"):
                 print(f"{code} {t['corp_name']}: 스캔 이미지 정관인데 전사본(charter_llm.txt)이 없다 — 먼저 전사, 건너뜀")
                 continue
             tt = dict(t, charter_fulltext_txt=rec["charter_fulltext_txt"], charter_content_type=rec["charter_content_type"],
@@ -308,6 +310,7 @@ def pack(sfx: str, codes: list[str] | None = None):
         (d / "out" / f"{code}.json").unlink(missing_ok=True)
         n_in += 1
         print(f"{code} {t['corp_name']}: 안건 {sum(1 for n in rec.get('notices') or [] if n.get('txt'))}건 · {len(u):,}자")
+    write_json(OUT_F, out)                             # 전사본으로 바꾼 charter_fulltext_txt
     print(f"{n_in}사 → {(d / 'in').relative_to(ROOT)} · 지시 {(d / '지시.md').relative_to(ROOT)}")
 
 

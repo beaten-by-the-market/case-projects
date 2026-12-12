@@ -305,3 +305,17 @@ def write_agent_guide(step: str, agent_dir: Path, last: str = "PROMPT") -> Path:
     f = agent_dir / "지시.md"
     f.write_text(t, encoding="utf-8")
     return f
+
+
+# ── 작년과 같은 사업보고서 ────────────────────────────────────────────────────
+# s01 이 목록을 새로 받을 때, 바로 전 목록(s01_reports.json)과 접수번호 · 보고서명이 둘 다 같은 행을 s01_meta.json 의
+# same_as_prev 에 적는다(사용자 지시 2026-12-13 "공시목록을 받을 때 rcept_no 가 같으면 건너뛰자").
+# 정정은 새 접수번호를 받고, 첨부추가는 접수번호는 그대로 보고서명에 [첨부추가] 가 붙으므로 둘 다 같으면 본문 · 첨부가 그대로다.
+# s03 · s03k 는 이 행의 DART 화면을 다시 받지 않고 저장된 기록(s03_main.json)을 쓴다 — data/raw 캐시가 없는 새 컴퓨터에서도.
+# 소집공고(s05 · s06 …)는 이것과 상관없이 회사마다 새로 본다(사업보고서가 그대로여도 그 뒤 주총에서 정관이 바뀐다 — 신풍).
+def same_reports() -> set[str]:
+    f = INTERIM / "s01_meta.json"
+    if not f.exists():
+        return set()
+    m = read_json(f)
+    return set(m.get("same_as_prev") or []) if m.get("as_of") == AS_OF.isoformat() else set()

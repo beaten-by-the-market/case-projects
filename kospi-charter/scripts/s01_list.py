@@ -13,6 +13,7 @@
   data/interim/s01_list_api.json      API 가 준 행 그대로 (연장신고서 포함)
   data/interim/s01_reports_all.json   사업보고서 전부 + 보고서명 해석(amend_tag·report_period·fiscal_year·settle_month)
   data/interim/s01_reports.json       위에서 회사별 가장 최근 1건
+  data/interim/s01_meta.json          기준일 · 바로 전 목록과 접수번호 · 보고서명이 같은 행(same_as_prev → s03 · s03k 가 건너뜀)
 
 사용법
     python scripts/s01_list.py            # 캐시가 있으면 그대로 쓴다
@@ -24,7 +25,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _common import AS_OF, BGN, INTERIM, RAW, Http, dart_keys, parse_report_nm, read_json, write_json  # noqa: E402
+from _common import AS_OF, BGN, INTERIM, RAW, Http, dart_keys, now_iso, parse_report_nm, read_json, write_json  # noqa: E402
 
 LIST_URL = "https://opendart.fss.or.kr/api/list.json"
 API_COLS = ["corp_code", "corp_name", "stock_code", "corp_cls", "report_nm", "rcept_no", "flr_nm", "rcept_dt", "rm"]
@@ -120,7 +121,15 @@ def main(refresh: bool = False):
             by_rcept[r["corp_code"]] = r
     differ = sum(by_rcept[c]["rcept_no"] not in keep for c in by_rcept)
     reports = [r for r in reports if r["rcept_no"] in keep]
+    # 바로 전 목록과 접수번호 · 보고서명이 같은 행 → s01_meta.json same_as_prev (s03 · s03k 가 화면을 다시 받지 않는다)
+    old_f, meta_f = INTERIM / "s01_reports.json", INTERIM / "s01_meta.json"
+    old = {r["rcept_no"]: r["report_nm"] for r in read_json(old_f)} if old_f.exists() else {}
+    old_meta = read_json(meta_f) if meta_f.exists() else {}
+    same = sorted(r["rcept_no"] for r in reports if old.get(r["rcept_no"]) == r["report_nm"])
     write_json(INTERIM / "s01_reports.json", reports)
+    write_json(meta_f, {"as_of": AS_OF.isoformat(), "bgn": BGN.isoformat(), "built_at": now_iso(),
+                        "prev_as_of": old_meta.get("as_of") or "(기록 없음 — 2026-11-16 판)", "n_reports": len(reports),
+                        "n_same_as_prev": len(same), "same_as_prev": same})
     import csv
     from _common import LOGS
     LOGS.mkdir(exist_ok=True)
@@ -136,6 +145,7 @@ def main(refresh: bool = False):
           f"제외(연장신고서 등) {ext}건")
     print(f"회사별 최근 1건만: {len(reports)}사 · 뺀 옛 보고서 {len(dropped)}건 (logs/s01_dropped_older.csv) · "
           f"접수일 기준으로 골랐다면 달라졌을 회사 {differ}사")
+    print(f"바로 전 목록과 같은 보고서(접수번호 · 보고서명): {len(same)}사 · 새로 바뀐 보고서 {len(reports) - len(same)}사 → s01_meta.json")
     print("  정정 접두어:", dict(Counter(r["amend_tag"] or "(없음)" for r in reports)))
     print("  corp_cls(현재 기준):", dict(Counter(r["corp_cls"] for r in reports)))
     print("  사업연도:", dict(sorted(Counter(r["fiscal_year"] for r in reports).items())))
