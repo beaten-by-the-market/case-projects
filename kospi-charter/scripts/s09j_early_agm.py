@@ -38,7 +38,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _common import AS_OF, FINAL, INTERIM, RAW, ROOT, Http, dart_keys, now_iso, read_json, write_json  # noqa: E402
+from _common import AS_OF, FINAL, INTERIM, RAW, ROOT, Http, dart_keys, now_iso, read_json, write_agent_guide, write_json  # noqa: E402
 import s09a_dividend_excerpt as X  # noqa: E402
 import s09i_pre_agm as I  # noqa: E402
 
@@ -288,6 +288,7 @@ def pack(sfx: str, chars: int, only: set[str], complete: bool = False, use_rule:
     d = agent_dir(sfx)
     (d / "in").mkdir(parents=True, exist_ok=True)
     (d / "out").mkdir(parents=True, exist_ok=True)
+    write_agent_guide("s09j", d, last="EARLY-AGM")
     items, n_rule = [], 0
     ok = complete_codes(sfx) if complete else None
     for t in hit_targets(sfx):

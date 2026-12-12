@@ -34,7 +34,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _common import FINAL, RAW, ROOT, Http, dart_keys, now_iso, read_json, write_json  # noqa: E402
+from _common import FINAL, RAW, ROOT, Http, dart_keys, now_iso, read_json, write_agent_guide, write_json  # noqa: E402
 import s09a_dividend_excerpt as X  # noqa: E402
 
 WINDOW = 90
@@ -151,6 +151,7 @@ def pack(sfx: str, chars: int) -> None:
     d = agent_dir(sfx)
     (d / "in").mkdir(parents=True, exist_ok=True)
     (d / "out").mkdir(parents=True, exist_ok=True)
+    write_agent_guide("s09i", d, last="AFTER-AGM")
     items = []
     for t in hit_targets(sfx):
         code = t["stock_code"]

@@ -26,7 +26,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _common import ROOT, read_json  # noqa: E402
+from _common import ROOT, read_json, write_agent_guide  # noqa: E402
 import s09a_dividend_excerpt as X  # noqa: E402
 import s09b_dividend_tag_llm as L  # noqa: E402
 from s09c_dividend_build import DIVAMEND  # noqa: E402
@@ -96,6 +96,7 @@ def agent_pack(a, P, ts, out_f) -> None:
     d = X.interim_of(a.sfx, "s09d_agent.json").with_suffix("")
     (d / "in").mkdir(parents=True, exist_ok=True)
     (d / "out").mkdir(parents=True, exist_ok=True)
+    write_agent_guide("s09d", d, last="AFTER-AGM")
     items = []
     for t in ts:
         code = t["stock_code"]
