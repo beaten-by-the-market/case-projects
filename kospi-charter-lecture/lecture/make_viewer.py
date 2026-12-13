@@ -29,6 +29,7 @@ from paths import P1, P2, REPO
 HERE = Path(__file__).resolve().parent
 MINE = "--mine" in sys.argv          # 내 PC 판: 내가 한 단계만, 내 실행 기록으로
 OUT = HERE / ("단계별보기_내PC.html" if MINE else "단계별보기.html")
+VER_JS = HERE / "단계별보기_내PC.js"  # 내 PC 판의 판 번호 — 열어 둔 페이지가 3초마다 읽어 바뀌면 새로고침한다
 LOGDIR = ST.LOGS if MINE else ST.REF  # 단계마다 명령 기록 (run_logs/steps · lecture/ref_logs)
 STATE = ST.load_state() if MINE else (json.loads((ST.REF / "state.json").read_text(encoding="utf-8")) if (ST.REF / "state.json").exists() else {})
 PAGES = "https://beaten-by-the-market.github.io/case-projects/kospi-charter-lecture/lecture/단계별보기.html"
@@ -130,6 +131,11 @@ def table(rows: list[dict], cols: list[str], heads: list[str] | None = None, mar
     return f'<div class="tw"><table><thead><tr>{h}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
+def lk(p: Path, text: str) -> str:
+    """내 PC 파일 · 폴더 링크 — 웹 판(GitHub Pages)에는 work/ 가 없어 열리지 않으니 글자만 둔다."""
+    return f'<a href="{url(p)}">{text}</a>' if MINE else f'<span class="nolink">{text}</span>'
+
+
 def listing(d: Path, limit: int = 14) -> str:
     if not d.exists():
         return f'<p class="muted">(폴더 없음: {E(d.name)})</p>'
@@ -138,9 +144,9 @@ def listing(d: Path, limit: int = 14) -> str:
     for x in items[:limit]:
         if x.is_dir():
             n = sum(1 for _ in x.iterdir())
-            rows.append(f'<li><span class="ico">📁</span><a href="{url(x)}">{E(x.name)}/</a> <span class="muted">{n}개</span></li>')
+            rows.append(f'<li><span class="ico">📁</span>{lk(x, E(x.name) + "/")} <span class="muted">{n}개</span></li>')
         else:
-            rows.append(f'<li><span class="ico">📄</span><a href="{url(x)}">{E(x.name)}</a> <span class="muted">{size(x.stat().st_size)}</span></li>')
+            rows.append(f'<li><span class="ico">📄</span>{lk(x, E(x.name))} <span class="muted">{size(x.stat().st_size)}</span></li>')
     more = f'<li class="muted">… 외 {len(items) - limit}개</li>' if len(items) > limit else ""
     return f'<ul class="ls">{"".join(rows)}{more}</ul>'
 
@@ -164,7 +170,7 @@ def imgs(d: Path, names: list[str], cap: str = "") -> str:
     for n in names:
         p = d / n
         if p.exists():
-            out += f'<figure><a href="{url(p)}"><img src="{thumb(p)}" alt="{E(n)}"></a><figcaption>{E(n)}</figcaption></figure>'
+            out += f'<figure>{lk(p, f"<img src={chr(34)}{thumb(p)}{chr(34)} alt={chr(34)}{E(n)}{chr(34)}>")}<figcaption>{E(n)}</figcaption></figure>'
     return f'<div class="imgs">{out}</div>' + (f'<p class="muted">{E(cap)}</p>' if cap else "")
 
 
@@ -205,7 +211,9 @@ def card(title: str, path: Path | None, root: Path | None, body: str, how: str =
     if path is not None:
         r = rel(path, root) if root else str(path)
         kind = "폴더" if path.is_dir() else "파일"
-        loc = (f'<div class="loc"><code>{E(r)}</code> <a class="open" href="{url(path)}">{kind} 열기</a></div>')
+        opener = (f'<a class="open" href="{url(path)}">{kind} 열기</a>' if MINE
+                  else f'<span class="here">{kind}{"는" if kind == "폴더" else "은"} 내 PC 판에서 열린다</span>')
+        loc = f'<div class="loc"><code>{E(r)}</code> {opener}</div>'
     hw = f'<div class="how">여는 법 · {how}</div>' if how else ""
     nt = f'<p class="note">{note}</p>' if note else ""
     return f'<div class="card{" wide" if wide else ""}"><h4>{title}</h4>{loc}{sl}{hw}<div class="body">{body}</div>{nt}</div>'
@@ -783,6 +791,10 @@ code{font-family:Consolas,"D2Coding",monospace;font-size:.9em;overflow-wrap:anyw
 .res .cmd{margin-top:10px}.res .cmd code{font-size:13px}pre.tail{margin-top:4px;max-height:220px;font-size:12.5px}
 .b{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:9px;border:1px solid var(--line);color:var(--mut)}
 .b.ok{border-color:#2e7d32;color:#2e7d32}.b.no{border-color:var(--hot);color:var(--hot)}
+.start{border:2px solid var(--hot);border-radius:6px;padding:12px 18px;margin:16px 0 0;max-width:980px;font-size:15.5px;background:var(--soft)}
+.start ol{margin:6px 0 4px;padding-left:22px}.start li{margin:3px 0}.start p{margin:6px 0 0;color:var(--mut);font-size:13.5px}
+.nolink{color:var(--ink)}.here{margin-left:8px;font-size:12.5px;color:var(--mut)}
+.fresh{position:fixed;top:14px;right:18px;z-index:9;background:var(--acc);color:#fff;padding:8px 14px;border-radius:6px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .guide{border:1px solid var(--line);border-left:4px solid var(--acc);padding:12px 16px;margin:16px 0 0;font-size:14.5px;max-width:980px}
 .guide ol{margin:6px 0 0;padding-left:22px}
 @media(max-width:820px){.wrap{display:block}nav{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
@@ -796,15 +808,27 @@ def main() -> None:
     if MINE:
         n = sum(1 for x in ST.ORDER if done(x))
         intro = (f"<p><b>내 PC 판</b> — 내가 한 단계의 결과를 내 실습 사본에서 읽어 넣었다({now} · {n}/{len(ST.ORDER)} 단계). "
-                 f'단계가 끝날 때마다 다시 만들어지니 <b>새로고침</b>해서 본다. 먼저 돌려 본 결과: <a href="{PAGES}" target="_blank" rel="noopener">웹 판</a>.</p>')
+                 f'단계가 끝나면 <b>이 페이지가 몇 초 안에 스스로 새로고침된다</b>(보던 자리 그대로). 먼저 돌려 본 결과: <a href="{PAGES}" target="_blank" rel="noopener">웹 판</a>.</p>')
     else:
-        intro = (f"<p><b>먼저 돌려 본 판</b> — 처음부터 끝까지 한 번 먼저 돌려 본 결과({now} 에 실습 사본에서 읽어 넣었다). "
-                 "내 PC 에서 돌리면 내 결과로 된 <code>lecture/단계별보기_내PC.html</code> 이 생긴다.</p>")
+        intro = ('<div class="start"><b>처음이면 이 순서로</b><ol>'
+                 "<li>이 웹 페이지에서는 <b>0-1 준비</b>만 한다 — 아래 0-1 의 파란 상자 문장을 Claude 앱에 붙여 넣는다.</li>"
+                 "<li>준비가 끝나면 Claude 앱에서 폴더를 <code>case-projects\\kospi-charter-lecture</code> 로 다시 열고 <b>\"단계별 보기 열어 줘\"</b>라고 한다.</li>"
+                 "<li>열린 <b>내 PC 판</b>(<code>lecture/단계별보기_내PC.html</code>)에서 0-2 부터 이어 간다 — 내 결과가 나오고, 파일 · 폴더도 거기서 열린다.</li></ol>"
+                 f"<p>이 웹 판은 처음부터 끝까지 한 번 <b>먼저 돌려 본 결과</b>다({now} 에 실습 사본에서 읽어 넣었다). 내 결과와 견줄 때 본다.</p></div>")
     guide = ('<div class="guide"><b>이렇게 따라 한다</b><ol>'
              "<li>파란 상자 <b>'Claude 앱에 입력'</b>의 말을 복사해 Claude 앱(Code 탭)에 붙여 넣고 보낸다. 명령어는 몰라도 된다.</li>"
              "<li>Claude 가 그 단계를 돌리고, 받은 것 · 먼저 돌린 결과와 같은지 · 다음에 입력할 말을 알려 준다. 서브에이전트 단계는 Claude 가 서브에이전트를 띄워 기다린다.</li>"
-             "<li><code>단계별보기_내PC.html</code> 을 새로고침하면 그 단계에 <b>내 PC 에서 돈 결과</b>(받은 파일 · 표 · 먼저 돌린 결과와 같음/다름)가 나온다.</li>"
+             "<li>단계가 끝나면 열어 둔 <code>단계별보기_내PC.html</code> 이 스스로 새로고침되어, 그 단계에 <b>내 PC 에서 돈 결과</b>(받은 파일 · 표 · 먼저 돌린 결과와 같음/다름)가 나온다.</li>"
              "<li>단계는 차례대로만 돈다. 0-1 준비는 처음 한 번, 0-2 키 넣기는 <b>사람이</b> 메모장에 붙여 넣는다(대화창에 붙여 넣지 않는다).</li></ol></div>")
+    ver = f"{datetime.now():%Y%m%d%H%M%S%f}"
+    # 내 PC 판: step.py 가 단계마다 이 페이지와 옆의 단계별보기_내PC.js(판 번호)를 다시 쓴다 → 3초마다 판 번호를 읽어 바뀌었으면 새로고침
+    watch = ("" if not MINE else
+             "<script>(function(){const V='" + ver + "',K='kc-scroll';"
+             "const y=sessionStorage.getItem(K);if(y!==null){sessionStorage.removeItem(K);addEventListener('load',()=>{scrollTo(0,+y);"
+             "const n=document.createElement('div');n.className='fresh';n.textContent='새 결과로 바뀌었습니다';document.body.appendChild(n);setTimeout(()=>n.remove(),4000)})}"
+             "setInterval(()=>{const s=document.createElement('script');s.src='" + VER_JS.name + "?t='+Date.now();"
+             "s.onload=()=>{s.remove();if(window.KC_VER&&window.KC_VER!==V){sessionStorage.setItem(K,String(scrollY));location.reload()}};"
+             "s.onerror=()=>s.remove();document.head.appendChild(s)},3000)})()</script>")
     page = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>kospi-charter 실습: 단계별 보기{" (내 PC)" if MINE else ""}</title><style>{CSS}{VD.CSS}</style></head><body>
 <header><h1>kospi-charter 실습: 단계별 보기{" · 내 PC" if MINE else ""}</h1>{intro}{guide}</header>
@@ -816,10 +840,12 @@ const io=new IntersectionObserver(es=>{{for(const e of es)if(e.isIntersecting){{
 document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
 document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{{const t=b.dataset.t;
 try{{await navigator.clipboard.writeText(t)}}catch(e){{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}}
-b.textContent='복사됨';b.classList.add('ok');setTimeout(()=>{{b.textContent='복사';b.classList.remove('ok')}},1500)}}))}}</script></body></html>"""
+b.textContent='복사됨';b.classList.add('ok');setTimeout(()=>{{b.textContent='복사';b.classList.remove('ok')}},1500)}}))}}</script>{watch}</body></html>"""
     page = page.replace("—", "-")  # 페이지에 넣은 파일 내용(로그 · 지시문 등)의 em-dash 도 없앤다 (2026-12-13 요청)
     page = re.sub(r"[A-Za-z]:(?:\\\\|\\|/)+Users(?:\\\\|\\|/)+[^\\/\s`'\"&<]+(?:\\\\|\\|/)+", "~/", page)  # 넣은 파일 속 이 PC 사용자 폴더를 가린다 (공개 레포)
     OUT.write_text(page, encoding="utf-8")
+    if MINE:  # 페이지를 다 쓴 뒤 판 번호를 바꾼다 — 열어 둔 페이지가 이것을 보고 새로고침한다
+        VER_JS.write_text(f'window.KC_VER="{ver}";\n', encoding="utf-8")
     print(f"→ {OUT}  ({OUT.stat().st_size / 1024:,.0f} KB)")
 
 
