@@ -106,6 +106,13 @@ def jpre(o) -> str:
     return pre(json.dumps(o, ensure_ascii=False, indent=1), "json")
 
 
+def cell(c: str, v) -> str:
+    s = str(v if v is not None else "")
+    if c in ("rcept_no", "접수번호") and re.fullmatch(r"\d{14}", s):
+        return f'<td><a href="{DART}{s}" target="_blank" rel="noopener">{s}</a></td>'
+    return f"<td>{E(cut(s, 120))}</td>"
+
+
 def table(rows: list[dict], cols: list[str], heads: list[str] | None = None, mark=None) -> str:
     if not rows:
         return '<p class="muted">(행 없음)</p>'
@@ -113,7 +120,7 @@ def table(rows: list[dict], cols: list[str], heads: list[str] | None = None, mar
     body = ""
     for r in rows:
         tr = ' class="mark"' if mark and mark(r) else ""
-        body += f"<tr{tr}>" + "".join(f"<td>{E(cut(str(r.get(c, '')), 120))}</td>" for c in cols) + "</tr>"
+        body += f"<tr{tr}>" + "".join(cell(c, r.get(c, "")) for c in cols) + "</tr>"
     return f'<div class="tw"><table><thead><tr>{h}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
@@ -155,7 +162,39 @@ def imgs(d: Path, names: list[str], cap: str = "") -> str:
     return f'<div class="imgs">{out}</div>' + (f'<p class="muted">{E(cap)}</p>' if cap else "")
 
 
-def card(title: str, path: Path | None, root: Path | None, body: str, how: str = "", note: str = "", wide: bool = False) -> str:
+DART = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo="
+
+
+def dart_src(path: Path | None) -> list[tuple[str, str]]:
+    """카드 파일 · 폴더가 든 공시 폴더에서 DART 원문 주소를 찾는다 (meta.json 또는 폴더 이름의 접수번호)."""
+    if path is None:
+        return []
+    p = path if path.is_dir() else path.parent
+    for q in [p, *p.parents][:4]:
+        m = q / "meta.json"
+        if m.exists():
+            try:
+                d = json.loads(m.read_text(encoding="utf-8"))
+            except Exception:
+                d = {}
+            if d.get("att_url"):
+                return [("정관 원문", d["att_url"]), ("사업보고서", DART + d["rcpNo"])] if d.get("rcpNo") else [("정관 원문", d["att_url"])]
+            if d.get("dart_url"):
+                return [("소집공고 원문", d["dart_url"])]
+        mm = re.fullmatch(r"\d{8}_(\d{14})", q.name)
+        if mm and q.parent.parent.name.startswith("agm"):
+            return [("소집공고 원문", DART + mm.group(1))]
+    return []
+
+
+def card(title: str, path: Path | None, root: Path | None, body: str, how: str = "", note: str = "", wide: bool = False,
+         src: list[tuple[str, str]] | None = None) -> str:
+    links, seen, named = [], set(), {u: lab for lab, u in (src or []) if u}  # 같은 주소면 따로 준 이름을 쓴다
+    for lab, u in dart_src(path) + (src or []):
+        if u and u not in seen:
+            seen.add(u)
+            links.append(f'<a class="open" href="{E(u)}" target="_blank" rel="noopener">{E(named.get(u, lab))}</a>')
+    sl = f'<div class="src"><span>공시 원문</span>{"".join(links)}</div>' if links else ""
     loc = ""
     if path is not None:
         r = rel(path, root) if root else str(path)
@@ -163,7 +202,7 @@ def card(title: str, path: Path | None, root: Path | None, body: str, how: str =
         loc = (f'<div class="loc"><code>{E(r)}</code> <a class="open" href="{url(path)}">{kind} 열기</a></div>')
     hw = f'<div class="how">여는 법 · {how}</div>' if how else ""
     nt = f'<p class="note">{note}</p>' if note else ""
-    return f'<div class="card{" wide" if wide else ""}"><h4>{title}</h4>{loc}{hw}<div class="body">{body}</div>{nt}</div>'
+    return f'<div class="card{" wide" if wide else ""}"><h4>{title}</h4>{loc}{sl}{hw}<div class="body">{body}</div>{nt}</div>'
 
 
 def step(sid: str, num: str, title: str, does: str, runs: str, cards: list[str], tip: str = "") -> str:
@@ -210,7 +249,13 @@ def part1() -> tuple[str, list[tuple[str, str]]]:
         code("python -X utf8 lecture/reset_set.py --root <사본>/kospi-charter --apply") + " (강의 전에 해 둔다)",
         [card("시연 세트 14사", HERE / "lecture_set.csv", HERE.parent,
               table(sset, ["순서", "구분", "회사", "종목코드", "정관 형태", "첨부 정관 태그", "지금 태그", "보여 줄 것"]),
-              "엑셀", wide=True)])
+              "엑셀", wide=True),
+         card("대시보드로 보기: 세트를 뺀 상태와 다 받은 뒤", None, None,
+              '<p class="dash"><a class="open" href="site_reset/index.html" target="_blank" rel="noopener">세트를 뺀 대시보드</a>'
+              '<a class="open" href="../../kospi-charter/site/index.html" target="_blank" rel="noopener">원래 대시보드 (다 받은 뒤)</a></p>'
+              "<p>두 화면에서 같은 회사를 검색해 본다. 예: <b>현대모비스</b>는 세트를 뺀 대시보드에서는 '조회 결과가 없습니다', 원래 대시보드에서는 정관no 와 근거 조문이 나온다.</p>",
+              "", "세트를 뺀 대시보드는 표에서 14사 행만 뺀 사본이다(<code>lecture/make_reset_site.py</code>). 맨 위 요약 숫자는 다시 세지 않았다. "
+              "1부를 다 돌리면 사본의 대시보드(<code>site/</code>)가 원래 대시보드와 같아진다.")])
 
     # 1-2
     kakao = by["카카오"]
@@ -248,7 +293,7 @@ def part1() -> tuple[str, list[tuple[str, str]]]:
     cards = [
         card("① 사업보고서 화면의 첨부 목록 (카카오)", R / "data/interim/s03_main.json", R,
              jpre({kakao["접수번호"]: {"att": k3.get("att", [])[:6], "rcept_no_new": k3.get("rcept_no_new")}}), "크롬",
-             "DART 화면 왼쪽 위 '첨부' 선택 상자의 목록. 제목이 <b>정관</b>인 것을 고른다."),
+             "DART 화면 왼쪽 위 '첨부' 선택 상자의 목록. 제목이 <b>정관</b>인 것을 고른다.", src=[("사업보고서 (카카오)", kakao["DART"])]),
         card("② 텍스트 정관 폴더 (미창석유공업)", md, R, listing(md), "탐색기",
              "<code>viewer_01.html</code> 을 크롬으로 열면 DART 정관 화면 그대로 · <code>charter.txt</code> = 글만 뽑은 것"),
         card("　└ charter.txt: '이익배당' 조", md / "charter.txt", R, pre(excerpt(md / "charter.txt", ["제44조", "이익배당"], 1, 14)), "메모장"),
@@ -307,7 +352,8 @@ def part1() -> tuple[str, list[tuple[str, str]]]:
                       "엑셀", "공고 1건 = 1행. 칠한 행 = 동양(제출 뒤 공고 1건, 정관의 변경 있음)", wide=True))
     cards.append(card("주주총회 결과 (KIND): 가결 여부", R / "data/interim/s09e_agm_results.json", R,
                       jpre(trim({k: v for k, v in rj(R / "data/interim/s09e_agm_results.json").items() if v.get("stock_code") == by["신풍"]["종목코드"]}, items=3)),
-                      "메모장", "'주주총회소집결의'는 받지 않는다. 가결 여부는 KIND 주주총회결과로 본다. (신풍)"))
+                      "메모장", "'주주총회소집결의'는 받지 않는다. 가결 여부는 KIND 주주총회결과로 본다. (신풍)",
+                      src=[("KIND 주총 결과 (신풍)", by["신풍"]["KIND 주주총회결과"]), ("소집공고 (신풍)", by["신풍"]["근거 소집공고"])]))
     add("p1-5", "1-5", "주주총회소집공고 목록 받기",
         "OpenDART 에 주주총회소집공고(E006) 최종본 목록을 시장 전체로 받아 코스피 회사만 거른다. 회사마다 사업보고서 낸 날 ~ 기준일 공고를 센다(앞선 공고는 s09i · s09j).",
         code("scripts/s05_agm_list.py") + " · " + code("s09i_pre_agm.py") + " · " + code("s09j_early_agm.py list") + " · KIND " + code("s09e_agm_result_kind.py"), cards)
@@ -361,7 +407,8 @@ def part1() -> tuple[str, list[tuple[str, str]]]:
         body = (pre(excerpt(d / "정관의변경.txt", keys, 3, 12)) if d else '<p class="muted">(폴더 없음)</p>') + extra
         body = VD.special_intro(name) + '<div class="fh">결과물</div>' + body
         cards.append(((int(r['순서']), 0), card(f"{r['순서']}. {name}: {r['보여 줄 것']}", d / "정관의변경.txt" if d else None, R, body, "메모장",
-                          f"태그 {r['첨부 정관 태그']} → {r['지금 태그']}" + (" · 아래는 KIND 주주총회결과" if res else ""))))
+                          f"태그 {r['첨부 정관 태그']} → {r['지금 태그']}" + (" · 아래는 KIND 주주총회결과" if res else ""),
+                          src=[("KIND 주총 결과", (res or {}).get("result_url") or r["KIND 주주총회결과"]), ("사업보고서", r["DART"])])))
     for name, keys in [("현대모비스", ["⑥"]), ("한미반도체", ["3월 7일", "3월7일"]), ("한화머시너리앤서비스홀딩스", ["제60조", "이익배당"])]:
         r = by[name]
         f = R / r["정관 전문(열어 볼 파일)"]
@@ -370,14 +417,18 @@ def part1() -> tuple[str, list[tuple[str, str]]]:
             gd = R / r["그림 폴더"]
             body += imgs(gd, sorted(p.name for p in gd.glob("*.jpg"))[:2]) if gd.exists() else ""
         body = VD.special_intro(name) + '<div class="fh">결과물</div>' + body
-        cards.append(((int(r['순서']), 0), card(f"{r['순서']}. {name}: {r['보여 줄 것']}", f, R, body, "메모장", f"태그 {r['첨부 정관 태그']} → {r['지금 태그']} · 근거 {r['근거 조문']}")))
+        cards.append(((int(r['순서']), 0), card(f"{r['순서']}. {name}: {r['보여 줄 것']}", f, R, body, "메모장", f"태그 {r['첨부 정관 태그']} → {r['지금 태그']} · 근거 {r['근거 조문']}",
+                          src=[(r["근거 공시"].split(" ")[0] if name.startswith("한화") else "사업보고서", r["DART"])])))
     sy = rj(R / "data/interim/s09f_prev.json").get(by["삼양패키징"]["종목코드"], {}) if (R / "data/interim/s09f_prev.json").exists() else {}
     if sy:
         cards.append(((int(by["삼양패키징"]["순서"]), 1), card("10. 삼양패키징: 전년도 사업보고서 정관으로 다시 판별 (s09f_prev.json)", R / "data/interim/s09f_prev.json", R,
                           jpre({k: sy.get(k) for k in ("prev_report_nm", "prev_rcept_no", "charter_fulltext_txt")} |
                                {"output.tag": (sy.get("output") or {}).get("tag"),
                                 "notices": [{"rcept_no": n["rcept_no"], "tag_after": (n.get("output") or {}).get("tag_after")} for n in sy.get("notices") or []]}),
-                          "메모장", "올해 첨부 정관 PDF 가 잠겨 → 전년도 정관(정관yes) + 2026.02 주총 안건(정관no)")))
+                          "메모장", "올해 첨부 정관 PDF 가 잠겨 → 전년도 정관(정관yes) + 2026.02 주총 안건(정관no)",
+                          src=[("전년도 사업보고서", DART + sy["prev_rcept_no"]) if sy.get("prev_rcept_no") else ("", ""),
+                               ("올해 사업보고서", by["삼양패키징"]["DART"])]
+                              + [("소집공고 " + n["rcept_no"][:8], DART + n["rcept_no"]) for n in sy.get("notices") or []])))
     cards = [c for _, c in sorted(cards, key=lambda x: x[0])]  # 회사 번호 순 (소집공고 · 정관 글 카드를 따로 만들어 섞였다)
     cards.insert(0, card("견줄 기준: 보통 회사의 경로", None, None, VD.legend() + VD.flow(VD.BASE, "보통 회사는 이 다섯 단계로 끝난다"), "",
                          "아래 회사마다 '무엇이 특이한가'와 업무 흐름을 그렸다. 빨간 번호 단계가 보통 회사에는 없는, 더 받거나 따로 판단한 부분이다."))
@@ -451,7 +502,8 @@ def part2() -> tuple[str, list[tuple[str, str]]]:
         cards.append(card(f"정관 폴더: 신한알파리츠 {'작년' if d == ad[-2] else '새것'}", d, R, listing(d, 8), "탐색기"))
     if diff:
         cards.append(card("SK리츠: 새 정관이 작년과 다른 곳", sk[-1], R, pre(diff, "diff"), "메모장 두 개를 나란히",
-                          "리츠 4사는 글자가 똑같고 SK리츠만 166자 늘었다. 2026.9.17 개정(전자주주총회 조항 신설 등)이다. 글이 바뀌어 배당 조항 발췌도 달라졌으므로 다시 판별 → 그래도 정관yes", wide=True))
+                          "리츠 4사는 글자가 똑같고 SK리츠만 166자 늘었다. 2026.9.17 개정(전자주주총회 조항 신설 등)이다. 글이 바뀌어 배당 조항 발췌도 달라졌으므로 다시 판별 → 그래도 정관yes", wide=True,
+                          src=[("작년 " + lab, u) for lab, u in dart_src(sk[-2])] if len(sk) > 1 else None))
     add("p2-2", "2-2", "DART 화면 · 정관: 새 보고서만 받기",
         "같은 보고서는 DART 화면을 다시 받지 않고, 같은 첨부 정관은 받아 둔 폴더를 그대로 쓴다. 새 정관은 작년 폴더 <b>옆에</b> 새 폴더로 생긴다.",
         code("s03_dart_main.py") + " → " + code("s04_charter.py") + " → " + code("s04c · s04b · s04d pack"), cards)
@@ -464,7 +516,7 @@ def part2() -> tuple[str, list[tuple[str, str]]]:
     cj = next((R / "data/agm").glob("000120_*/20261118_20261118000109"), None)
     yes = lambda r: str(r["has_charter_amend"]).lower() in ("true", "1", "y")  # noqa: E731
     cards = [card(f"새 소집공고 {len(na)}건 (11/17 ~ 12/12 · 원본 {len(ao)} → {len(an)})", R / "data/final/agm_notices.csv", R,
-                  table(na, ["rcept_dt", "corp_name", "report_nm", "agm_kind", "has_charter_amend"], ["접수일", "회사", "보고서명", "주총", "정관의 변경"], mark=yes),
+                  table(na, ["rcept_dt", "corp_name", "report_nm", "rcept_no", "agm_kind", "has_charter_amend"], ["접수일", "회사", "보고서명", "접수번호", "주총", "정관의 변경"], mark=yes),
                   "엑셀", f"칠한 행 = '정관의 변경' 안건이 있는 공고 {sum(map(yes, na))}건. 그중 배당기준일 문구가 걸린 것은 CJ대한통운 1건", wide=True)]
     if cj:
         cards.append(card("CJ대한통운 11/18 임시주총: 정관의변경.txt", cj / "정관의변경.txt", R, pre(excerpt(cj / "정관의변경.txt", ["기준일", "배당"], 4, 16)), "메모장",
@@ -536,6 +588,8 @@ section h3{font-size:21px;line-height:1.3;margin:0 0 10px;font-weight:700;displa
 .loc{font-size:13px;color:var(--mut);word-break:break-all}.loc code{font-size:13px}
 .open{margin-left:8px;font-size:13px;color:var(--acc);text-decoration:none;white-space:nowrap;border-bottom:1px solid currentColor}
 .open::after{content:" ↗"}
+.dash .open{margin:0 18px 0 0;font-size:15px;font-weight:600}
+.src{font-size:13px;color:var(--mut);margin-top:2px}.src span{margin-right:2px}.src .open{margin-left:10px}
 .how{font-size:13px;color:var(--mut);margin:2px 0 10px}
 .body{margin-top:8px}
 pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:3px;padding:12px 14px;font:13px/1.55 Consolas,"D2Coding",monospace;white-space:pre-wrap;word-break:break-all;max-height:360px;overflow:auto}
