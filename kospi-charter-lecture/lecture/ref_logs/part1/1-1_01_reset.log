@@ -1,0 +1,70 @@
+========================================================================
+시연 세트 14사 빼기 — 실행
+사본: ~/Desktop\kcl-fresh4\case-projects\kospi-charter-lecture\work\part1\kospi-charter
+========================================================================
+
+1) 정관 · 소집공고 폴더 45개 (179개 파일)
+   data/charter/000670_영풍
+   data/charter/001080_MH머트리얼즈
+   data/charter/001520_동양
+   data/charter/001550_조비
+   data/charter/002350_넥센타이어
+   data/charter/002870_신풍
+   data/charter/003650_미창석유공업
+   data/charter/012330_현대모비스
+   data/charter/028670_팬오션
+   data/charter/035720_카카오
+   data/charter/042700_한미반도체
+   data/charter/069640_한세엠케이
+   data/charter/272550_삼양패키징
+   data/charter_absent/0220W0_한화머시너리앤서비스홀딩스
+   data/charter_absent_src/0220W0_한화머시너리앤서비스홀딩스
+   data/agm/001520_동양
+   data/agm/002870_신풍
+   data/agm/012330_현대모비스
+   data/agm/069640_한세엠케이
+   data/agm/272550_삼양패키징
+   data/agm_pre/000670_영풍
+   data/agm_pre/001080_MH머트리얼즈
+   data/agm_pre/001520_동양
+   data/agm_pre/001550_조비
+   data/agm_pre/002350_넥센타이어
+   data/agm_pre/002870_신풍
+   data/agm_pre/003650_미창석유공업
+   data/agm_pre/012330_현대모비스
+   data/agm_pre/028670_팬오션
+   data/agm_pre/035720_카카오
+   data/agm_pre/042700_한미반도체
+   data/agm_pre/069640_한세엠케이
+   data/agm_pre/272550_삼양패키징
+   data/agm_early/000670_영풍
+   data/agm_early/001080_MH머트리얼즈
+   data/agm_early/001520_동양
+   data/agm_early/001550_조비
+   data/agm_early/002350_넥센타이어
+   data/agm_early/002870_신풍
+   data/agm_early/003650_미창석유공업
+   data/agm_early/012330_현대모비스
+   data/agm_early/035720_카카오
+   data/agm_early/042700_한미반도체
+   data/agm_early/069640_한세엠케이
+   data/agm_absent/0220W0_한화머시너리앤서비스홀딩스
+
+2) DART 화면 캐시 0개 (사업보고서 화면 · 정관 첨부 화면)
+   s03_main.json 의 기록 13개 — 지우면 s03 이 이 보고서 화면을 다시 받는다
+
+3) 전사 결과
+   data/interim/s04d_pages.json: 13쪽 · data/raw/llm_ocr/results.jsonl: 13줄
+   data/interim/absent/s04d_pages.json: 15쪽 · data/raw/llm_ocr_absent/results.jsonl: 15줄
+   서브에이전트가 쓴 그 쪽 전사: 0개
+
+4) 태그 판별 결과
+   data/interim/s09b_results.jsonl: 14줄
+   data/interim/s09b_results_absent.jsonl: 1줄
+   서브에이전트 출력에 남은 옛 판별: 0개 []
+
+5) data/interim/s09i_targets.json: 세트 회사 공고 표시 13개
+
+5) data/interim/s09j_targets.json: 세트 회사 공고 표시 32개
+
+완료. 백업: ~/Desktop\kcl-fresh4\case-projects\kospi-charter-lecture\lecture\backup_part1

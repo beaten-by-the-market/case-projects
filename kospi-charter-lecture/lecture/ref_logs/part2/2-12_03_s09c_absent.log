@@ -1,0 +1,72 @@
+{
+ "built_at": "2026-12-13T23:23:08",
+ "n": 52,
+ "tag": {
+  "정관no": 29,
+  "정관yes": 11,
+  "정관yesorno": 12
+ },
+ "llm_tag": {
+  "정관no": 23,
+  "정관yes": 11,
+  "정관yesorno": 15,
+  "확인필요": 3
+ },
+ "route": {
+  "배당조항": 38,
+  "배당조항→기준일조항 참조": 12,
+  "기준일조항(배당 명시 없음)": 1,
+  "기준일조항(배당 명시)": 1
+ },
+ "interim": {
+  "이사회결정": 14,
+  "없음": 36,
+  "확인필요": 1,
+  "고정": 1
+ },
+ "quarterly": {
+  "없음": 42,
+  "이사회결정": 6,
+  "고정": 3,
+  "혼합": 1
+ },
+ "confidence": {
+  "높음": 36,
+  "보통": 10,
+  "낮음": 6
+ },
+ "llm_mode": {
+  "excerpt": 52
+ },
+ "quote_ok": {
+  "True": 52
+ },
+ "rule_vs_llm": {
+  "정관no|정관no": 20,
+  "정관yes|정관yesorno": 1,
+  "정관yes|?": 2,
+  "정관no|정관yesorno": 3,
+  "정관yes|참조": 2,
+  "정관yes|정관yes": 6,
+  "정관yesorno|정관yesorno": 13,
+  "정관yesorno|정관yes": 1,
+  "정관yesorno|정관no": 1,
+  "확인필요|정관yesorno": 3
+ },
+ "review": 21,
+ "reviewed": 22,
+ "later_amend_dividend": 1,
+ "agm_checked": 1,
+ "agm_amends_record_date": 0,
+ "tag_after_agm": {
+  "정관no": 29,
+  "정관yes": 11,
+  "정관yesorno": 12
+ },
+ "tag_to_after_agm": {},
+ "prompt_sha256": {
+  "73cb15a5ef04e7a3a054c9c33c1932418576469918172b630a772058a540bda4": 1,
+  "f3cf17821a7e9bd23be7774cfeb6370024084e66d252b246cd6537cb80053974": 51
+ }
+}
+→ data\final\charter_dividend_record_date_absent.json · data\final\charter_dividend_record_date_absent.csv
