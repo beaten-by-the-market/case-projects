@@ -22,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
-import step as ST  # 단계 정의 · 한 것 기록 · 강사 기록과 견주기 (같은 폴더)
+import step as ST  # 단계 정의 · 한 것 기록 · 먼저 돌린 결과와 견주기 (같은 폴더)
 import viewer_diagrams as VD  # 개괄 · 특이 케이스 도식 (같은 폴더)
 from paths import P1, P2, REPO
 
@@ -238,10 +238,10 @@ def log_text(sid: str, label: str) -> str:
 
 def result_block(sid: str) -> str:
     s, r = ST.BY[sid], STATE.get(sid, {})
-    who = "내 PC" if MINE else "강사 PC"
+    who = "내 PC" if MINE else "먼저 돌려 본 PC"
     if not r:
         return (f'<div class="res wait"><b>아직 안 한 단계</b> 위 말을 Claude 앱에 입력하면 여기에 내 결과가 나온다. '
-                f'<a href="{PAGES}#s{sid}" target="_blank" rel="noopener">강사 PC 결과 보기</a></div>') if MINE else ""
+                f'<a href="{PAGES}#s{sid}" target="_blank" rel="noopener">먼저 돌린 결과 보기</a></div>') if MINE else ""
     st = {"done": "끝", "failed": "실패", "agents": "서브에이전트 차례"}.get(r.get("status"), r.get("status", ""))
     rows, nsame, ndiff = [], 0, 0
     allc = s["cmds"] + s.get("finish", [])
@@ -254,15 +254,15 @@ def result_block(sid: str) -> str:
             same, diff = ST.compare(s, k, allc[k - 1][0], p)
             nsame += same == "같음"
             ndiff += same == "다름"
-            badge = f' <span class="b {"ok" if same == "같음" else "no" if same == "다름" else ""}">강사 PC 와 {same}</span>'
+            badge = f' <span class="b {"ok" if same == "같음" else "no" if same == "다름" else ""}">먼저 돌린 결과와 {same}</span>'
             if diff:
-                tail += ["", "─ 강사 PC 와 다른 줄 ─"] + [("강사  " if x[0] == "-" else "내 PC ") + x[1:] for x in diff]
+                tail += ["", "─ 먼저 돌린 결과와 다른 줄 ─"] + [("먼저 돌린 결과 " if x[0] == "-" else "내 PC ") + x[1:] for x in diff]
         sec = next((c["sec"] for c in r.get("cmds", []) if c["cmd"] == txt), None)
         rows.append(f'<div class="cmd"><code>{E(txt)}</code>{badge} <span class="muted">{"" if sec is None else f"{sec:.0f}초"}</span>'
                     f'{pre(chr(10).join(tail), "tail")}</div>')
     head = f'<b>{who} · {st}</b> {E(r.get("at", ""))} · {r.get("sec", 0):.0f}초'
     if MINE and (nsame or ndiff):
-        head += f' · 강사 PC 와 <span class="b {"ok" if not ndiff else "no"}">같음 {nsame} · 다름 {ndiff}</span>'
+        head += f' · 먼저 돌린 결과와 <span class="b {"ok" if not ndiff else "no"}">같음 {nsame} · 다름 {ndiff}</span>'
     if r.get("agents"):
         head += " · 서브에이전트: " + E(" / ".join(r["agents"]))
     return f'<details class="res"{" open" if MINE else ""}><summary>{head}</summary>{"".join(rows)}</details>'
@@ -294,7 +294,7 @@ def step(sid: str, cards_fn=None, tip: str = "") -> str:
 def static(sid: str, num: str, title: str, does: str, cards_fn, gate: str | None = None) -> str:
     """입력 없이 보는 마당 (0 한눈에 · 1부 특이 케이스 · 2-0 기간)."""
     if gate and MINE and not done(gate):
-        body = f'<p class="muted">{gate} 단계를 하면 내 결과로 나온다. <a href="{PAGES}#{sid}" target="_blank" rel="noopener">강사 PC 결과 보기</a></p>'
+        body = f'<p class="muted">{gate} 단계를 하면 내 결과로 나온다. <a href="{PAGES}#{sid}" target="_blank" rel="noopener">먼저 돌린 결과 보기</a></p>'
     else:
         try:
             body = "".join(cards_fn())
@@ -325,10 +325,10 @@ CODES = {r["종목코드"] for r in SSET}
 def c1_1():
     return [card("시연 세트 14사", HERE / "lecture_set.csv", HERE.parent,
                  table(SSET, ["순서", "구분", "회사", "종목코드", "정관 형태", "첨부 정관 태그", "지금 태그", "보여 줄 것"]), "엑셀", wide=True),
-            card("대시보드로 보기: 세트를 뺀 상태와 다 받은 뒤 (강사 PC 결과)", None, None,
+            card("대시보드로 보기: 세트를 뺀 상태와 다 받은 뒤 (먼저 돌린 결과)", None, None,
                  '<p class="dash"><a class="open" href="site_reset/index.html" target="_blank" rel="noopener">세트를 뺀 대시보드</a><a class="open" href="site_part1/index.html" target="_blank" rel="noopener">1부 결과 대시보드 (다 받은 뒤)</a></p>'
                  "<p>두 화면에서 같은 회사를 검색해 본다. 예: <b>현대모비스</b>는 세트를 뺀 대시보드에서는 '조회 결과가 없습니다', 1부 결과 대시보드에서는 정관no 와 근거 조문이 나온다.</p>",
-                 "", "둘 다 강사 PC 의 1부 사본 대시보드(<code>site/</code>)를 <code>lecture/make_site_copy.py</code> 로 복사한 것이다. "
+                 "", "둘 다 먼저 돌려 본 1부 사본의 대시보드(<code>site/</code>)를 <code>lecture/make_site_copy.py</code> 로 복사한 것이다. "
                  "세트를 뺀 쪽은 표에서 14사 행만 뺐고 맨 위 요약 숫자는 다시 세지 않았다.")]
 
 
@@ -514,7 +514,7 @@ def c1_13():
                        ["회사", "첨부 정관", "지금", "근거 종류", "근거 조문", "확신도"], mark=lambda r: r["tag"] != r["tag_current"]),
                  "엑셀", "칠한 행 = 첨부 정관 태그와 지금 태그가 다른 회사(주총 안건 · 전년도 정관으로 바뀜)", wide=True),
             card("웹페이지 (대시보드)", R / "site" / "index.html", R,
-                 '<p class="dash"><a class="open" href="site_part1/index.html" target="_blank" rel="noopener">1부 결과 대시보드 열기 (강사 PC)</a></p>'
+                 '<p class="dash"><a class="open" href="site_part1/index.html" target="_blank" rel="noopener">1부 결과 대시보드 열기 (먼저 돌린 결과)</a></p>'
                  "<p>'배당기준일' 탭 → 회사 검색 → 근거 문구 · 근거 그림 · DART/KIND 링크. 14사가 다시 들어와 있다.</p>",
                  "크롬", "내 PC 의 대시보드는 Claude 에게 \"내 1부 대시보드 열어 줘\"라고 하면 연다.")]
 
@@ -665,7 +665,7 @@ def c2_11():
 
 
 def c2_12():
-    return [card("웹페이지 (대시보드): 1부 결과와 2부 결과 (강사 PC)", R2 / "site" / "index.html", R2,
+    return [card("웹페이지 (대시보드): 1부 결과와 2부 결과 (먼저 돌린 결과)", R2 / "site" / "index.html", R2,
                  '<p class="dash"><a class="open" href="site_part1/index.html" target="_blank" rel="noopener">1부 결과 (11/16 기준)</a><a class="open" href="site_part2/index.html" target="_blank" rel="noopener">2부 결과 (12/12 기준)</a></p>'
                  "<p>두 화면을 나란히 연다. 예: <b>신한알파리츠</b>는 2부에서 새 사업보고서(2026.11.27)로 근거가 바뀌고, <b>CJ대한통운</b>은 11/18 임시주총 공고가 소집공고 표에 새로 들어온다.</p>",
                  "크롬", "내 PC 의 대시보드는 Claude 에게 \"내 2부 대시보드 열어 줘\"라고 하면 연다.")]
@@ -795,19 +795,19 @@ def main() -> None:
     now = f"{datetime.now():%Y-%m-%d %H:%M}"
     if MINE:
         n = sum(1 for x in ST.ORDER if done(x))
-        intro = (f"<p><b>내 PC 판</b> — 내가 한 단계의 결과를 내 강의 사본에서 읽어 넣었다({now} · {n}/{len(ST.ORDER)} 단계). "
-                 f'단계가 끝날 때마다 다시 만들어지니 <b>새로고침</b>해서 본다. 강사 PC 결과: <a href="{PAGES}" target="_blank" rel="noopener">웹 판</a>.</p>')
+        intro = (f"<p><b>내 PC 판</b> — 내가 한 단계의 결과를 내 실습 사본에서 읽어 넣었다({now} · {n}/{len(ST.ORDER)} 단계). "
+                 f'단계가 끝날 때마다 다시 만들어지니 <b>새로고침</b>해서 본다. 먼저 돌려 본 결과: <a href="{PAGES}" target="_blank" rel="noopener">웹 판</a>.</p>')
     else:
-        intro = (f"<p><b>강사 PC 판</b> — 강사가 처음부터 끝까지 돌린 결과({now} 에 강의 사본에서 읽어 넣었다). "
+        intro = (f"<p><b>먼저 돌려 본 판</b> — 처음부터 끝까지 한 번 먼저 돌려 본 결과({now} 에 실습 사본에서 읽어 넣었다). "
                  "내 PC 에서 돌리면 내 결과로 된 <code>lecture/단계별보기_내PC.html</code> 이 생긴다.</p>")
     guide = ('<div class="guide"><b>이렇게 따라 한다</b><ol>'
              "<li>파란 상자 <b>'Claude 앱에 입력'</b>의 말을 복사해 Claude 앱(Code 탭)에 붙여 넣고 보낸다. 명령어는 몰라도 된다.</li>"
-             "<li>Claude 가 그 단계를 돌리고, 받은 것 · 강사 PC 와 같은지 · 다음에 입력할 말을 알려 준다. 서브에이전트 단계는 Claude 가 서브에이전트를 띄워 기다린다.</li>"
-             "<li><code>단계별보기_내PC.html</code> 을 새로고침하면 그 단계에 <b>내 PC 에서 돈 결과</b>(받은 파일 · 표 · 강사 PC 와 같음/다름)가 나온다.</li>"
+             "<li>Claude 가 그 단계를 돌리고, 받은 것 · 먼저 돌린 결과와 같은지 · 다음에 입력할 말을 알려 준다. 서브에이전트 단계는 Claude 가 서브에이전트를 띄워 기다린다.</li>"
+             "<li><code>단계별보기_내PC.html</code> 을 새로고침하면 그 단계에 <b>내 PC 에서 돈 결과</b>(받은 파일 · 표 · 먼저 돌린 결과와 같음/다름)가 나온다.</li>"
              "<li>단계는 차례대로만 돈다. 0-1 준비는 처음 한 번, 0-2 키 넣기는 <b>사람이</b> 메모장에 붙여 넣는다(대화창에 붙여 넣지 않는다).</li></ol></div>")
     page = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>kospi-charter 강의: 단계별 보기{" (내 PC)" if MINE else ""}</title><style>{CSS}{VD.CSS}</style></head><body>
-<header><h1>kospi-charter 강의: 단계별 보기{" · 내 PC" if MINE else ""}</h1>{intro}{guide}</header>
+<title>kospi-charter 실습: 단계별 보기{" (내 PC)" if MINE else ""}</title><style>{CSS}{VD.CSS}</style></head><body>
+<header><h1>kospi-charter 실습: 단계별 보기{" · 내 PC" if MINE else ""}</h1>{intro}{guide}</header>
 <div class="wrap"><nav>{nav}</nav><main>
 {body}
 </main></div>
