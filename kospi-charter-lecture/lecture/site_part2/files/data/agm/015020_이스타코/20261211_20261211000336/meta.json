@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261211000336",
+ "corp_code": "00134565",
+ "corp_name": "이스타코",
+ "stock_code": "015020",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261211",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000336",
+ "agm_kind": "임시",
+ "has_charter_amend": true,
+ "detect": "code",
+ "n_sections": 1,
+ "section_chars": 569,
+ "charter_amend_txt": "data/agm/015020_이스타코/20261211_20261211000336/정관의변경.txt",
+ "main_xml": "20261211000336.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261211000336.xml",
+   "bytes": 57214,
+   "sha256": "864c374d5fc4277629d98e82e1553c0e16a793a046aba5dd98f0e49d5c2e461d"
+  }
+ ],
+ "folder": "data/agm/015020_이스타코/20261211_20261211000336",
+ "fetched_at": "2026-12-13T12:39:38"
+}

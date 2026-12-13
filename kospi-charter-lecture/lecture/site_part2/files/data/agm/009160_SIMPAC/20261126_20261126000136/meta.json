@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261126000136",
+ "corp_code": "00138260",
+ "corp_name": "SIMPAC",
+ "stock_code": "009160",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261126",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000136",
+ "agm_kind": "임시",
+ "has_charter_amend": true,
+ "detect": "code",
+ "n_sections": 1,
+ "section_chars": 1405,
+ "charter_amend_txt": "data/agm/009160_SIMPAC/20261126_20261126000136/정관의변경.txt",
+ "main_xml": "20261126000136.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261126000136.xml",
+   "bytes": 76962,
+   "sha256": "27c8a0c0aae410310b9d5c6e1ad8d766f1bd4738ecd909e58a71ae5b7a7586ac"
+  }
+ ],
+ "folder": "data/agm/009160_SIMPAC/20261126_20261126000136",
+ "fetched_at": "2026-12-13T12:39:28"
+}

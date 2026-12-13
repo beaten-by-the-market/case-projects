@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261210000554",
+ "corp_code": "00106623",
+ "corp_name": "현대위아",
+ "stock_code": "011210",
+ "report_nm": "[기재정정]주주총회소집공고",
+ "rcept_dt": "20261210",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000554",
+ "agm_kind": "임시",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261210000554.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261210000554.xml",
+   "bytes": 156042,
+   "sha256": "0c8e47c00e9f29e51da2ebc2f70fb28456da222cabf8efde98d4b4860a18bfdf"
+  }
+ ],
+ "folder": "data/agm/011210_현대위아/20261210_20261210000554",
+ "fetched_at": "2026-12-13T12:39:36"
+}

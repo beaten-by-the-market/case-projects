@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261124000212",
+ "corp_code": "00164645",
+ "corp_name": "HMM",
+ "stock_code": "011200",
+ "report_nm": "[기재정정]주주총회소집공고",
+ "rcept_dt": "20261124",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000212",
+ "agm_kind": "임시",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261124000212.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261124000212.xml",
+   "bytes": 96364,
+   "sha256": "7d7d7696d7635fb85edda42be97d3a029de08cbb94916e21b3b22512298cceb5"
+  }
+ ],
+ "folder": "data/agm/011200_HMM/20261124_20261124000212",
+ "fetched_at": "2026-12-13T12:39:25"
+}

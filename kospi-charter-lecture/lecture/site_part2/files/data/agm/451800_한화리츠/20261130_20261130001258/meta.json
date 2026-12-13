@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261130001258",
+ "corp_code": "01669226",
+ "corp_name": "한화리츠",
+ "stock_code": "451800",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261130",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001258",
+ "agm_kind": "임시",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261130001258.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261130001258.xml",
+   "bytes": 67421,
+   "sha256": "ce417f97cb93398f7d083c95a72cca7d7f90424c2ad614915aabab12439adab4"
+  }
+ ],
+ "folder": "data/agm/451800_한화리츠/20261130_20261130001258",
+ "fetched_at": "2026-12-13T12:39:29"
+}

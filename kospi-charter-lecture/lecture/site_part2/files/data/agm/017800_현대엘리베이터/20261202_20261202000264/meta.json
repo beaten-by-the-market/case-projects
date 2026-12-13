@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261202000264",
+ "corp_code": "00164724",
+ "corp_name": "현대엘리베이터",
+ "stock_code": "017800",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261202",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000264",
+ "agm_kind": "임시",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261202000264.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261202000264.xml",
+   "bytes": 116654,
+   "sha256": "d0d6b42f1e7ecaf7f3317a5c71eb81e121cddeaecb64b241699d62682b3ef75b"
+  }
+ ],
+ "folder": "data/agm/017800_현대엘리베이터/20261202_20261202000264",
+ "fetched_at": "2026-12-13T12:39:30"
+}

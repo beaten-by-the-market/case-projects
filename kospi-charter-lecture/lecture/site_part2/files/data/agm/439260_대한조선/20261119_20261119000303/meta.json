@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261119000303",
+ "corp_code": "00182696",
+ "corp_name": "대한조선",
+ "stock_code": "439260",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261119",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119000303",
+ "agm_kind": "임시",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261119000303.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261119000303.xml",
+   "bytes": 97087,
+   "sha256": "739260734d9e49e8e7f0e320ea36dd4aca382d391db72c02a1cdae0c4a8d5b84"
+  }
+ ],
+ "folder": "data/agm/439260_대한조선/20261119_20261119000303",
+ "fetched_at": "2026-12-13T12:39:23"
+}

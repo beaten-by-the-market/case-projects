@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261207000042",
+ "corp_code": "00557508",
+ "corp_name": "GKL",
+ "stock_code": "114090",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261207",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000042",
+ "agm_kind": "임시",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261207000042.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261207000042.xml",
+   "bytes": 102060,
+   "sha256": "93755369658e400eb5a5fd5db1b2c91203fedbfc5fc1a394f9c4ab4bb4f1e6db"
+  }
+ ],
+ "folder": "data/agm/114090_GKL/20261207_20261207000042",
+ "fetched_at": "2026-12-13T12:39:31"
+}

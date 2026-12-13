@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261125000181",
+ "corp_code": "00361008",
+ "corp_name": "한화엔진",
+ "stock_code": "082740",
+ "report_nm": "[기재정정]주주총회소집공고",
+ "rcept_dt": "20261125",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000181",
+ "agm_kind": "임시",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261125000181.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261125000181.xml",
+   "bytes": 84779,
+   "sha256": "f9f5304cde81541437f203f71d9372a25af32feb833218289c1785c559db8ebf"
+  }
+ ],
+ "folder": "data/agm/082740_한화엔진/20261125_20261125000181",
+ "fetched_at": "2026-12-13T12:39:26"
+}

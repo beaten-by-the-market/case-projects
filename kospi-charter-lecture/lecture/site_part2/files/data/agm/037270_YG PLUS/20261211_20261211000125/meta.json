@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261211000125",
+ "corp_code": "00249247",
+ "corp_name": "YG PLUS",
+ "stock_code": "037270",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261211",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000125",
+ "agm_kind": "임시",
+ "has_charter_amend": true,
+ "detect": "code",
+ "n_sections": 1,
+ "section_chars": 1797,
+ "charter_amend_txt": "data/agm/037270_YG PLUS/20261211_20261211000125/정관의변경.txt",
+ "main_xml": "20261211000125.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261211000125.xml",
+   "bytes": 57742,
+   "sha256": "140c69fe7b0741fbd2cdfb354b897774be390fb7c05a6428ea9e76caae11f127"
+  }
+ ],
+ "folder": "data/agm/037270_YG PLUS/20261211_20261211000125",
+ "fetched_at": "2026-12-13T12:39:37"
+}

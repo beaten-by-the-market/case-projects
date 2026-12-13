@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261124000523",
+ "corp_code": "00105606",
+ "corp_name": "금호에이치티",
+ "stock_code": "214330",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261124",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000523",
+ "agm_kind": "임시",
+ "has_charter_amend": true,
+ "detect": "code",
+ "n_sections": 1,
+ "section_chars": 1693,
+ "charter_amend_txt": "data/agm/214330_금호에이치티/20261124_20261124000523/정관의변경.txt",
+ "main_xml": "20261124000523.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261124000523.xml",
+   "bytes": 57218,
+   "sha256": "6594c89c5e3b0bb77939fc9221dd92b9cbe7d127eeb33f9a1af6053f0c54280b"
+  }
+ ],
+ "folder": "data/agm/214330_금호에이치티/20261124_20261124000523",
+ "fetched_at": "2026-12-13T12:39:25"
+}

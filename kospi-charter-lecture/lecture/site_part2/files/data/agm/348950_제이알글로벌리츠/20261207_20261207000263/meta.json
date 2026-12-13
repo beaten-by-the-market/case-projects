@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261207000263",
+ "corp_code": "01415892",
+ "corp_name": "제이알글로벌리츠",
+ "stock_code": "348950",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261207",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000263",
+ "agm_kind": "임시",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261207000263.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261207000263.xml",
+   "bytes": 59506,
+   "sha256": "5fba0abfb3fb9bbfb219e941c3ce5ddd6dae3f05aa8a962cc54436d409848735"
+  }
+ ],
+ "folder": "data/agm/348950_제이알글로벌리츠/20261207_20261207000263",
+ "fetched_at": "2026-12-13T12:39:33"
+}

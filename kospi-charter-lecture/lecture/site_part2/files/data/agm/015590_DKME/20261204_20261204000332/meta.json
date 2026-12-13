@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261204000332",
+ "corp_code": "00108746",
+ "corp_name": "DKME",
+ "stock_code": "015590",
+ "report_nm": "[기재정정]주주총회소집공고",
+ "rcept_dt": "20261204",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000332",
+ "agm_kind": "임시",
+ "has_charter_amend": true,
+ "detect": "code",
+ "n_sections": 1,
+ "section_chars": 458,
+ "charter_amend_txt": "data/agm/015590_DKME/20261204_20261204000332/정관의변경.txt",
+ "main_xml": "20261204000332.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261204000332.xml",
+   "bytes": 71382,
+   "sha256": "907ddc9cff2ee7f081aa3b30d52fafee4b9623955df0b5530d5fdf0283644307"
+  }
+ ],
+ "folder": "data/agm/015590_DKME/20261204_20261204000332",
+ "fetched_at": "2026-12-13T12:39:30"
+}

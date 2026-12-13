@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261207000045",
+ "corp_code": "01386916",
+ "corp_name": "SK아이이테크놀로지",
+ "stock_code": "361610",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261207",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000045",
+ "agm_kind": "임시",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261207000045.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261207000045.xml",
+   "bytes": 296226,
+   "sha256": "eaa49d789a733ee4bedcd2cfdc8c1fd80ede2fbb48d6767cc91312323100b1f8"
+  }
+ ],
+ "folder": "data/agm/361610_SK아이이테크놀로지/20261207_20261207000045",
+ "fetched_at": "2026-12-13T12:39:32"
+}
