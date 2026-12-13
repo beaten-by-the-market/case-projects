@@ -1,0 +1,252 @@
+{
+ "status": "000",
+ "message": "정상",
+ "page_no": 4,
+ "page_count": 100,
+ "total_count": 322,
+ "total_page": 4,
+ "list": [
+  {
+   "corp_code": "00871833",
+   "corp_name": "에스티팜",
+   "stock_code": "237690",
+   "corp_cls": "K",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260602000343",
+   "flr_nm": "에스티팜",
+   "rcept_dt": "20260602",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00129989",
+   "corp_name": "코스모신소재",
+   "stock_code": "005070",
+   "corp_cls": "Y",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260602000342",
+   "flr_nm": "코스모신소재",
+   "rcept_dt": "20260602",
+   "rm": ""
+  },
+  {
+   "corp_code": "00160302",
+   "corp_name": "코스모화학",
+   "stock_code": "005420",
+   "corp_cls": "Y",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260602000269",
+   "flr_nm": "코스모화학",
+   "rcept_dt": "20260602",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00185356",
+   "corp_name": "제룡전기",
+   "stock_code": "033100",
+   "corp_cls": "K",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260602000220",
+   "flr_nm": "제룡전기",
+   "rcept_dt": "20260602",
+   "rm": ""
+  },
+  {
+   "corp_code": "01274329",
+   "corp_name": "성일하이텍",
+   "stock_code": "365340",
+   "corp_cls": "K",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260602000219",
+   "flr_nm": "성일하이텍",
+   "rcept_dt": "20260602",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00134963",
+   "corp_name": "송원산업",
+   "stock_code": "004430",
+   "corp_cls": "Y",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260602000117",
+   "flr_nm": "송원산업",
+   "rcept_dt": "20260602",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00269612",
+   "corp_name": "파워로직스",
+   "stock_code": "047310",
+   "corp_cls": "K",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260602000010",
+   "flr_nm": "파워로직스",
+   "rcept_dt": "20260602",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00593032",
+   "corp_name": "LF",
+   "stock_code": "093050",
+   "corp_cls": "Y",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260601001924",
+   "flr_nm": "LF",
+   "rcept_dt": "20260601",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00160843",
+   "corp_name": "DB하이텍",
+   "stock_code": "000990",
+   "corp_cls": "Y",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260601001661",
+   "flr_nm": "DB하이텍",
+   "rcept_dt": "20260601",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00131197",
+   "corp_name": "서원",
+   "stock_code": "021050",
+   "corp_cls": "Y",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260601001187",
+   "flr_nm": "서원",
+   "rcept_dt": "20260601",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00111218",
+   "corp_name": "KD",
+   "stock_code": "044180",
+   "corp_cls": "K",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260601000703",
+   "flr_nm": "KD",
+   "rcept_dt": "20260601",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00480048",
+   "corp_name": "모다이노칩",
+   "stock_code": "080420",
+   "corp_cls": "K",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260529001886",
+   "flr_nm": "모다이노칩",
+   "rcept_dt": "20260529",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00131896",
+   "corp_name": "선광",
+   "stock_code": "003100",
+   "corp_cls": "K",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260529000793",
+   "flr_nm": "선광",
+   "rcept_dt": "20260529",
+   "rm": "연"
+  },
+  {
+   "corp_code": "01041828",
+   "corp_name": "JTC",
+   "stock_code": "950170",
+   "corp_cls": "K",
+   "report_nm": "사업보고서 (2026.02)",
+   "rcept_no": "20260528000907",
+   "flr_nm": "JTC",
+   "rcept_dt": "20260528",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00108746",
+   "corp_name": "DKME",
+   "stock_code": "015590",
+   "corp_cls": "Y",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260528000864",
+   "flr_nm": "DKME",
+   "rcept_dt": "20260528",
+   "rm": "연"
+  },
+  {
+   "corp_code": "01276594",
+   "corp_name": "신한알파리츠",
+   "stock_code": "293940",
+   "corp_cls": "Y",
+   "report_nm": "사업보고서 (2026.03)",
+   "rcept_no": "20260528000669",
+   "flr_nm": "신한알파리츠",
+   "rcept_dt": "20260528",
+   "rm": "연"
+  },
+  {
+   "corp_code": "01381799",
+   "corp_name": "엔도비전",
+   "stock_code": "",
+   "corp_cls": "E",
+   "report_nm": "사업보고서 (2025.12)",
+   "rcept_no": "20260527000292",
+   "flr_nm": "엔도비전",
+   "rcept_dt": "20260527",
+   "rm": "연"
+  },
+  {
+   "corp_code": "01516766",
+   "corp_name": "아이비젼웍스",
+   "stock_code": "469750",
+   "corp_cls": "K",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260522000549",
+   "flr_nm": "아이비젼웍스",
+   "rcept_dt": "20260522",
+   "rm": ""
+  },
+  {
+   "corp_code": "01180118",
+   "corp_name": "코람코더원리츠",
+   "stock_code": "417310",
+   "corp_cls": "Y",
+   "report_nm": "사업보고서 (2026.02)",
+   "rcept_no": "20260521000683",
+   "flr_nm": "코람코더원리츠",
+   "rcept_dt": "20260521",
+   "rm": ""
+  },
+  {
+   "corp_code": "01394377",
+   "corp_name": "이지스밸류플러스리츠",
+   "stock_code": "334890",
+   "corp_cls": "Y",
+   "report_nm": "사업보고서 (2026.02)",
+   "rcept_no": "20260521000682",
+   "flr_nm": "이지스밸류플러스리츠",
+   "rcept_dt": "20260521",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00688996",
+   "corp_name": "KB금융",
+   "stock_code": "105560",
+   "corp_cls": "Y",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260619000667",
+   "flr_nm": "KB금융",
+   "rcept_dt": "20260619",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00126089",
+   "corp_name": "DH오토넥스",
+   "stock_code": "000300",
+   "corp_cls": "Y",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260619000568",
+   "flr_nm": "DH오토넥스",
+   "rcept_dt": "20260619",
+   "rm": "연"
+  }
+ ]
+}

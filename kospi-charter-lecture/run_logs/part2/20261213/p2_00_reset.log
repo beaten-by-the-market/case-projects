@@ -1,0 +1,4 @@
+지울 중간 파일 32개: s09_review.json s09_review_absent.json s09_review_kosdaq.json s09_targets.json s09_targets_absent.json s09_targets_kosdaq.json s09a_excerpts.jsonl s09a_excerpts_absent.jsonl s09a_excerpts_kosdaq.jsonl s09b_batches.json s09b_results.jsonl s09b_results_absent.jsonl s09b_results_kosdaq.jsonl s09c_summary.json s09c_summary_absent.json s09c_summary_kosdaq.json s09d_after_agm.jsonl s09d_after_agm_absent.jsonl s09d_after_agm_kosdaq.jsonl s09f_prev.json s09f_prev_kosdaq.json s09g_evidence.json s09g_evidence_absent.json s09g_evidence_kosdaq.json s09i_pre_agm.jsonl s09i_pre_agm_kosdaq.jsonl s09i_targets.json s09i_targets_kosdaq.json s09j_early_agm.jsonl s09j_early_agm_kosdaq.jsonl s09j_targets.json s09j_targets_kosdaq.json
+옮길 서브에이전트 폴더 9개 → data/prev_year/2026-11-16/agent_dirs: s09b_agent_absent s09b_agent_kosdaq s09d_agent_absent s09d_agent_kosdaq s09f_agent_kosdaq s09i_agent s09i_agent_kosdaq s09j_agent s09j_agent_kosdaq
+s09m_other_basis.json: 머리 항목만 남김
+정리 끝
