@@ -810,11 +810,12 @@ def main() -> None:
         intro = (f"<p><b>내 PC 판</b> — 내가 한 단계의 결과를 내 실습 사본에서 읽어 넣었다({now} · {n}/{len(ST.ORDER)} 단계). "
                  f'단계가 끝나면 <b>이 페이지가 몇 초 안에 스스로 새로고침된다</b>(보던 자리 그대로). 먼저 돌려 본 결과: <a href="{PAGES}" target="_blank" rel="noopener">웹 판</a>.</p>')
     else:
-        intro = ('<div class="start"><b>처음이면 이 순서로</b><ol>'
-                 "<li>이 웹 페이지에서는 <b>0-1 준비</b>만 한다 — 아래 0-1 의 파란 상자 문장을 Claude 앱에 붙여 넣는다.</li>"
-                 "<li>준비가 끝나면 Claude 앱에서 폴더를 <code>case-projects\\kospi-charter-lecture</code> 로 다시 열고 <b>\"단계별 보기 열어 줘\"</b>라고 한다.</li>"
-                 "<li>열린 <b>내 PC 판</b>(<code>lecture/단계별보기_내PC.html</code>)에서 0-2 부터 이어 간다 — 내 결과가 나오고, 파일 · 폴더도 거기서 열린다.</li></ol>"
-                 f"<p>이 웹 판은 처음부터 끝까지 한 번 <b>먼저 돌려 본 결과</b>다({now} 에 실습 사본에서 읽어 넣었다). 내 결과와 견줄 때 본다.</p></div>")
+        intro = ('<div class="start"><b>이 페이지는 이렇게 씁니다</b><ol>'
+                 "<li><b>맨 처음 한 번:</b> 아래 0-1 의 파란 상자 문장을 복사해 Claude 앱에 붙여 넣으세요. Claude 가 실습 자료를 내 PC 에 받아 줍니다.</li>"
+                 "<li><b>준비가 끝나면:</b> Claude 앱 Code 탭에서 폴더를 <code>C:\\실습\\case-projects\\kospi-charter-lecture</code> 로 바꾸고 "
+                 "<b>\"단계별 보기 열어 줘\"</b>라고 입력하세요. 이 페이지와 똑같이 생긴 <b>내 PC 판</b>이 열리고, 거기에는 <b>내가 돌린 결과</b>가 나옵니다.</li>"
+                 "<li><b>0-2 부터는 내 PC 판을 보며</b> 파란 상자 문장을 하나씩 입력합니다.</li></ol>"
+                 f"<p>이 웹 페이지의 결과는 진행자가 먼저 돌려 본 것입니다({now}). 내 결과와 견줄 때 다시 보세요.</p></div>")
     guide = ('<div class="guide"><b>이렇게 따라 한다</b><ol>'
              "<li>파란 상자 <b>'Claude 앱에 입력'</b>의 말을 복사해 Claude 앱(Code 탭)에 붙여 넣고 보낸다. 명령어는 몰라도 된다.</li>"
              "<li>Claude 가 그 단계를 돌리고, 받은 것 · 먼저 돌린 결과와 같은지 · 다음에 입력할 말을 알려 준다. 서브에이전트 단계는 Claude 가 서브에이전트를 띄워 기다린다.</li>"
