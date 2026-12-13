@@ -52,7 +52,7 @@ INGEST_BAD = r"(형식 오류|아직 없음|실패)\s*[1-9]"
 STEPS: list[dict] = [
     # 0 · 준비
     dict(id="0-1", part=0, title="준비: 실습 자료 받기 · 사본 세우기", kind="setup",
-         say="https://github.com/beaten-by-the-market/case-projects/tree/kospi-charter/kospi-charter-lecture 의 README 에 있는 '다른 PC 에서 준비하기'대로 이 폴더에 준비해 줘. Git · Python 이 없으면 먼저 설치해 줘. 인수인계 zip 은 (zip 위치)에 있어. 키는 내가 .env 에 직접 넣을게.",
+         say="https://github.com/beaten-by-the-market/case-projects/tree/main/kospi-charter-lecture 의 README 에 있는 '다른 PC 에서 준비하기'대로 이 폴더에 준비해 줘. Git · Python 이 없으면 먼저 설치해 줘. 인수인계 zip 은 (zip 위치)에 있어. 키는 내가 .env 에 직접 넣을게.",
          does="Claude 가 README 를 읽고 Git · Python 설치(없을 때) → 실습 자료 받기 → 1부 사본 만들기 → 패키지 설치 → zip 풀기 → 11/16 목록 넣기까지 한다. 끝나면 Claude 앱에서 <code>case-projects\\kospi-charter-lecture</code> 폴더를 다시 열고 \"단계별 보기 열어 줘\" → 내 PC 판에서 0-2 부터.",
          cmds=[C("ready", "!ready")]),
     dict(id="0-2", part=0, title="키 넣기 (사람이 직접)", kind="person",

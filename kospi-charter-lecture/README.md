@@ -1,6 +1,6 @@
 # kospi-charter 강의
 
-[kospi-charter](https://github.com/beaten-by-the-market/case-projects/tree/kospi-charter/kospi-charter)(코스피 상장회사 정관의 결산배당 기준일 판별) 강의 자료입니다.
+[kospi-charter](https://github.com/beaten-by-the-market/case-projects/tree/main/kospi-charter)(코스피 상장회사 정관의 결산배당 기준일 판별) 강의 자료입니다.
 코딩을 모르는 분을 대상으로, 단계마다 **무엇이 받아지고, 어디에 생기고, 어떻게 생겼는지**를 보여 줍니다.
 
 * **1부: 올해 어떻게 했나.** 코스피 14사의 받은 것을 지우고, 기준일 2026-11-16 으로 처음부터 다시 받아 같은 판정이 나오는지 봅니다.
@@ -32,7 +32,7 @@
 **Claude 에게 하는 말** — 단계별 보기의 파란 상자에 그대로 있습니다(30단계, 한 단계에 한 번 입력)
 
 1. 준비(0-1): 앱의 Code 탭에서 빈 폴더를 고르고
-   > https://github.com/beaten-by-the-market/case-projects/tree/kospi-charter/kospi-charter-lecture 의 README 에 있는 '다른 PC 에서 준비하기'대로 이 폴더에 준비해 줘. Git · Python 이 없으면 먼저 설치해 줘. 인수인계 zip 은 (zip 위치)에 있어. 키는 내가 .env 에 직접 넣을게.
+   > https://github.com/beaten-by-the-market/case-projects/tree/main/kospi-charter-lecture 의 README 에 있는 '다른 PC 에서 준비하기'대로 이 폴더에 준비해 줘. Git · Python 이 없으면 먼저 설치해 줘. 인수인계 zip 은 (zip 위치)에 있어. 키는 내가 .env 에 직접 넣을게.
 2. 준비가 끝나면 Claude 앱에서 **폴더를 `case-projects\kospi-charter-lecture` 로 다시 엽니다.** 이 폴더의 `CLAUDE.md` 가 Claude 에게 강의 진행법을 알려 줍니다.
 3. 그다음은 단계별 보기를 위에서부터 따라가며 **"0-2 단계 해 줘"**, **"0-3 단계 해 줘"**, **"1-1 단계 해 줘"** … **"2-13 단계 해 줘"** 를 하나씩 입력합니다.
    Claude 가 그 단계를 돌리고(서브에이전트 단계는 서브에이전트까지 띄워 기다린다), 받은 것과 **먼저 돌린 결과와 같은지**, 다음에 입력할 말을 알려 줍니다.
@@ -63,7 +63,7 @@
 
 | 무엇 | 어디서 |
 |---|---|
-| 강의 자료 · 원본 프로젝트 | 공개 레포 [`beaten-by-the-market/case-projects`](https://github.com/beaten-by-the-market/case-projects/tree/kospi-charter) 의 `kospi-charter` 브랜치. 이 폴더(`kospi-charter-lecture`)와 원본(`kospi-charter`)이 나란히 있습니다(아래 1) |
+| 강의 자료 · 원본 프로젝트 | 공개 레포 [`beaten-by-the-market/case-projects`](https://github.com/beaten-by-the-market/case-projects) 의 `main` 브랜치. 이 폴더(`kospi-charter-lecture`)와 원본(`kospi-charter`)이 나란히 있습니다(아래 1) |
 | **인수인계 zip** `kospi-charter-handover-2026-11-16.zip` (약 2GB) | **실습 진행자에게 따로 받습니다.** 정관 그림 · 소집공고 원문 · 전사 결과처럼 깃허브에 올리지 않는 파일입니다 |
 | DART 인증키 | [OpenDART](https://opendart.fss.or.kr) 에서 각자 신청합니다(빌려 쓰지 않습니다) |
 | Windows · Claude 데스크톱 앱(유료 Claude 계정) | 사람이 직접 설치합니다(위 '처음 쓰는 분') |
@@ -79,7 +79,7 @@
    Python 은 PATH 에 넣도록(`PrependPath=1`) 설치합니다. 설치 직후에는 `git` · `python` 이 새로 연 창에서만 잡히므로, 안 잡히면 Claude 앱을 껐다 켜고 같은 폴더에서 "이어서 준비해 줘"라고 합니다.
 1. case-projects 에서 두 폴더(`kospi-charter` · `kospi-charter-lecture`)만 받습니다.
    ```bash
-   git clone --depth 1 --filter=blob:none --sparse -b kospi-charter https://github.com/beaten-by-the-market/case-projects
+   git clone --depth 1 --filter=blob:none --sparse https://github.com/beaten-by-the-market/case-projects
    git -C case-projects sparse-checkout set kospi-charter kospi-charter-lecture
    cd case-projects/kospi-charter-lecture
    ```
