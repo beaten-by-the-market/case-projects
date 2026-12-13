@@ -8,7 +8,7 @@
 
 * 단계는 차례대로만 돈다(앞 단계를 안 했으면 거부). 단계 정의는 아래 STEPS — 단계별 보기(make_viewer.py)도 이것을 읽는다.
 * 실행 기록: run_logs/steps/part1 · part2 (명령마다 한 파일) · 한 것: run_logs/steps/state.json (둘 다 git 에 넣지 않는다).
-* 강사 예행 기록: lecture/ref_logs/ — 같은 이름의 기록과 견줘 '강사 PC 와 같음 / 다름'을 보인다.
+* 먼저 돌려 본 기록: lecture/ref_logs/ — 같은 이름의 기록과 견줘 '먼저 돌린 결과와 같음 / 다름'을 보인다.
 * 단계가 끝나면 lecture/단계별보기_내PC.html 을 내 결과로 다시 만든다.
 """
 from __future__ import annotations
@@ -45,9 +45,9 @@ def C(label, *args, env=None):
 
 STEPS: list[dict] = [
     # 0 · 준비
-    dict(id="0-1", part=0, title="준비: 강의 자료 받기 · 사본 세우기", kind="setup",
+    dict(id="0-1", part=0, title="준비: 실습 자료 받기 · 사본 세우기", kind="setup",
          say="https://github.com/beaten-by-the-market/case-projects/tree/kospi-charter/kospi-charter-lecture 의 README 에 있는 '다른 PC 에서 준비하기'대로 이 폴더에 준비해 줘. Git · Python 이 없으면 먼저 설치해 줘. 인수인계 zip 은 (zip 위치)에 있어. 키는 내가 .env 에 직접 넣을게.",
-         does="Claude 가 README 를 읽고 Git · Python 설치(없을 때) → 강의 자료 받기 → 1부 사본 만들기 → 패키지 설치 → zip 풀기 → 11/16 목록 넣기까지 한다. 끝나면 Claude 앱에서 <code>case-projects\\kospi-charter-lecture</code> 폴더를 다시 연다.",
+         does="Claude 가 README 를 읽고 Git · Python 설치(없을 때) → 실습 자료 받기 → 1부 사본 만들기 → 패키지 설치 → zip 풀기 → 11/16 목록 넣기까지 한다. 끝나면 Claude 앱에서 <code>case-projects\\kospi-charter-lecture</code> 폴더를 다시 연다.",
          cmds=[C("ready", "!ready")]),
     dict(id="0-2", part=0, title="키 넣기 (사람이 직접)", kind="person",
          does="Claude 가 <code>.env</code> 파일을 메모장으로 열어 준다. <b>사람이</b> <code>DART_API_KEY=</code> 뒤에 OpenDART 인증키를 붙여 넣고 저장한다. 키는 대화창에 붙여 넣지 않는다.",
@@ -217,7 +217,7 @@ def save_state(st: dict) -> None:
     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-# ── 강사 기록과 견주기 ──────────────────────────────────────────────────────────
+# ── 먼저 돌린 결과와 견주기 ──────────────────────────────────────────────────────────
 NOISE = [
     (re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?"), "<시각>"),
     (re.compile(r"[A-Za-z]:[\\/][^\s'\"]*|~/[^\s'\"]*"), "<경로>"),
@@ -253,7 +253,7 @@ def compare(s: dict, k: int, label: str, mine: Path) -> tuple[str, list[str]]:
     if a == b:
         return "같음", []
     import difflib
-    d = [x for x in difflib.unified_diff(a, b, "강사", "내 PC", lineterm="", n=0) if x[:1] in "+-" and x[:3] not in ("+++", "---")]
+    d = [x for x in difflib.unified_diff(a, b, "먼저 돌린 결과", "내 PC", lineterm="", n=0) if x[:1] in "+-" and x[:3] not in ("+++", "---")]
     return "다름", d[:8]
 
 
@@ -279,7 +279,7 @@ def act_env(s, log) -> int:
         shutil.copyfile(ex, env)
         log("○ .env.example → .env 로 복사")
     filled = any(re.match(r"\s*DART_API_KEY\s*=\s*\S+", ln) for ln in env.read_text(encoding="utf-8", errors="replace").splitlines())
-    if os.name == "nt" and not os.environ.get("KC_NO_NOTEPAD"):  # 강사 예행 · 시험에서는 메모장을 띄우지 않는다
+    if os.name == "nt" and not os.environ.get("KC_NO_NOTEPAD"):  # 먼저 돌려 볼 때 · 시험에서는 메모장을 띄우지 않는다
         subprocess.Popen(["notepad", str(env)])
         log("메모장으로 .env 를 열었다 — DART_API_KEY= 뒤에 키를 붙여 넣고 저장한 뒤 메모장을 닫는다")
     log("키가 이미 들어 있다" if filled else "키는 아직 비어 있다 (저장한 뒤 0-3 준비 확인에서 본다)")
@@ -341,11 +341,11 @@ def run_cmds(s: dict, cmds: list, k0: int) -> tuple[int, list[dict]]:
         same, diff = compare(s, i, label, lp)
         tail = [x for x in lp.read_text(encoding="utf-8", errors="replace").splitlines() if x.strip()][-3:]
         mark = "○" if rc == 0 else "×"
-        print(f"{mark} {cmd_text(c)}  ({sec:.0f}초 · 강사 PC 와 {same})")
+        print(f"{mark} {cmd_text(c)}  ({sec:.0f}초 · 먼저 돌린 결과와 {same})")
         for x in tail:
             print("     " + x)
         for x in diff:
-            print("     " + ("강사 " if x[0] == "-" else "내 PC ") + x[1:])
+            print("     " + ("먼저 돌린 결과 " if x[0] == "-" else "내 PC ") + x[1:])
         res.append({"cmd": cmd_text(c), "log": lp.relative_to(REPO).as_posix(), "rc": rc, "sec": round(sec, 1), "same": same})
         if rc != 0:
             print(f"   → 멈춤. 기록: {lp.relative_to(REPO).as_posix()}")
@@ -450,7 +450,7 @@ def do_step(sid: str, finish: bool, redo: bool, force: bool) -> int:
     st[sid] = rec
     save_state(st)
     same = [c["same"] for c in rec["cmds"]]
-    print(f"\n{'끝' if rc == 0 else '실패'}: {sid} · 명령 {len(same)}개 · 강사 PC 와 같음 {same.count('같음')} · 다름 {same.count('다름')}"
+    print(f"\n{'끝' if rc == 0 else '실패'}: {sid} · 명령 {len(same)}개 · 먼저 돌린 결과와 같음 {same.count('같음')} · 다름 {same.count('다름')}"
           + (f" · 기록 없음 {same.count('기록 없음')}" if same.count("기록 없음") else ""))
     if rc == 0:
         nxt = ORDER[i + 1] if i + 1 < len(ORDER) else None
@@ -472,7 +472,7 @@ def main() -> int:
     ap.add_argument("step", nargs="?")
     ap.add_argument("--finish", action="store_true")
     ap.add_argument("--redo", action="store_true")
-    ap.add_argument("--force", action="store_true", help="앞 단계를 안 했어도 돈다 (강사용)")
+    ap.add_argument("--force", action="store_true", help="앞 단계를 안 했어도 돈다 (진행자용)")
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
     if a.list or not a.step:

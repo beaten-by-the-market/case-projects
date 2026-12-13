@@ -9,7 +9,7 @@
 ## 바로 보기
 
 웹에서 바로 보기: https://beaten-by-the-market.github.io/case-projects/kospi-charter-lecture/lecture/단계별보기.html
-(같은 파일 [`lecture/단계별보기.html`](lecture/단계별보기.html)을 내려받아 크롬으로 열어도 됩니다.) **단계마다 Claude 앱에 입력할 말**(파란 상자, 복사 버튼)과 강사 PC 에서 돈 결과가 있습니다. 1부 · 2부 단계마다 받은 파일의 실제 내용(공시 목록 응답 · 정관 글 · 쪽 그림 · 표 · 대비표)과 업무 흐름 도식이 페이지 안에 들어 있어, 인터넷이 없어도 그대로 보입니다. 단계마다 있는 '열기' 링크는 각자 PC 의 `work/` 사본을 가리켜, 웹에서는 열리지 않습니다.
+(같은 파일 [`lecture/단계별보기.html`](lecture/단계별보기.html)을 내려받아 크롬으로 열어도 됩니다.) **단계마다 Claude 앱에 입력할 말**(파란 상자, 복사 버튼)과 먼저 돌려 본 결과가 있습니다. 1부 · 2부 단계마다 받은 파일의 실제 내용(공시 목록 응답 · 정관 글 · 쪽 그림 · 표 · 대비표)과 업무 흐름 도식이 페이지 안에 들어 있어, 인터넷이 없어도 그대로 보입니다. 단계마다 있는 '열기' 링크는 각자 PC 의 `work/` 사본을 가리켜, 웹에서는 열리지 않습니다.
 강의 진행 안내는 [`lecture/강의안내.md`](lecture/강의안내.md)에 있습니다.
 
 ## 처음 쓰는 분 (코딩도 Claude 도 처음일 때)
@@ -24,7 +24,7 @@
 |---|---|
 | Claude 데스크톱 앱 | https://claude.ai/download 에서 받아 설치하고, 유료 Claude 계정(Pro · Max 또는 회사 계정)으로 로그인합니다. **직접 설치하는 프로그램은 이것 하나**입니다. Git · Python 은 Claude 가 설치합니다 |
 | DART 인증키 | [OpenDART](https://opendart.fss.or.kr) 회원가입 → '인증키 신청'. 본인 명의로, 강의 전날 미리 받아 둡니다 |
-| 인수인계 zip | 강사에게 받아 PC 에 둡니다(약 2GB, 풀지 않습니다) |
+| 인수인계 zip | 실습 진행자에게 받아 PC 에 둡니다(약 2GB, 풀지 않습니다) |
 | 빈 폴더 | 예: 바탕화면에 `강의` 폴더를 만듭니다. 디스크는 약 8GB 가 필요합니다 |
 | 키 넣기 | Claude 가 `.env` 파일을 메모장으로 열어 주면 `DART_API_KEY=` 뒤에 키를 붙여 넣고 저장합니다. **키는 대화창에 붙여 넣지 않습니다** |
 | 허용 · 설치 창 | Claude 가 명령을 돌려도 되는지 물으면 읽어 보고 허용합니다. Git 을 설치할 때 Windows 가 '이 앱이 디바이스를 변경하도록 허용하시겠어요?'라고 물으면 '예' |
@@ -35,7 +35,7 @@
    > https://github.com/beaten-by-the-market/case-projects/tree/kospi-charter/kospi-charter-lecture 의 README 에 있는 '다른 PC 에서 준비하기'대로 이 폴더에 준비해 줘. Git · Python 이 없으면 먼저 설치해 줘. 인수인계 zip 은 (zip 위치)에 있어. 키는 내가 .env 에 직접 넣을게.
 2. 준비가 끝나면 Claude 앱에서 **폴더를 `case-projects\kospi-charter-lecture` 로 다시 엽니다.** 이 폴더의 `CLAUDE.md` 가 Claude 에게 강의 진행법을 알려 줍니다.
 3. 그다음은 단계별 보기를 위에서부터 따라가며 **"0-2 단계 해 줘"**, **"0-3 단계 해 줘"**, **"1-1 단계 해 줘"** … **"2-13 단계 해 줘"** 를 하나씩 입력합니다.
-   Claude 가 그 단계를 돌리고(서브에이전트 단계는 서브에이전트까지 띄워 기다린다), 받은 것과 **강사 PC 와 같은지**, 다음에 입력할 말을 알려 줍니다.
+   Claude 가 그 단계를 돌리고(서브에이전트 단계는 서브에이전트까지 띄워 기다린다), 받은 것과 **먼저 돌린 결과와 같은지**, 다음에 입력할 말을 알려 줍니다.
 4. 내 결과는 **`lecture/단계별보기_내PC.html`** 에 단계가 끝날 때마다 다시 만들어집니다. Claude 에게 "단계별 보기 열어 줘"라고 하면 열어 주고, 다음부터는 새로고침만 하면 됩니다.
 
 **알아 둘 것**
@@ -49,8 +49,8 @@
 | 폴더 | 내용 |
 |---|---|
 | `CLAUDE.md` | Claude 가 이 폴더에서 지킬 것 — "N-M 단계 해 줘"를 받으면 `lecture/step.py N-M` 을 돌리고, 서브에이전트 차례면 출력된 지시대로 띄운다 |
-| `lecture/` | 강의 안내 · 단계별 보기(html)와 그것을 만드는 스크립트 · **단계 하나 돌리기(`step.py`, 30단계 정의)** · 강사 예행 기록(`ref_logs/`, 내 결과와 견줄 기준) · 시연 세트 14사(`lecture_set.csv`) · 세트 지우기(`reset_set.py`) · 결과 확인(`check_set.py`) · 웹에서 여는 대시보드 사본(`site_reset/` 세트를 뺀 것 · `site_part1/` 1부 결과 · `site_part2/` 2부 결과, 만드는 스크립트 `make_site_copy.py`) |
-| `part1/` · `part2/` | (강사용) 단계를 묶어 한꺼번에 돌리는 스크립트. 서브에이전트 차례에서 멈춘다 — `a` → 서브에이전트 → `b` → 서브에이전트 → `c` |
+| `lecture/` | 강의 안내 · 단계별 보기(html)와 그것을 만드는 스크립트 · **단계 하나 돌리기(`step.py`, 30단계 정의)** · 먼저 돌려 본 기록(`ref_logs/`, 내 결과와 견줄 기준) · 시연 세트 14사(`lecture_set.csv`) · 세트 지우기(`reset_set.py`) · 결과 확인(`check_set.py`) · 웹에서 여는 대시보드 사본(`site_reset/` 세트를 뺀 것 · `site_part1/` 1부 결과 · `site_part2/` 2부 결과, 만드는 스크립트 `make_site_copy.py`) |
+| `part1/` · `part2/` | (진행자용) 단계를 묶어 한꺼번에 돌리는 스크립트. 서브에이전트 차례에서 멈춘다 — `a` → 서브에이전트 → `b` → 서브에이전트 → `c` |
 | `run_logs/part1` · `part2` | 묶음 스크립트 예행 때의 실행 기록. `run_logs/steps/` 는 `step.py` 가 내 PC 에서 쓰는 기록(git 에 없음) |
 | `seed/2026-11-16/` | 기준일 11/16 에 받아 둔 OpenDART 공시 목록 응답 · KIND 상장회사 목록(7MB, 공개 데이터). 원본은 깃허브에 넣지 않는 캐시라, 이것이 없으면 다른 PC 에서 1부 목록이 원본과 달라진다(아래 3) |
 | `work/` | 강의 사본 두 개(`part1/kospi-charter` · `part2/kospi-charter`). **git 에 없다** — 아래대로 각자 세운다 |
@@ -64,7 +64,7 @@
 | 무엇 | 어디서 |
 |---|---|
 | 강의 자료 · 원본 프로젝트 | 공개 레포 [`beaten-by-the-market/case-projects`](https://github.com/beaten-by-the-market/case-projects/tree/kospi-charter) 의 `kospi-charter` 브랜치. 이 폴더(`kospi-charter-lecture`)와 원본(`kospi-charter`)이 나란히 있습니다(아래 1) |
-| **인수인계 zip** `kospi-charter-handover-2026-11-16.zip` (약 2GB) | **강사에게 따로 받습니다.** 정관 그림 · 소집공고 원문 · 전사 결과처럼 깃허브에 올리지 않는 파일입니다 |
+| **인수인계 zip** `kospi-charter-handover-2026-11-16.zip` (약 2GB) | **실습 진행자에게 따로 받습니다.** 정관 그림 · 소집공고 원문 · 전사 결과처럼 깃허브에 올리지 않는 파일입니다 |
 | DART 인증키 | [OpenDART](https://opendart.fss.or.kr) 에서 각자 신청합니다(빌려 쓰지 않습니다) |
 | Windows · Claude 데스크톱 앱(유료 Claude 계정) | 사람이 직접 설치합니다(위 '처음 쓰는 분') |
 | Git for Windows · Python 3.11 이상 | 없으면 Claude 가 설치합니다(아래 0) |
@@ -109,9 +109,9 @@
 
 * **한 단계씩 (강의)**: `python -X utf8 lecture/step.py 1-1` … `2-13`. 직원은 Claude 에게 "1-1 단계 해 줘"라고만 한다(`CLAUDE.md`). 단계는 차례대로만 돌고, 끝날 때마다 `lecture/단계별보기_내PC.html` 을 내 결과로 다시 만든다.
   서브에이전트 단계는 `step.py` 가 띄울 서브에이전트와 그 프롬프트를 출력한다 → 띄운 뒤 `python -X utf8 lecture/step.py 1-5 --finish`. 목록은 `--list`, 다시 하려면 `--redo`.
-* **한꺼번에 (강사용)**: 1부 `python -X utf8 lecture/reset_set.py --apply` → `bash part1/run_p1a.sh` → 서브에이전트 → `run_p1b.sh` → 서브에이전트 → `run_p1c.sh`.
+* **한꺼번에 (진행자용)**: 1부 `python -X utf8 lecture/reset_set.py --apply` → `bash part1/run_p1a.sh` → 서브에이전트 → `run_p1b.sh` → 서브에이전트 → `run_p1c.sh`.
   2부는 `mkdir -p work/part2 && cp -r work/part1/kospi-charter work/part2/` 뒤 `run_p2a.sh` → 서브에이전트 → `run_p2b.sh` → 서브에이전트 → `run_p2c.sh`.
-* 웹 판 단계별 보기(강사 PC 결과)는 `python -X utf8 lecture/make_viewer.py` 로 만든다. 기준 기록은 강사 예행의 `run_logs/steps/` 를 `lecture/ref_logs/` 로 복사한 것.
+* 웹 판 단계별 보기(먼저 돌려 본 결과)는 `python -X utf8 lecture/make_viewer.py` 로 만든다. 기준 기록은 먼저 돌려 본 실행의 `run_logs/steps/` 를 `lecture/ref_logs/` 로 복사한 것.
 
 **걸리는 시간** (2026-12-13 밤, case-projects 에서 받은 그대로 새 폴더에서 `step.py` 로 30단계를 차례로 — 이 기록이 `lecture/ref_logs/`)
 
@@ -123,7 +123,7 @@
   앞선 소집공고 원문은 s09i 6건 · s09j 7건만 받는다 — 대상 목록을 새로 쓸 때 지난번 '절 없음' 표시(s09i 91 · s09j 1,215)를 이어받는다
   (커밋 2d6dcab7 로 고침. 고치기 전에는 s09j 가 원문 1,214건을 16분 동안 다시 받았다).
 * 2부 결과: 소집공고 272 · 안건 이어받음 350 + 새로 판별 3 · 작년 대비 같음 2,660 · 빠짐 1.
-* 강사 기록과 견주기: 같은 단계라도 서브에이전트가 옮겨 쓴 글자 수 · 설명 글은 매번 조금 다르다(견주지 않는다). 태그 · 건수가 같으면 '같음'.
+* 먼저 돌린 결과와 견주기: 같은 단계라도 서브에이전트가 옮겨 쓴 글자 수 · 설명 글은 매번 조금 다르다(견주지 않는다). 태그 · 건수가 같으면 '같음'.
 
 **주의**
 
