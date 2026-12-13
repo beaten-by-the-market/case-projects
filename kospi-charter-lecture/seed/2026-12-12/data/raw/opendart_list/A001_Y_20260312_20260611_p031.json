@@ -1,0 +1,87 @@
+{
+ "status": "000",
+ "message": "정상",
+ "page_no": 31,
+ "page_count": 100,
+ "total_count": 3007,
+ "total_page": 31,
+ "list": [
+  {
+   "corp_code": "01819867",
+   "corp_name": "미래에셋비전스팩6호",
+   "stock_code": "478440",
+   "corp_cls": "K",
+   "report_nm": "사업보고서 (2025.12)",
+   "rcept_no": "20260312000319",
+   "flr_nm": "미래에셋비전스팩6호",
+   "rcept_dt": "20260312",
+   "rm": ""
+  },
+  {
+   "corp_code": "01455492",
+   "corp_name": "데이원컴퍼니",
+   "stock_code": "373160",
+   "corp_cls": "K",
+   "report_nm": "사업보고서 (2025.12)",
+   "rcept_no": "20260312000318",
+   "flr_nm": "데이원컴퍼니",
+   "rcept_dt": "20260312",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00117601",
+   "corp_name": "유안타증권",
+   "stock_code": "003470",
+   "corp_cls": "Y",
+   "report_nm": "사업보고서 (2025.12)",
+   "rcept_no": "20260312000253",
+   "flr_nm": "유안타증권",
+   "rcept_dt": "20260312",
+   "rm": "연"
+  },
+  {
+   "corp_code": "01515323",
+   "corp_name": "LG에너지솔루션",
+   "stock_code": "373220",
+   "corp_cls": "Y",
+   "report_nm": "사업보고서 (2025.12)",
+   "rcept_no": "20260312000217",
+   "flr_nm": "LG에너지솔루션",
+   "rcept_dt": "20260312",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00144395",
+   "corp_name": "동서",
+   "stock_code": "026960",
+   "corp_cls": "Y",
+   "report_nm": "사업보고서 (2025.12)",
+   "rcept_no": "20260312000207",
+   "flr_nm": "동서",
+   "rcept_dt": "20260312",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00767460",
+   "corp_name": "PI첨단소재",
+   "stock_code": "178920",
+   "corp_cls": "Y",
+   "report_nm": "사업보고서 (2025.12)",
+   "rcept_no": "20260312000098",
+   "flr_nm": "PI첨단소재",
+   "rcept_dt": "20260312",
+   "rm": ""
+  },
+  {
+   "corp_code": "00273439",
+   "corp_name": "메디아나",
+   "stock_code": "041920",
+   "corp_cls": "K",
+   "report_nm": "사업보고서 (2025.12)",
+   "rcept_no": "20260311004653",
+   "flr_nm": "메디아나",
+   "rcept_dt": "20260312",
+   "rm": "연"
+  }
+ ]
+}

@@ -1,826 +1,833 @@
 {
  "0-1": {
-  "t0": 1797170591.0328264,
+  "t0": 1797174007.4886813,
   "cmds": [
    {
     "cmd": "(준비가 됐는지 확인)",
     "log": "run_logs/steps/part0/0-1_01_ready.log",
     "rc": 0,
     "sec": 0.0,
-    "same": "기록 없음"
+    "same": "견주지 않음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:03",
+  "at": "2026-12-14 00:00",
   "sec": 0.0
  },
  "0-2": {
-  "t0": 1797170591.4653738,
+  "t0": 1797174007.8278697,
   "cmds": [
    {
     "cmd": "notepad .env",
     "log": "run_logs/steps/part0/0-2_01_env.log",
     "rc": 0,
     "sec": 0.0,
-    "same": "기록 없음"
+    "same": "견주지 않음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:03",
+  "at": "2026-12-14 00:00",
   "sec": 0.0
  },
  "0-3": {
-  "t0": 1797170591.8849864,
+  "t0": 1797174020.4200363,
   "cmds": [
    {
     "cmd": "scripts/s00_handover.py check",
     "log": "run_logs/steps/part0/0-3_01_check.log",
     "rc": 0,
-    "sec": 12.6,
-    "same": "기록 없음"
+    "sec": 2.4,
+    "same": "견주지 않음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:03",
-  "sec": 12.6
+  "at": "2026-12-14 00:00",
+  "sec": 2.4
  },
  "1-1": {
-  "t0": 1797170604.9092853,
+  "t0": 1797174023.116969,
   "cmds": [
    {
     "cmd": "lecture/reset_set.py --apply",
     "log": "run_logs/steps/part1/1-1_01_reset.log",
     "rc": 0,
-    "sec": 0.9,
-    "same": "기록 없음"
+    "sec": 0.5,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:03",
-  "sec": 0.9
+  "at": "2026-12-14 00:00",
+  "sec": 0.5
  },
  "1-2": {
-  "t0": 1797170606.1550515,
+  "t0": 1797174023.929478,
   "cmds": [
    {
     "cmd": "scripts/s01_list.py",
     "log": "run_logs/steps/part1/1-2_01_s01.log",
     "rc": 0,
-    "sec": 0.6,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s02_market.py",
     "log": "run_logs/steps/part1/1-2_02_s02.log",
     "rc": 0,
-    "sec": 1.4,
-    "same": "기록 없음"
+    "sec": 1.1,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:03",
-  "sec": 2.0
+  "at": "2026-12-14 00:00",
+  "sec": 1.5
  },
  "1-3": {
-  "t0": 1797170608.654572,
+  "t0": 1797174025.7191775,
   "cmds": [
    {
     "cmd": "scripts/s03_dart_main.py",
     "log": "run_logs/steps/part1/1-3_01_s03.log",
     "rc": 0,
-    "sec": 12.8,
-    "same": "기록 없음"
+    "sec": 12.5,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s04_charter.py",
     "log": "run_logs/steps/part1/1-3_02_s04.log",
     "rc": 0,
-    "sec": 32.9,
-    "same": "기록 없음"
+    "sec": 31.7,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:04",
-  "sec": 45.7
+  "at": "2026-12-14 00:01",
+  "sec": 44.2
  },
  "1-4": {
-  "t0": 1797170654.956591,
+  "t0": 1797174070.3535206,
   "cmds": [
    {
     "cmd": "scripts/s04c_charter_pdf.py",
     "log": "run_logs/steps/part1/1-4_01_s04c.log",
     "rc": 0,
-    "sec": 19.5,
-    "same": "기록 없음"
+    "sec": 4.1,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s04b_charter_ocr.py",
     "log": "run_logs/steps/part1/1-4_02_s04b.log",
     "rc": 0,
-    "sec": 12.3,
-    "same": "기록 없음"
+    "sec": 8.7,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:04",
-  "sec": 31.8
+  "at": "2026-12-14 00:01",
+  "sec": 12.8
  },
  "1-5": {
-  "t0": 1797170687.385041,
+  "t0": 1797174083.676278,
   "cmds": [
    {
     "cmd": "scripts/s04d_charter_llm_ocr.py pack",
     "log": "run_logs/steps/part1/1-5_01_s04d_pack.log",
     "rc": 0,
-    "sec": 1.7,
-    "same": "기록 없음"
+    "sec": 1.2,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s04d_charter_llm_ocr.py ingest",
     "log": "run_logs/steps/part1/1-5_02_s04d_ingest.log",
     "rc": 0,
-    "sec": 1.5,
-    "same": "기록 없음"
+    "sec": 0.7,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:08",
+  "at": "2026-12-14 00:05",
   "agents": [
    "정관 그림 전사 15쪽"
   ],
-  "sec": 3.2
+  "sec": 1.9
  },
  "1-6": {
-  "t0": 1797170905.5488935,
+  "t0": 1797174312.2086523,
   "cmds": [
    {
     "cmd": "scripts/s05_agm_list.py",
     "log": "run_logs/steps/part1/1-6_01_s05.log",
     "rc": 0,
-    "sec": 0.5,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s06_agm_xml.py",
     "log": "run_logs/steps/part1/1-6_02_s06.log",
     "rc": 0,
-    "sec": 2.2,
-    "same": "기록 없음"
+    "sec": 2.0,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:08",
-  "sec": 2.7
+  "at": "2026-12-14 00:05",
+  "sec": 2.4
  },
  "1-7": {
-  "t0": 1797170908.9541621,
+  "t0": 1797174315.043137,
   "cmds": [
    {
     "cmd": "scripts/s09i_pre_agm.py fetch",
     "log": "run_logs/steps/part1/1-7_01_s09i_fetch.log",
     "rc": 0,
-    "sec": 10.1,
-    "same": "기록 없음"
+    "sec": 10.0,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09j_early_agm.py fetch",
     "log": "run_logs/steps/part1/1-7_02_s09j_fetch.log",
     "rc": 0,
-    "sec": 25.4,
-    "same": "기록 없음"
+    "sec": 25.2,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09f_prev_charter.py fetch --codes 272550",
     "log": "run_logs/steps/part1/1-7_03_s09f_fetch.log",
     "rc": 0,
-    "sec": 3.8,
-    "same": "기록 없음"
+    "sec": 3.6,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:09",
-  "sec": 39.3
+  "at": "2026-12-14 00:05",
+  "sec": 38.8
  },
  "1-8": {
-  "t0": 1797170948.9627018,
+  "t0": 1797174354.3476942,
   "cmds": [
    {
     "cmd": "scripts/s04e_absent_charter.py fetch",
     "log": "run_logs/steps/part1/1-8_01_s04e_fetch.log",
     "rc": 0,
-    "sec": 126.0,
-    "same": "기록 없음"
+    "sec": 125.9,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s04e_absent_charter.py ocr",
     "log": "run_logs/steps/part1/1-8_02_s04e_ocr.log",
     "rc": 0,
-    "sec": 4.3,
-    "same": "기록 없음"
+    "sec": 3.0,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s04e_absent_charter.py llm pack",
     "log": "run_logs/steps/part1/1-8_03_s04e_pack.log",
     "rc": 0,
-    "sec": 1.0,
-    "same": "기록 없음"
+    "sec": 0.6,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s04e_absent_charter.py llm ingest",
     "log": "run_logs/steps/part1/1-8_04_s04e_ingest.log",
     "rc": 0,
-    "sec": 0.7,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s04e_absent_charter.py agm",
     "log": "run_logs/steps/part1/1-8_05_s04e_agm.log",
     "rc": 0,
-    "sec": 1.2,
-    "same": "기록 없음"
+    "sec": 0.8,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:14",
+  "at": "2026-12-14 00:11",
   "agents": [
    "분할계획서 정관 전사 15쪽"
   ],
-  "sec": 133.2
+  "sec": 130.7
  },
  "1-9": {
-  "t0": 1797171296.514619,
+  "t0": 1797174704.9233692,
   "cmds": [
    {
     "cmd": "scripts/s07_build.py",
     "log": "run_logs/steps/part1/1-9_01_s07.log",
     "rc": 0,
-    "sec": 1.7,
-    "same": "기록 없음"
+    "sec": 1.2,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s07e_absent_build.py",
     "log": "run_logs/steps/part1/1-9_02_s07e.log",
     "rc": 0,
-    "sec": 0.5,
-    "same": "기록 없음"
+    "sec": 0.3,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:14",
-  "sec": 2.2
+  "at": "2026-12-14 00:11",
+  "sec": 1.5
  },
  "1-10": {
-  "t0": 1797171299.4373026,
+  "t0": 1797174707.009692,
   "cmds": [
    {
     "cmd": "scripts/s09a_dividend_excerpt.py",
     "log": "run_logs/steps/part1/1-10_01_s09a.log",
     "rc": 0,
-    "sec": 3.3,
-    "same": "기록 없음"
+    "sec": 1.8,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09a_dividend_excerpt.py --sfx absent --src data/final/absent_charter.json",
     "log": "run_logs/steps/part1/1-10_02_s09a_absent.log",
     "rc": 0,
-    "sec": 0.6,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:15",
-  "sec": 3.9
+  "at": "2026-12-14 00:11",
+  "sec": 2.2
  },
  "1-11": {
-  "t0": 1797171304.1373854,
+  "t0": 1797174709.8734229,
   "cmds": [
    {
     "cmd": "scripts/s09b_dividend_tag_llm.py pack",
     "log": "run_logs/steps/part1/1-11_01_s09b_pack.log",
     "rc": 0,
-    "sec": 0.5,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09b_dividend_tag_llm.py pack --sfx absent --exclude-ocr",
     "log": "run_logs/steps/part1/1-11_02_s09b_pack_absent.log",
     "rc": 0,
-    "sec": 0.4,
-    "same": "기록 없음"
+    "sec": 0.3,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09b_dividend_tag_llm.py ingest",
     "log": "run_logs/steps/part1/1-11_03_s09b_ingest.log",
     "rc": 0,
-    "sec": 0.6,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09b_dividend_tag_llm.py ingest --sfx absent",
     "log": "run_logs/steps/part1/1-11_04_s09b_ingest_absent.log",
     "rc": 0,
-    "sec": 0.5,
-    "same": "기록 없음"
+    "sec": 0.3,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:17",
+  "at": "2026-12-14 00:13",
   "agents": [
    "코스피 태그 판별 12사 (000670 (영풍), 001080 (MH머트리얼즈), 001520 (동양), 001550 (조비), 002350 (넥센타이어), 002870 (신풍), 003650 (미창석유공업), 012330 (현대모비스), 028670 (팬오션), 035720 (카카오), 042700 (한미반도체), 069640 (한세엠케이))",
    "사업보고서 없는 회사 태그 판별 1사 (0220W0 (한화머시너리앤서비스홀딩스))"
   ],
-  "sec": 2.0
+  "sec": 1.4
  },
  "1-12": {
-  "t0": 1797171432.415781,
+  "t0": 1797174829.2334785,
   "cmds": [
    {
     "cmd": "scripts/s09f_prev_charter.py pack --codes 272550",
     "log": "run_logs/steps/part1/1-12_01_s09f_pack.log",
     "rc": 0,
-    "sec": 0.5,
-    "same": "기록 없음"
+    "sec": 0.3,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09f_prev_charter.py ingest",
     "log": "run_logs/steps/part1/1-12_02_s09f_ingest.log",
     "rc": 0,
-    "sec": 0.5,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:17",
+  "at": "2026-12-14 00:14",
   "agents": [
    "전년도 정관 · 안건 판별 1사 (272550)"
   ],
-  "sec": 1.0
+  "sec": 0.7
  },
  "1-13": {
-  "t0": 1797171466.749917,
+  "t0": 1797174862.8076138,
   "cmds": [
    {
     "cmd": "scripts/s09c_dividend_build.py",
     "log": "run_logs/steps/part1/1-13_01_s09c.log",
     "rc": 0,
-    "sec": 22.0,
-    "same": "기록 없음"
+    "sec": 14.9,
+    "same": "다름"
    },
    {
     "cmd": "scripts/s09c_dividend_build.py --sfx absent",
     "log": "run_logs/steps/part1/1-13_02_s09c_absent.log",
     "rc": 0,
-    "sec": 0.5,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s08_site.py",
     "log": "run_logs/steps/part1/1-13_03_s08.log",
     "rc": 0,
-    "sec": 1.4,
-    "same": "기록 없음"
+    "sec": 0.7,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s10_dividend_site.py",
     "log": "run_logs/steps/part1/1-13_04_s10.log",
     "rc": 0,
-    "sec": 3.7,
-    "same": "기록 없음"
+    "sec": 1.7,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:18",
-  "sec": 27.6
+  "at": "2026-12-14 00:14",
+  "sec": 17.7
  },
  "1-14": {
-  "t0": 1797171495.2844563,
+  "t0": 1797174881.2127476,
   "cmds": [
    {
     "cmd": "lecture/check_set.py --root work/part1/kospi-charter",
     "log": "run_logs/steps/part1/1-14_01_check_set.log",
     "rc": 0,
     "sec": 0.1,
-    "same": "기록 없음"
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:18",
+  "at": "2026-12-14 00:14",
   "sec": 0.1
  },
  "2-1": {
-  "t0": 1797171496.2676928,
+  "t0": 1797174881.9624627,
   "cmds": [
    {
     "cmd": "work/part1/kospi-charter → work/part2/kospi-charter 복사",
     "log": "run_logs/steps/part2/2-1_01_copy.log",
     "rc": 0,
-    "sec": 30.6,
-    "same": "기록 없음"
+    "sec": 20.6,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:18",
-  "sec": 30.6
+  "at": "2026-12-14 00:15",
+  "sec": 20.6
  },
  "2-2": {
-  "t0": 1797171527.8678365,
+  "t0": 1797174903.2562082,
   "cmds": [
    {
     "cmd": "KC_AS_OF=2026-11-16 scripts/s09n_carry_over.py archive --label 2026-11-16",
     "log": "run_logs/steps/part2/2-2_01_archive.log",
     "rc": 0,
-    "sec": 1.0,
-    "same": "기록 없음"
+    "sec": 0.8,
+    "same": "다름"
    },
    {
     "cmd": "KC_AS_OF=2026-11-16 scripts/s09n_carry_over.py reset --label 2026-11-16 --yes",
     "log": "run_logs/steps/part2/2-2_02_reset.log",
     "rc": 0,
-    "sec": 0.6,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    },
    {
     "cmd": "코스닥 · 사업보고서 없는 회사 중간 파일을 작년 것으로 되돌림",
     "log": "run_logs/steps/part2/2-2_03_keep.log",
     "rc": 0,
     "sec": 0.0,
+    "same": "같음"
+   },
+   {
+    "cmd": "seed/2026-12-12 (12/12 공시 목록 · 상장회사 목록) → 2부 사본",
+    "log": "run_logs/steps/part2/2-2_04_seed.log",
+    "rc": 0,
+    "sec": 0.0,
     "same": "기록 없음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:18",
-  "sec": 1.6
+  "at": "2026-12-14 00:15",
+  "sec": 1.2
  },
  "2-3": {
-  "t0": 1797171530.514591,
+  "t0": 1797174905.275151,
   "cmds": [
    {
     "cmd": "scripts/s01_list.py",
     "log": "run_logs/steps/part2/2-3_01_s01.log",
     "rc": 0,
-    "sec": 13.6,
-    "same": "기록 없음"
+    "sec": 0.5,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s02_market.py",
     "log": "run_logs/steps/part2/2-3_02_s02.log",
     "rc": 0,
-    "sec": 14.9,
-    "same": "기록 없음"
+    "sec": 1.1,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:19",
-  "sec": 28.5
+  "at": "2026-12-14 00:15",
+  "sec": 1.6
  },
  "2-4": {
-  "t0": 1797171559.928021,
+  "t0": 1797174907.5447516,
   "cmds": [
    {
     "cmd": "scripts/s03_dart_main.py",
     "log": "run_logs/steps/part2/2-4_01_s03.log",
     "rc": 0,
-    "sec": 8.6,
-    "same": "기록 없음"
+    "sec": 8.5,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s04_charter.py",
     "log": "run_logs/steps/part2/2-4_02_s04.log",
     "rc": 0,
-    "sec": 11.7,
-    "same": "기록 없음"
+    "sec": 11.1,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s04c_charter_pdf.py",
     "log": "run_logs/steps/part2/2-4_03_s04c.log",
     "rc": 0,
-    "sec": 10.3,
-    "same": "기록 없음"
+    "sec": 10.8,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s04b_charter_ocr.py",
     "log": "run_logs/steps/part2/2-4_04_s04b.log",
     "rc": 0,
-    "sec": 5.2,
-    "same": "기록 없음"
+    "sec": 3.8,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s04d_charter_llm_ocr.py pack",
     "log": "run_logs/steps/part2/2-4_05_s04d_pack.log",
     "rc": 0,
-    "sec": 1.1,
-    "same": "기록 없음"
+    "sec": 0.7,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:19",
-  "sec": 36.9
+  "at": "2026-12-14 00:15",
+  "sec": 34.9
  },
  "2-5": {
-  "t0": 1797171597.7506402,
+  "t0": 1797174943.1878097,
   "cmds": [
    {
     "cmd": "scripts/s05_agm_list.py",
     "log": "run_logs/steps/part2/2-5_01_s05.log",
     "rc": 0,
-    "sec": 1.7,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s06_agm_xml.py",
     "log": "run_logs/steps/part2/2-5_02_s06.log",
     "rc": 0,
-    "sec": 16.4,
-    "same": "기록 없음"
+    "sec": 16.2,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s07_build.py",
     "log": "run_logs/steps/part2/2-5_03_s07.log",
     "rc": 0,
-    "sec": 1.8,
-    "same": "기록 없음"
+    "sec": 1.3,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:20",
-  "sec": 19.9
+  "at": "2026-12-14 00:16",
+  "sec": 17.9
  },
  "2-6": {
-  "t0": 1797171618.5399754,
+  "t0": 1797174961.7337713,
   "cmds": [
    {
     "cmd": "scripts/s09j_early_agm.py list",
     "log": "run_logs/steps/part2/2-6_01_s09j_list.log",
     "rc": 0,
-    "sec": 0.6,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09i_pre_agm.py targets",
     "log": "run_logs/steps/part2/2-6_02_s09i_targets.log",
     "rc": 0,
-    "sec": 0.6,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09i_pre_agm.py fetch",
     "log": "run_logs/steps/part2/2-6_03_s09i_fetch.log",
     "rc": 0,
-    "sec": 4.6,
-    "same": "기록 없음"
+    "sec": 4.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09j_early_agm.py targets",
     "log": "run_logs/steps/part2/2-6_04_s09j_targets.log",
     "rc": 0,
-    "sec": 0.6,
-    "same": "기록 없음"
+    "sec": 0.5,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09j_early_agm.py fetch",
     "log": "run_logs/steps/part2/2-6_05_s09j_fetch.log",
     "rc": 0,
-    "sec": 5.4,
-    "same": "기록 없음"
+    "sec": 5.3,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:20",
-  "sec": 11.8
+  "at": "2026-12-14 00:16",
+  "sec": 11.0
  },
  "2-7": {
-  "t0": 1797171631.2734554,
+  "t0": 1797174973.4189284,
   "cmds": [
    {
     "cmd": "scripts/s09a_dividend_excerpt.py --src data/final/kospi_charter.json",
     "log": "run_logs/steps/part2/2-7_01_s09a.log",
     "rc": 0,
-    "sec": 4.1,
-    "same": "기록 없음"
+    "sec": 3.6,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09n_carry_over.py carry --prev 2026-11-16 --apply",
     "log": "run_logs/steps/part2/2-7_02_carry.log",
     "rc": 0,
-    "sec": 1.1,
-    "same": "기록 없음"
+    "sec": 0.8,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:20",
-  "sec": 5.2
+  "at": "2026-12-14 00:16",
+  "sec": 4.4
  },
  "2-8": {
-  "t0": 1797171637.3535538,
+  "t0": 1797174978.5551836,
   "cmds": [
    {
     "cmd": "scripts/s09b_dividend_tag_llm.py pack",
     "log": "run_logs/steps/part2/2-8_01_s09b_pack.log",
     "rc": 0,
-    "sec": 0.5,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09b_dividend_tag_llm.py ingest",
     "log": "run_logs/steps/part2/2-8_02_s09b_ingest.log",
     "rc": 0,
-    "sec": 0.6,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:21",
+  "at": "2026-12-14 00:17",
   "agents": [
    "태그 판별 2사 (334890 (이지스밸류플러스리츠), 395400 (SK리츠))"
   ],
-  "sec": 1.1
+  "sec": 0.8
  },
  "2-9": {
-  "t0": 1797171674.2119846,
+  "t0": 1797175025.352369,
   "cmds": [
    {
     "cmd": "scripts/s09d_dividend_after_agm.py --pack",
     "log": "run_logs/steps/part2/2-9_01_s09d_pack.log",
     "rc": 0,
-    "sec": 0.9,
-    "same": "기록 없음"
+    "sec": 0.7,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09i_pre_agm.py pack",
     "log": "run_logs/steps/part2/2-9_02_s09i_pack.log",
     "rc": 0,
-    "sec": 2.3,
-    "same": "기록 없음"
+    "sec": 1.9,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09j_early_agm.py pack",
     "log": "run_logs/steps/part2/2-9_03_s09j_pack.log",
     "rc": 0,
-    "sec": 3.8,
-    "same": "기록 없음"
+    "sec": 2.9,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09n_carry_over.py carry-agm --prev 2026-11-16 --apply",
     "log": "run_logs/steps/part2/2-9_04_carry_agm.log",
     "rc": 0,
-    "sec": 0.4,
-    "same": "기록 없음"
+    "sec": 0.5,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:21",
-  "sec": 7.4
+  "at": "2026-12-14 00:17",
+  "sec": 6.0
  },
  "2-10": {
-  "t0": 1797171682.5821805,
+  "t0": 1797175032.099026,
   "cmds": [
    {
     "cmd": "scripts/s09d_dividend_after_agm.py --pack",
     "log": "run_logs/steps/part2/2-10_01_s09d_pack2.log",
     "rc": 0,
-    "sec": 0.6,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09i_pre_agm.py pack",
     "log": "run_logs/steps/part2/2-10_02_s09i_pack2.log",
     "rc": 0,
-    "sec": 0.9,
-    "same": "기록 없음"
+    "sec": 0.6,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09j_early_agm.py pack",
     "log": "run_logs/steps/part2/2-10_03_s09j_pack2.log",
     "rc": 0,
-    "sec": 0.9,
-    "same": "기록 없음"
+    "sec": 0.6,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09d_dividend_after_agm.py --ingest",
     "log": "run_logs/steps/part2/2-10_04_s09d_ingest.log",
     "rc": 0,
-    "sec": 0.8,
-    "same": "기록 없음"
+    "sec": 0.5,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09i_pre_agm.py ingest",
     "log": "run_logs/steps/part2/2-10_05_s09i_ingest.log",
     "rc": 0,
-    "sec": 0.5,
-    "same": "기록 없음"
+    "sec": 0.3,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09j_early_agm.py ingest",
     "log": "run_logs/steps/part2/2-10_06_s09j_ingest.log",
     "rc": 0,
-    "sec": 0.5,
-    "same": "기록 없음"
+    "sec": 0.3,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:21",
+  "at": "2026-12-14 00:17",
   "agents": [
    "사업보고서 뒤 안건 1사 (000120 (CJ대한통운))",
    "사업보고서 전 90일 안건 1사 (272550 (삼양패키징))",
    "그 앞 안건 1사 (334890 (이지스밸류플러스리츠))"
   ],
-  "sec": 4.2
+  "sec": 2.7
  },
  "2-11": {
-  "t0": 1797171718.5580633,
+  "t0": 1797175070.1984146,
   "cmds": [
    {
     "cmd": "scripts/s09f_prev_charter.py fetch",
     "log": "run_logs/steps/part2/2-11_01_s09f_fetch.log",
     "rc": 0,
-    "sec": 3.8,
-    "same": "기록 없음"
+    "sec": 3.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09f_prev_charter.py pack",
     "log": "run_logs/steps/part2/2-11_02_s09f_pack.log",
     "rc": 0,
-    "sec": 0.5,
-    "same": "기록 없음"
+    "sec": 0.4,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09f_prev_charter.py ingest",
     "log": "run_logs/steps/part2/2-11_03_s09f_ingest.log",
     "rc": 0,
     "sec": 0.4,
-    "same": "기록 없음"
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:22",
+  "at": "2026-12-14 00:18",
   "agents": [
    "전년도 정관 · 안건 판별 3사 (272550, 456040, 475150)"
   ],
-  "sec": 4.7
+  "sec": 4.2
  },
  "2-12": {
-  "t0": 1797171768.558686,
+  "t0": 1797175121.7014103,
   "cmds": [
    {
     "cmd": "scripts/s09e_agm_result_kind.py",
     "log": "run_logs/steps/part2/2-12_01_s09e.log",
     "rc": 0,
     "sec": 3.5,
-    "same": "기록 없음"
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09c_dividend_build.py",
     "log": "run_logs/steps/part2/2-12_02_s09c.log",
     "rc": 0,
-    "sec": 16.2,
-    "same": "기록 없음"
+    "sec": 16.5,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09c_dividend_build.py --sfx absent",
     "log": "run_logs/steps/part2/2-12_03_s09c_absent.log",
     "rc": 0,
     "sec": 0.5,
-    "same": "기록 없음"
+    "same": "같음"
    },
    {
     "cmd": "scripts/s09g_dividend_evidence.py",
     "log": "run_logs/steps/part2/2-12_04_s09g.log",
     "rc": 0,
     "sec": 4.7,
-    "same": "기록 없음"
+    "same": "같음"
    },
    {
     "cmd": "scripts/s08_site.py",
     "log": "run_logs/steps/part2/2-12_05_s08.log",
     "rc": 0,
-    "sec": 1.2,
-    "same": "기록 없음"
+    "sec": 1.5,
+    "same": "같음"
    },
    {
     "cmd": "scripts/s10_dividend_site.py",
     "log": "run_logs/steps/part2/2-12_06_s10.log",
     "rc": 0,
-    "sec": 3.1,
-    "same": "기록 없음"
+    "sec": 3.8,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:23",
-  "sec": 29.2
+  "at": "2026-12-14 00:19",
+  "sec": 30.5
  },
  "2-13": {
-  "t0": 1797171798.5683897,
+  "t0": 1797175153.0092669,
   "cmds": [
    {
     "cmd": "scripts/s09n_carry_over.py compare --prev 2026-11-16",
     "log": "run_logs/steps/part2/2-13_01_compare.log",
     "rc": 0,
-    "sec": 0.5,
-    "same": "기록 없음"
+    "sec": 0.6,
+    "same": "같음"
    }
   ],
   "status": "done",
-  "at": "2026-12-13 23:23",
-  "sec": 0.5
+  "at": "2026-12-14 00:19",
+  "sec": 0.6
  }
 }

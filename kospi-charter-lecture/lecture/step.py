@@ -5,6 +5,8 @@
     python -X utf8 lecture/step.py 1-5 --finish    서브에이전트가 다 쓴 뒤: 결과 넣기(ingest)
     python -X utf8 lecture/step.py --list          단계 목록과 한 것
     python -X utf8 lecture/step.py 1-3 --redo      이미 한 단계를 다시
+    python -X utf8 lecture/step.py --open          내 PC 판 단계별 보기를 브라우저로 연다
+    python -X utf8 lecture/step.py --dashboard 1   내 1부(2 면 2부) 대시보드를 연다 — 끝날 때까지 도는 서버라 백그라운드로 돌린다
 
 * 단계는 차례대로만 돈다(앞 단계를 안 했으면 거부). 단계 정의는 아래 STEPS — 단계별 보기(make_viewer.py)도 이것을 읽는다.
 * 실행 기록: run_logs/steps/part1 · part2 (명령마다 한 파일) · 한 것: run_logs/steps/state.json (둘 다 git 에 넣지 않는다).
@@ -39,8 +41,12 @@ PREV = "2026-11-16"
 # cmd: (기록 이름, [인자…], {환경}) — 인자 첫째가 '@' 로 시작하면 강의 폴더의 스크립트(작업 폴더도 강의 폴더), 아니면 사본의 scripts/…
 #      '!' 로 시작하면 이 파일 안의 동작(아래 ACTIONS)
 # agents: (data/interim 아래 서브에이전트 폴더, 'pages' | 'codes', 설명)
-def C(label, *args, env=None):
-    return (label, list(args), env or {})
+def C(label, *args, env=None, fail=None, skip_if=None):
+    return (label, list(args), env or {}, {"fail": fail, "skip_if": skip_if})
+
+
+# 넣기(ingest)가 '넣음'만 하고 형식 오류 · 빠진 결과를 남겨도 끝나는 코드는 0 이다 — 그런 줄이 있으면 실패로 본다
+INGEST_BAD = r"(형식 오류|아직 없음|실패)\s*[1-9]"
 
 
 STEPS: list[dict] = [
@@ -53,7 +59,7 @@ STEPS: list[dict] = [
          does="Claude 가 <code>.env</code> 파일을 메모장으로 열어 준다. <b>사람이</b> <code>DART_API_KEY=</code> 뒤에 OpenDART 인증키를 붙여 넣고 저장한다. 키는 대화창에 붙여 넣지 않는다.",
          cmds=[C("env", "!env")]),
     dict(id="0-3", part=0, title="준비 확인", does="파이썬 · 패키지 · 한국어 글자 인식 · 키 개수(값은 안 보인다) · zip 에서 푼 파일을 확인한다. 모두 ○ 면 된다.",
-         cmds=[C("check", "scripts/s00_handover.py", "check")]),
+         cmds=[C("check", "scripts/s00_handover.py", "check", fail=r"(?m)^\s*×")]),
     # 1부 — 11/16 기준, 14사를 지우고 다시
     dict(id="1-1", part=1, title="세트 빼기: 받은 것이 없는 상태에서 시작",
          does="시연 세트 14사의 정관 · 소집공고 폴더, DART 화면 기록, 전사 쪽, 판별 결과를 사본에서 지운다(백업을 남긴다).",
@@ -71,7 +77,7 @@ STEPS: list[dict] = [
          does="그림 정관을 Claude 서브에이전트가 한 쪽씩 읽어 그대로 옮겨 적는다. 같은 그림(파일 지문 sha256 같음)을 이미 옮겼으면 다시 옮기지 않는다.",
          cmds=[C("s04d_pack", "scripts/s04d_charter_llm_ocr.py", "pack")],
          agents=[("s04d_agent", "pages", "정관 그림 전사")],
-         finish=[C("s04d_ingest", "scripts/s04d_charter_llm_ocr.py", "ingest")]),
+         finish=[C("s04d_ingest", "scripts/s04d_charter_llm_ocr.py", "ingest", fail=INGEST_BAD)]),
     dict(id="1-6", part=1, title="주주총회소집공고 목록 · 원문 받기",
          does="OpenDART 에 소집공고(E006) 목록을 받아 코스피 회사만 거르고, 공고마다 원문 XML 을 받아 '정관의 변경' 절을 <code>정관의변경.txt</code> 로 뽑는다.",
          cmds=[C("s05", "scripts/s05_agm_list.py"), C("s06", "scripts/s06_agm_xml.py")]),
@@ -84,7 +90,7 @@ STEPS: list[dict] = [
          cmds=[C("s04e_fetch", "scripts/s04e_absent_charter.py", "fetch"), C("s04e_ocr", "scripts/s04e_absent_charter.py", "ocr"),
                C("s04e_pack", "scripts/s04e_absent_charter.py", "llm", "pack")],
          agents=[("absent/ocr_agent", "pages", "분할계획서 정관 전사")],
-         finish=[C("s04e_ingest", "scripts/s04e_absent_charter.py", "llm", "ingest"), C("s04e_agm", "scripts/s04e_absent_charter.py", "agm")]),
+         finish=[C("s04e_ingest", "scripts/s04e_absent_charter.py", "llm", "ingest", fail=INGEST_BAD), C("s04e_agm", "scripts/s04e_absent_charter.py", "agm")]),
     dict(id="1-9", part=1, title="목록 합치기",
          does="사업보고서 · 정관 · 소집공고를 회사마다 한 줄로 합쳐 결과 표(<code>kospi_charter</code> · <code>absent_charter</code>)를 만든다.",
          cmds=[C("s07", "scripts/s07_build.py"), C("s07e", "scripts/s07e_absent_build.py")]),
@@ -97,8 +103,8 @@ STEPS: list[dict] = [
          cmds=[C("s09b_pack", "scripts/s09b_dividend_tag_llm.py", "pack"),
                C("s09b_pack_absent", "scripts/s09b_dividend_tag_llm.py", "pack", "--sfx", "absent", "--exclude-ocr")],
          agents=[("s09b_agent", "codes", "코스피 태그 판별"), ("s09b_agent_absent", "codes", "사업보고서 없는 회사 태그 판별")],
-         finish=[C("s09b_ingest", "scripts/s09b_dividend_tag_llm.py", "ingest"),
-                 C("s09b_ingest_absent", "scripts/s09b_dividend_tag_llm.py", "ingest", "--sfx", "absent")]),
+         finish=[C("s09b_ingest", "scripts/s09b_dividend_tag_llm.py", "ingest", fail=INGEST_BAD),
+                 C("s09b_ingest_absent", "scripts/s09b_dividend_tag_llm.py", "ingest", "--sfx", "absent", fail=INGEST_BAD)]),
     dict(id="1-12", part=1, title="서브에이전트로 전년도 정관 판별 (삼양패키징)", kind="agent",
          does="올해 첨부 정관 PDF 가 잠겨 읽을 수 없어, 전년도 사업보고서 정관과 2026.02 주총 안건으로 판별한다.",
          cmds=[C("s09f_pack", "scripts/s09f_prev_charter.py", "pack", "--codes", "272550")],
@@ -116,17 +122,19 @@ STEPS: list[dict] = [
          does="1부를 끝낸 사본을 통째로 복사해 2부 사본(<code>work/part2/kospi-charter</code>)을 만든다. 약 2.7GB, 몇 분 걸린다.",
          cmds=[C("copy", "!copy_part2")]),
     dict(id="2-2", part=2, title="작년 판 보관 · 정리",
-         does="11/16 판 결과와 중간 파일을 <code>data/prev_year/2026-11-16</code> 에 보관하고, 다시 만들 파일을 치운다. 코스닥 · 사업보고서 없는 회사는 작년 것을 그대로 둔다(2부는 코스피만).",
-         cmds=[C("archive", "scripts/s09n_carry_over.py", "archive", "--label", PREV, env={"KC_AS_OF": PREV}),
+         does="11/16 판 결과와 중간 파일을 <code>data/prev_year/2026-11-16</code> 에 보관하고, 다시 만들 파일을 치운다. 코스닥 · 사업보고서 없는 회사는 작년 것을 그대로 둔다(2부는 코스피만). 12/12 에 받아 둔 공시 목록 · 상장회사 목록을 넣어, 언제 실습해도 같은 목록으로 돈다.",
+         cmds=[C("archive", "scripts/s09n_carry_over.py", "archive", "--label", PREV, env={"KC_AS_OF": PREV},
+                 skip_if=f"data/prev_year/{PREV}"),
                C("reset", "scripts/s09n_carry_over.py", "reset", "--label", PREV, "--yes", env={"KC_AS_OF": PREV}),
-               C("keep", "!keep_kosdaq")]),
+               C("keep", "!keep_kosdaq"), C("seed", "!seed_part2")]),
     dict(id="2-3", part=2, title="사업보고서 목록: 새로 나온 보고서",
          does="기준일을 12/12 로 옮겨 목록을 새로 받고, 작년 목록과 접수번호 · 보고서명이 같은 보고서를 골라 둔다. 같은 보고서는 뒤 단계에서 다시 받지 않는다.",
          cmds=[C("s01", "scripts/s01_list.py"), C("s02", "scripts/s02_market.py")]),
     dict(id="2-4", part=2, title="DART 화면 · 정관: 새 보고서만 받기",
          does="같은 보고서는 DART 화면을 다시 받지 않고, 같은 첨부 정관은 받아 둔 폴더를 그대로 쓴다. 새 정관은 작년 폴더 옆에 새 폴더로 생긴다.",
          cmds=[C("s03", "scripts/s03_dart_main.py"), C("s04", "scripts/s04_charter.py"), C("s04c", "scripts/s04c_charter_pdf.py"),
-               C("s04b", "scripts/s04b_charter_ocr.py"), C("s04d_pack", "scripts/s04d_charter_llm_ocr.py", "pack")]),
+               C("s04b", "scripts/s04b_charter_ocr.py"),
+               C("s04d_pack", "scripts/s04d_charter_llm_ocr.py", "pack", fail=r"전사할 쪽 [1-9]")]),
     dict(id="2-5", part=2, title="소집공고: 새 공고만 받기",
          does="소집공고 목록은 매번 새로 받고(사업보고서가 그대로여도 그 뒤 주총에서 정관을 바꿀 수 있다), 원문은 받은 접수번호면 다시 받지 않는다. 목록을 다시 합친다.",
          cmds=[C("s05", "scripts/s05_agm_list.py"), C("s06", "scripts/s06_agm_xml.py"), C("s07", "scripts/s07_build.py")]),
@@ -143,7 +151,7 @@ STEPS: list[dict] = [
          does="발췌가 작년과 달라진 회사(리츠 2사)만 서브에이전트가 판별한다.",
          cmds=[C("s09b_pack", "scripts/s09b_dividend_tag_llm.py", "pack")],
          agents=[("s09b_agent", "codes", "태그 판별")],
-         finish=[C("s09b_ingest", "scripts/s09b_dividend_tag_llm.py", "ingest")]),
+         finish=[C("s09b_ingest", "scripts/s09b_dividend_tag_llm.py", "ingest", fail=INGEST_BAD)]),
     dict(id="2-9", part=2, title="주총 안건 판별 이어받기",
          does="정관의 변경 안건 판별도, 같은 공고 · 같은 첨부 정관 판정이면 작년 것을 그대로 가져온다.",
          cmds=[C("s09d_pack", "scripts/s09d_dividend_after_agm.py", "--pack"), C("s09i_pack", "scripts/s09i_pre_agm.py", "pack"),
@@ -155,8 +163,8 @@ STEPS: list[dict] = [
                C("s09j_pack2", "scripts/s09j_early_agm.py", "pack")],
          agents=[("s09d_agent", "codes", "사업보고서 뒤 안건"), ("s09i_agent", "codes", "사업보고서 전 90일 안건"),
                  ("s09j_agent", "codes", "그 앞 안건")],
-         finish=[C("s09d_ingest", "scripts/s09d_dividend_after_agm.py", "--ingest"), C("s09i_ingest", "scripts/s09i_pre_agm.py", "ingest"),
-                 C("s09j_ingest", "scripts/s09j_early_agm.py", "ingest")]),
+         finish=[C("s09d_ingest", "scripts/s09d_dividend_after_agm.py", "--ingest", fail=INGEST_BAD), C("s09i_ingest", "scripts/s09i_pre_agm.py", "ingest", fail=INGEST_BAD),
+                 C("s09j_ingest", "scripts/s09j_early_agm.py", "ingest", fail=INGEST_BAD)]),
     dict(id="2-11", part=2, title="서브에이전트로 전년도 정관 판별", kind="agent",
          does="첨부 정관을 읽을 수 없거나 사업보고서보다 앞선 안건이 걸린 회사는 전년도 정관을 받아 판별한다.",
          cmds=[C("s09f_fetch", "scripts/s09f_prev_charter.py", "fetch"), C("s09f_pack", "scripts/s09f_prev_charter.py", "pack")],
@@ -197,10 +205,11 @@ def log_path(base: Path, s: dict, k: int, label: str) -> Path:
 
 def cmd_text(c) -> str:
     """보이는 명령 (단계별 보기 · 출력용)."""
-    label, args, env = c
+    label, args, env = c[:3]
     if args[0].startswith("!"):
         return {"!ready": "(준비가 됐는지 확인)", "!env": "notepad .env", "!copy_part2": "work/part1/kospi-charter → work/part2/kospi-charter 복사",
-                "!keep_kosdaq": "코스닥 · 사업보고서 없는 회사 중간 파일을 작년 것으로 되돌림"}[args[0]]
+                "!keep_kosdaq": "코스닥 · 사업보고서 없는 회사 중간 파일을 작년 것으로 되돌림",
+                "!seed_part2": "seed/2026-12-12 (12/12 공시 목록 · 상장회사 목록) → 2부 사본"}[args[0]]
     a = [x.replace("@P1", "work/part1/kospi-charter") for x in args]
     a[0] = a[0].lstrip("@")
     pre = " ".join(f"{k}={v}" for k, v in env.items())
@@ -221,7 +230,8 @@ def save_state(st: dict) -> None:
 NOISE = [
     (re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?"), "<시각>"),
     (re.compile(r"[A-Za-z]:[\\/][^\s'\"]*|~/[^\s'\"]*"), "<경로>"),
-    (re.compile(r"\b[0-9a-f]{7,40}\b"), "<해시>"),
+    (re.compile(r"\b(?=[0-9]*[a-f])[0-9a-f]{7,40}\b"), "<해시>"),  # 숫자만인 접수번호 · 날짜는 그대로 견준다
+    (re.compile(r"\bgit [0-9a-f]{7,40}\b"), "git <해시>"),
     (re.compile(r"\d+(\.\d+)?\s*(초|ms|s)\b"), "<시간>"),
     (re.compile(r"(걸린 시간|벽시계|처리)[^·)]*"), "<시간>"),
     (re.compile(r"\(\d[\d,.]*\s*(MB|KB|GB|B)\)|\d[\d,.]*\s*(MB|KB|GB)\b"), "<크기>"),
@@ -234,8 +244,19 @@ VARIES = re.compile(r"글자 합|누적 토큰|^정리: 문서|유사도")
 
 def norm(text: str) -> list[str]:
     out = []
+    for f in {str(REPO), REPO.as_posix()}:  # 실습 폴더 자리(띄어쓰기가 있어도) — 앞서 돌린 기록은 ~/…/kospi-charter-lecture 로 지워져 있다
+        text = text.replace(f, "<실습폴더>")
+    text = re.sub(r"~/[^\n]*?kospi-charter-lecture", "<실습폴더>", text)
+    skip = False
     for ln in text.splitlines():
         ln = ln.strip()
+        # s09c 집계 중 서브에이전트가 쓰는 칸(판정 경로 · 중간 · 분기배당)의 건수는 돌릴 때마다 흔들린다 — 태그 건수만 견준다
+        if re.match(r'"(route|interim|quarterly)"\s*:\s*\{', ln):
+            skip = True
+            continue
+        if skip:
+            skip = not ln.startswith("}")
+            continue
         if not ln or re.fullmatch(r"\d+/\d+.*", ln) or VARIES.search(ln):  # 진행 표시 · 흔들리는 글자 수
             continue
         for rx, rep in NOISE:
@@ -245,7 +266,9 @@ def norm(text: str) -> list[str]:
 
 
 def compare(s: dict, k: int, label: str, mine: Path) -> tuple[str, list[str]]:
-    """('같음' | '다름' | '기록 없음', 다른 줄 몇 개)."""
+    """('같음' | '다름' | '기록 없음' | '견주지 않음', 다른 줄 몇 개)."""
+    if s["part"] == 0:  # 준비 단계는 PC 마다 다르다(키 개수 · 파이썬 판)
+        return "견주지 않음", []
     ref = log_path(REF, s, k, label)
     if not ref.exists() or not mine.exists():
         return "기록 없음", []
@@ -259,13 +282,15 @@ def compare(s: dict, k: int, label: str, mine: Path) -> tuple[str, list[str]]:
 
 # ── 이 파일 안의 동작 ───────────────────────────────────────────────────────────
 def act_ready(s, log) -> int:
-    need = [("1부 사본", P1 / "scripts" / "s01_list.py"), ("11/16 목록(seed)", P1 / "data" / "raw" / "opendart_list"),
-            ("인수인계 zip 에서 푼 파일", P1 / "data" / "charter")]
+    lists = P1 / "data" / "raw" / "opendart_list"
+    need = [("1부 사본", P1 / "scripts" / "s01_list.py"),
+            ("11/16 공시 목록(seed 에서 복사)", next(iter(sorted(lists.glob("A001_Y_*_20261116_p001.json"))), lists / "A001_Y_…_20261116_p001.json")),
+            ("인수인계 zip 에서 푼 전사 결과", P1 / "data" / "raw" / "llm_ocr" / "results.jsonl")]
     bad = 0
     for name, p in need:
         ok = p.exists()
         bad += not ok
-        log(f"{'○' if ok else '×'} {name}: {p.relative_to(REPO).as_posix()}")
+        log(f"{'○' if ok else '×'} {name}: {p.relative_to(REPO).as_posix() if REPO in p.parents else p}")
     log("준비됨" if not bad else "아직 준비가 덜 됐다 — README '다른 PC 에서 준비하기'를 마저 한다")
     return 1 if bad else 0
 
@@ -290,8 +315,13 @@ def act_copy_part2(s, log) -> int:
     dst = P2.parent
     if P2.exists():
         old = WORK / f"part2_이전_{datetime.now():%Y%m%d_%H%M}"
-        P2.parent.rename(old)
-        log(f"있던 2부 사본은 {old.relative_to(REPO).as_posix()} 로 옮겨 두었다 (필요 없으면 나중에 지운다)")
+        try:
+            P2.parent.rename(old)
+        except OSError as e:
+            log(f"× 있던 2부 사본(work/part2)을 옮기지 못했다: {e}")
+            log("  2부 대시보드 서버 · 엑셀처럼 그 안의 파일을 연 프로그램을 닫고 다시 한다")
+            return 1
+        log(f"있던 2부 사본은 {old.relative_to(REPO).as_posix()} 로 옮겨 두었다 (약 2.7GB — 필요 없으면 지운다)")
     dst.mkdir(parents=True, exist_ok=True)
     t = time.time()
     shutil.copytree(P1, P2, symlinks=True)
@@ -311,18 +341,40 @@ def act_keep_kosdaq(s, log) -> int:
     return 0
 
 
-ACTIONS = {"!ready": act_ready, "!env": act_env, "!copy_part2": act_copy_part2, "!keep_kosdaq": act_keep_kosdaq}
+def act_seed_part2(s, log) -> int:
+    """12/12 에 받아 둔 공시 목록 · 상장회사 목록을 2부 사본에 넣는다 — 없으면 2-3 · 2-5 · 2-6 이 오늘의 OpenDART · KIND 에 묻는다
+    (그 사이 정정공시 · 상장 변동이 있으면 먼저 돌린 결과와 숫자가 달라진다)."""
+    src = REPO / "seed" / AS_OF2 / "data"
+    if not src.exists():
+        log(f"× {src.relative_to(REPO).as_posix()} 가 없다")
+        return 1
+    n = 0
+    for f in src.rglob("*"):
+        if f.is_file():
+            t = P2 / "data" / f.relative_to(src)
+            t.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, t)
+            n += 1
+    log(f"12/12 공시 목록 · 상장회사 목록 {n}개를 넣었다")
+    return 0
+
+
+ACTIONS = {"!ready": act_ready, "!env": act_env, "!copy_part2": act_copy_part2, "!keep_kosdaq": act_keep_kosdaq,
+           "!seed_part2": act_seed_part2}
 
 
 # ── 명령 돌리기 ────────────────────────────────────────────────────────────────
 def run_cmds(s: dict, cmds: list, k0: int) -> tuple[int, list[dict]]:
     res = []
     for i, c in enumerate(cmds, k0):
-        label, args, extra = c
+        label, args, extra, opt = c
         lp = log_path(LOGS, s, i, label)
         lp.parent.mkdir(parents=True, exist_ok=True)
         t = time.time()
-        if args[0].startswith("!"):
+        if opt["skip_if"] and (root_of(s) / opt["skip_if"]).exists():
+            rc = 0
+            lp.write_text(f"이미 있다 — 건너뜀: {opt['skip_if']}\n", encoding="utf-8")
+        elif args[0].startswith("!"):
             lines: list[str] = []
             rc = ACTIONS[args[0]](s, lines.append)
             lp.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -338,8 +390,14 @@ def run_cmds(s: dict, cmds: list, k0: int) -> tuple[int, list[dict]]:
             with lp.open("w", encoding="utf-8") as f:
                 rc = subprocess.call([sys.executable, "-X", "utf8", *a], cwd=cwd, env=env_of(s, extra), stdout=f, stderr=subprocess.STDOUT)
         sec = time.time() - t
+        out = lp.read_text(encoding="utf-8", errors="replace")
+        if rc == 0 and opt["fail"] and re.search(opt["fail"], out):
+            rc = 9
+            bad = [x.strip() for x in out.splitlines() if re.search(opt["fail"], x)][:5]
+            with lp.open("a", encoding="utf-8") as f:
+                f.write("\n× 실패로 본다 — 출력에 이런 줄이 있다:\n" + "\n".join("  " + x for x in bad) + "\n")
         same, diff = compare(s, i, label, lp)
-        tail = [x for x in lp.read_text(encoding="utf-8", errors="replace").splitlines() if x.strip()][-3:]
+        tail = [x for x in lp.read_text(encoding="utf-8", errors="replace").splitlines() if x.strip()][-(6 if rc else 3):]
         mark = "○" if rc == 0 else "×"
         print(f"{mark} {cmd_text(c)}  ({sec:.0f}초 · 먼저 돌린 결과와 {same})")
         for x in tail:
@@ -467,6 +525,42 @@ def list_steps() -> None:
         print(f"{mark} {s['id']:>5}  {s['title']}" + (f"  ({r.get('at')})" if r else ""))
 
 
+def open_mine() -> int:
+    f = HERE / "단계별보기_내PC.html"
+    if not f.exists():
+        viewer()
+    import webbrowser
+    webbrowser.open(f.resolve().as_uri())
+    print(f"브라우저로 열었다: lecture/{f.name} — 단계가 끝날 때마다 새로고침한다")
+    return 0
+
+
+def dashboard(part: int) -> int:
+    root = P2 if part == 2 else P1
+    if not (root / "site" / "index.html").exists():
+        print(f"× {part}부 사본의 대시보드가 아직 없다 — {'2-12' if part == 2 else '1-13'} 단계를 먼저 한다")
+        return 2
+    import functools
+    import http.server
+    import threading
+    import webbrowser
+    srv = None
+    for port in range(8000, 8010):
+        try:
+            srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root)))
+            break
+        except OSError:
+            continue
+    if srv is None:
+        print("× 8000 ~ 8009 번 자리가 모두 쓰이고 있다")
+        return 2
+    url = f"http://127.0.0.1:{srv.server_port}/site/"
+    threading.Timer(1.0, lambda: webbrowser.open(url)).start()
+    print(f"{part}부 대시보드: {url} — 다 보면 이 서버를 끈다", flush=True)
+    srv.serve_forever()
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("step", nargs="?")
@@ -474,7 +568,13 @@ def main() -> int:
     ap.add_argument("--redo", action="store_true")
     ap.add_argument("--force", action="store_true", help="앞 단계를 안 했어도 돈다 (진행자용)")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--open", action="store_true", help="내 PC 판 단계별 보기를 연다")
+    ap.add_argument("--dashboard", type=int, choices=(1, 2), help="내 1부 · 2부 대시보드를 연다 (백그라운드로)")
     a = ap.parse_args()
+    if a.open:
+        return open_mine()
+    if a.dashboard:
+        return dashboard(a.dashboard)
     if a.list or not a.step:
         list_steps()
         return 0
