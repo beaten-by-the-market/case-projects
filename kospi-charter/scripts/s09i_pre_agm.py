@@ -8,7 +8,7 @@
       소집공고는 OpenDART 목록 캐시(data/raw/opendart_list/E006_Y_*.json — s05·s05k 가 받아 둔 시장 전체 목록, 호출 없음)에서
       원본 접수일 전 WINDOW 일 안에 접수된 것(정정은 최종본만 — 캐시가 last_reprt_at=Y).
 단계
-  targets  위 목록 → data/interim/s09i_targets{_sfx}.json
+  targets  위 목록 → data/interim/s09i_targets{_sfx}.json — 같은 접수번호 공고의 '절 없음' 표시는 지금 파일(없으면 최근 보관본 data/prev_year/)에서 이어받는다
   fetch    OpenDART document.xml(순차, 요청 사이 GAP초 — 분당 80건 이하) → s06 의 parse·find_sections·section_text 로
            '정관의 변경' 절 → data/agm_pre{_sfx}/{종목}_{회사}/{접수일}_{접수번호}/정관의변경.txt  (s06 폴더와 섞지 않는다)
            원문 zip 캐시 data/raw/opendart_doc_pre/{접수번호}.zip — 정관의변경.txt 가 이미 있거나 '절 없음' 표시인 공고는 받지 않는다(--reparse 는 표시한 공고도)
@@ -56,10 +56,25 @@ def agm_root(sfx: str) -> Path:
     return ROOT / "data" / (f"agm_{sfx}_pre" if sfx else "agm_pre")
 
 
+MARKS = ("no_section", "error")      # fetch 가 공고에 붙이는 '절 없음' 표시 — 접수번호의 원문이 같으면 그대로다(규칙을 고치면 fetch --reparse)
+
+
+def prev_marks(tf: Path) -> dict[str, dict]:
+    """targets 가 새로 쓰기 전 대상 표의 공고별 표시 {접수번호: {no_section, error}}. 지금 파일이 있으면 그것만 본다 —
+    강의 reset_set 이 지운 표시를 보관본에서 되살리지 않게. 없으면(s09n reset 뒤) 가장 최근 보관본 data/prev_year/{기준일}/.
+    표시가 없으면 fetch 가 '절 없음' 공고의 원문을 다시 받는다(2026-12-13 강의 2부 예행: s09j 1,214건 · 972초, 결과는 같음).
+    txt 는 옮기지 않는다 — fetch 가 디스크의 정관의변경.txt 로 다시 붙인다."""
+    src = tf if tf.exists() else next(iter(sorted((ROOT / "data" / "prev_year").glob(f"*/{tf.relative_to(ROOT).as_posix()}"), reverse=True)), None)
+    if not src:
+        return {}
+    return {n["rcept_no"]: {k: n[k] for k in MARKS if k in n} for t in read_json(src) for n in t["notices"] if any(k in n for k in MARKS)}
+
+
 def targets(sfx: str) -> list[dict]:
     rows = read_json(X.paths(sfx)["out_json"])
     charter = {r["stock_code"]: r for r in read_json(FINAL / f"{'kosdaq' if sfx else 'kospi'}_charter.json")}
     nl = notice_list()
+    pm = prev_marks(X.interim_of(sfx, "s09i_targets.json"))
     out = []
     for r in rows:
         code = r["stock_code"]
@@ -76,10 +91,11 @@ def targets(sfx: str) -> list[dict]:
             out.append({"stock_code": code, "corp_name": r["corp_name"], "tag": r["tag"], "tag_current": r["tag_current"],
                         "settle_month": r["settle_month"], "sec_group": r["sec_group"], "orig_rcept_dt": orig,
                         "notices": [{"rcept_no": n["rcept_no"], "rcept_dt": n["rcept_dt"], "report_nm": n["report_nm"],
-                                     "corp_name": n["corp_name"]} for n in ns]})
+                                     "corp_name": n["corp_name"], **pm.get(n["rcept_no"], {})} for n in ns]})
     write_json(X.interim_of(sfx, "s09i_targets.json"), out)
     nn = sum(len(t["notices"]) for t in out)
-    print(f"{len(out)}사 · 소집공고 {nn}건 (원본 접수일 전 {WINDOW}일) → {X.interim_of(sfx, 's09i_targets.json').name}")
+    nm = sum(1 for t in out for n in t["notices"] if "no_section" in n)
+    print(f"{len(out)}사 · 소집공고 {nn}건 (원본 접수일 전 {WINDOW}일, '절 없음' 표시 이어받음 {nm}) → {X.interim_of(sfx, 's09i_targets.json').name}")
     return out
 
 
