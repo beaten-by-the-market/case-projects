@@ -270,3 +270,52 @@ def stamp_site_assets(site_dir: Path | None = None) -> dict:
     if html != idx.read_text(encoding="utf-8"):
         idx.write_text(html, encoding="utf-8")
     return vers
+
+
+# ── 서브에이전트 지시.md ─────────────────────────────────────────────────────
+# data/interim/*_agent*/ 는 git 에도 인수인계 zip 에도 들어가지 않는다. 그래서 지시.md 는 손으로 두지 않고
+# pack 이 scripts/agent_guides/{단계}.md 틀에서 매번 새로 쓴다. 판별 기준(tagging-guide.md)의 몇째 줄을 읽으라는
+# 행 범위는 그 파일의 <!-- X START/END --> 표시에서 그때그때 센다 — 기준 문서 위에 줄이 늘면 손으로 적은 범위가
+# 어긋나 끝 줄(note 규칙 등)을 놓친 일이 있었다(2026-12-12 강의 예행에서 찾음: 8~60행 → 실제 10~62행).
+GUIDE = ROOT / ".claude/skills/charter-dividend-record-date/references/tagging-guide.md"
+AGENT_GUIDES = Path(__file__).resolve().parent / "agent_guides"
+
+
+def guide_lines(first: str = "PROMPT", last: str = "PROMPT") -> tuple[int, int]:
+    """tagging-guide.md 에서 <!-- first START --> 줄부터 <!-- last END --> 줄까지의 (시작, 끝) 줄 번호 (1부터)."""
+    lines = GUIDE.read_text(encoding="utf-8").splitlines()
+    try:
+        s = next(i for i, ln in enumerate(lines, 1) if ln.strip() == f"<!-- {first} START -->")
+        e = next(i for i, ln in enumerate(lines, 1) if ln.strip() == f"<!-- {last} END -->" and i > s)
+    except StopIteration:
+        raise SystemExit(f"{GUIDE} 에 <!-- {first} START --> ~ <!-- {last} END --> 표시가 없습니다")
+    return s, e
+
+
+def write_agent_guide(step: str, agent_dir: Path, last: str = "PROMPT") -> Path:
+    """scripts/agent_guides/{step}.md 틀로 {agent_dir}/지시.md 를 쓴다. last: 읽힐 마지막 구간(PROMPT·AFTER-AGM·EARLY-AGM)."""
+    s, e = guide_lines("PROMPT", last)
+    t = (AGENT_GUIDES / f"{step}.md").read_text(encoding="utf-8")
+    t = (t.replace("<<GUIDE>>", GUIDE.as_posix()).replace("<<AGENT>>", agent_dir.resolve().as_posix())
+          .replace("<<LINES>>", f"{s}~{e}행").replace("<<READ>>", f"Read, offset {s}, limit {e - s + 1}"))
+    left = re.findall(r"<<\w+>>", t)
+    if left:
+        raise SystemExit(f"{step}.md 틀에 채우지 못한 자리표시가 있습니다: {left}")
+    agent_dir.mkdir(parents=True, exist_ok=True)
+    f = agent_dir / "지시.md"
+    f.write_text(t, encoding="utf-8")
+    return f
+
+
+# ── 작년과 같은 사업보고서 ────────────────────────────────────────────────────
+# s01 이 목록을 새로 받을 때, 바로 전 목록(s01_reports.json)과 접수번호 · 보고서명이 둘 다 같은 행을 s01_meta.json 의
+# same_as_prev 에 적는다(사용자 지시 2026-12-13 "공시목록을 받을 때 rcept_no 가 같으면 건너뛰자").
+# 정정은 새 접수번호를 받고, 첨부추가는 접수번호는 그대로 보고서명에 [첨부추가] 가 붙으므로 둘 다 같으면 본문 · 첨부가 그대로다.
+# s03 · s03k 는 이 행의 DART 화면을 다시 받지 않고 저장된 기록(s03_main.json)을 쓴다 — data/raw 캐시가 없는 새 컴퓨터에서도.
+# 소집공고(s05 · s06 …)는 이것과 상관없이 회사마다 새로 본다(사업보고서가 그대로여도 그 뒤 주총에서 정관이 바뀐다 — 신풍).
+def same_reports() -> set[str]:
+    f = INTERIM / "s01_meta.json"
+    if not f.exists():
+        return set()
+    m = read_json(f)
+    return set(m.get("same_as_prev") or []) if m.get("as_of") == AS_OF.isoformat() else set()

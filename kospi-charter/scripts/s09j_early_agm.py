@@ -10,9 +10,9 @@
   list     OpenDART list.json E006 을 EARLY_FROM ~ s05 목록 시작 전날(list_windows) 분기 구간으로 받기
            (2026-11-16: 2024-01-01 ~ 2025-11-04 — s05 · s05k · s04e agm 의 셈 기간 시작 중 가장 이른 날이 2025-11-05)
            → data/raw/opendart_list/E006_Y_*.json (s05 의 fetch 그대로, 캐시 있으면 다시 안 부름)
-  targets  위 목록 → data/interim/s09j_targets{_sfx}.json
+  targets  위 목록 → data/interim/s09j_targets{_sfx}.json — 같은 접수번호 공고의 '절 없음' 표시는 지금 파일(없으면 최근 보관본 data/prev_year/)에서 이어받는다
   fetch    OpenDART document.xml(요청 사이 0.8초 — 분당 75건) → '정관의 변경' 절 → data/agm_early{_sfx}/{종목}_{회사}/{접수일}_{접수번호}/정관의변경.txt
-           원문 zip 캐시 data/raw/opendart_doc_early/{접수번호}.zip
+           원문 zip 캐시 data/raw/opendart_doc_early/{접수번호}.zip — 정관의변경.txt 가 이미 있거나 '절 없음' 표시인 공고는 받지 않는다(--reparse 는 표시한 공고도)
   pack     기준일 판별 문구(s09c.DIVAMEND)가 걸린 회사만, 첨부 정관 발췌 + 첨부 정관 태그 + 걸린 안건 발췌(접수 순서)를
            서브에이전트용 data/interim/s09j_agent{_sfx}/in/{code}.txt 로. 지시는 tagging-guide.md PROMPT + AFTER-AGM + EARLY-AGM
            (첨부 정관이 그 개정을 이미 담았는지부터 가린다)
@@ -38,7 +38,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _common import AS_OF, FINAL, INTERIM, RAW, ROOT, Http, dart_keys, now_iso, read_json, write_json  # noqa: E402
+from _common import AS_OF, FINAL, INTERIM, RAW, ROOT, Http, dart_keys, now_iso, read_json, write_agent_guide, write_json  # noqa: E402
 import s09a_dividend_excerpt as X  # noqa: E402
 import s09i_pre_agm as I  # noqa: E402
 
@@ -92,6 +92,7 @@ def targets(sfx: str) -> list[dict]:
     rows = read_json(X.paths(sfx)["out_json"])
     charter = {r["stock_code"]: r for r in read_json(FINAL / f"{'kosdaq' if sfx else 'kospi'}_charter.json")}
     nl = I.notice_list()
+    pm = I.prev_marks(tfile(sfx))
     out = []
     for r in rows:
         code = r["stock_code"]
@@ -105,10 +106,11 @@ def targets(sfx: str) -> list[dict]:
             out.append({"stock_code": code, "corp_name": r["corp_name"], "tag": r["tag"], "tag_current": r["tag_current"],
                         "settle_month": r["settle_month"], "sec_group": r["sec_group"], "orig_rcept_dt": orig,
                         "notices": [{"rcept_no": n["rcept_no"], "rcept_dt": n["rcept_dt"], "report_nm": n["report_nm"],
-                                     "corp_name": n["corp_name"]} for n in ns]})
+                                     "corp_name": n["corp_name"], **pm.get(n["rcept_no"], {})} for n in ns]})
     write_json(tfile(sfx), out)
     nn = sum(len(t["notices"]) for t in out)
-    print(f"{len(out)}사 · 소집공고 {nn}건 ({EARLY_FROM} ~ 원본 접수일 전 {I.WINDOW}일 앞) → {tfile(sfx).name}")
+    nm = sum(1 for t in out for n in t["notices"] if "no_section" in n)
+    print(f"{len(out)}사 · 소집공고 {nn}건 ({EARLY_FROM} ~ 원본 접수일 전 {I.WINDOW}일 앞, '절 없음' 표시 이어받음 {nm}) → {tfile(sfx).name}")
     return out
 
 
@@ -126,7 +128,10 @@ def fetch(sfx: str, reparse: bool = False) -> None:
             d = A.notice_dir(n, t["stock_code"])
             txt_f = d / "정관의변경.txt"
             raw_f = CACHE / f"{n['rcept_no']}.zip"
-            if not raw_f.exists():
+            # 원문은 절을 뽑을 때만 읽는다 — 정관의변경.txt 가 이미 있거나 '절 없음' 표시가 있으면(--reparse 아닐 때) 받지 않는다.
+            # data/raw/ 는 git · 인수인계 zip 에 없어 새 PC 에서 처음 돌리면 다 받느라 오래 걸렸다(2026-12-13 예행 1,595초, 결과는 같음).
+            need = not txt_f.exists() and (reparse or not n.get("no_section"))   # reparse: 절 찾기 규칙을 고친 뒤 다시 읽기
+            if need and not raw_f.exists():
                 # 인터넷이 잠깐 끊겨도(2026-11-19 이름 풀이 실패로 코스피 2024 수집이 멈춤) 30초 간격 10번까지 다시, 그래도 안 되면 건너뜀.
                 # zip 이 아닌 응답(OpenDART 오류 문구)은 캐시에 쓰지 않는다 — 다시 돌리면 그 공고만 다시 받는다
                 body = None
@@ -143,7 +148,7 @@ def fetch(sfx: str, reparse: bool = False) -> None:
                     n.pop("no_section", None)
                     continue
                 raw_f.write_bytes(body)
-            if not txt_f.exists() and (reparse or not n.get("no_section")):   # reparse: 절 찾기 규칙을 고친 뒤 다시 읽기(원문은 캐시)
+            if need:
                 try:
                     with zipfile.ZipFile(io.BytesIO(raw_f.read_bytes())) as z:
                         name = sorted(z.namelist(), key=len)[0]
@@ -288,6 +293,7 @@ def pack(sfx: str, chars: int, only: set[str], complete: bool = False, use_rule:
     d = agent_dir(sfx)
     (d / "in").mkdir(parents=True, exist_ok=True)
     (d / "out").mkdir(parents=True, exist_ok=True)
+    write_agent_guide("s09j", d, last="EARLY-AGM")
     items, n_rule = [], 0
     ok = complete_codes(sfx) if complete else None
     for t in hit_targets(sfx):

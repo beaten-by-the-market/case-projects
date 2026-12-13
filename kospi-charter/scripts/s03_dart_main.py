@@ -17,6 +17,8 @@ main.do 한 번으로 두 가지를 같이 읽는다.
    att 도 보고서 가족 전체의 '지금' 목록이다. 원본·정정 어느 접수번호로 열어도 같은 목록이 나온다.
 
 원본 화면은 data/raw/dart_main/{rcept_no}.html 에 저장 (받은 시각은 s03_main.json fetched_at).
+s01 이 바로 전 목록과 접수번호 · 보고서명이 같다고 적은 행(s01_meta.json same_as_prev)은 s03_main.json 에 기록이 있으면
+다시 받지 않는다 — 캐시를 지운 다음 해에도(사용자 지시 2026-12-13).
 
 출력  data/interim/s03_main.json   rcept_no → {fetched_at, family[], att[], rcept_no_new, new_status, new_after_amend}
 """
@@ -28,7 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from _common import (INTERIM, RAW, Http, attach_docs_from_html, cached_text, main_url, read_json,  # noqa: E402
-                     select_options, write_json)
+                     same_reports, select_options, write_json)
 
 ATTACH_CORR = "[첨부정정]"
 
@@ -62,10 +64,14 @@ def main():
     http = Http(delay=1.0)
 
     tg = targets(reports, market)
+    same, reused = same_reports(), 0
     print(f"대상 {len(tg)}건 (첨부정정 {sum(ATTACH_CORR in r['amend_tag'] for r in tg)} · "
           f"코스피 {sum(market[r['rcept_no']]['market'] == '코스피' for r in tg)})", flush=True)
     for i, r in enumerate(tg, 1):
         rno = r["rcept_no"]
+        if rno in same and rno in out:                 # 작년과 같은 보고서 — 저장된 기록을 쓴다(s01_meta.json)
+            reused += 1
+            continue
         f = RAW / "dart_main" / f"{rno}.html"
         try:
             html = cached_text(f, lambda: http.get(main_url(rno)).text)
@@ -93,7 +99,7 @@ def main():
     ac = [out[r["rcept_no"]] for r in tg if ATTACH_CORR in r["amend_tag"] and r["rcept_no"] in out]
     print("첨부정정 rcept_no_new:", dict(Counter(x["new_status"] for x in ac)),
           "· 첨부정정보다 뒤 본문:", sum(x["new_after_amend"] for x in ac))
-    print(f"받은 화면 {sum(r['rcept_no'] in out for r in tg)}/{len(tg)}")
+    print(f"받은 화면 {sum(r['rcept_no'] in out for r in tg)}/{len(tg)} · 그중 작년과 같은 보고서라 저장된 기록을 쓴 것 {reused}")
 
 
 if __name__ == "__main__":

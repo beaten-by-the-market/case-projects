@@ -18,7 +18,10 @@
 
 사용법
   python -X utf8 scripts/s09f_prev_charter.py fetch
-  python -X utf8 scripts/s09f_prev_charter.py tag
+  python -X utf8 scripts/s09f_prev_charter.py tag      # (옛 방식 — Anthropic API. 2026-11-17 부터 쓰지 않는다)
+  python -X utf8 scripts/s09f_prev_charter.py pack [--sfx kosdaq] [--codes 272550]   # API 대신: in/{code}.txt · 지시.md
+      (서브에이전트: data/interim/s09f_agent_{kospi|kosdaq}/지시.md → out/{code}.json)
+  python -X utf8 scripts/s09f_prev_charter.py ingest [--sfx kosdaq]
   python -X utf8 scripts/s09f_prev_charter.py fetch --sfx kosdaq --codes 452200,228670,362320,067010   # 코스닥 정관 원문 없음 4사
 """
 from __future__ import annotations
@@ -190,6 +193,13 @@ def fetch(sfx: str = "", codes: list[str] | None = None):
                     txt_f.write_text("\n\n".join(A.section_text(s) for s in secs), encoding="utf-8")
             notes.append({"rcept_no": n["rcept_no"], "rcept_dt": n["rcept_dt"], "report_nm": n["report_nm"],
                           "txt": txt_f.relative_to(ROOT).as_posix() if txt_f.exists() else None})
+        # 다시 받아도 이미 단 안건 판별(output 등)은 접수번호가 같으면 이어 둔다 — 예전에는 목록을 새로 써서 지웠고,
+        # 그 뒤 s09c 가 안건 없이 전년도 정관 태그만 보았다(2026-12-12 강의 예행: 삼양패키징 N → Y 로 나옴)
+        old = {x["rcept_no"]: x for x in rec.get("notices") or []}
+        for x in notes:
+            o = old.get(x["rcept_no"])
+            if o and o.get("txt") == x["txt"]:
+                x.update({k: v for k, v in o.items() if k not in x})
         rec["notices"] = notes
         print(f"   소집공고 {len(notes)}건 (정관의 변경 절 {sum(1 for x in notes if x['txt'])}건) · {bgn} ~")
         out[code] = rec
@@ -233,6 +243,77 @@ def transcribe():
     print(f"전사 ${tot:.2f} (동기 호출 값)")
 
 
+def notice_parts(rec: dict) -> list[str]:
+    """소집공고 '정관의 변경' 안건 발췌 — 오래된 것부터."""
+    import s09d_dividend_after_agm as D
+    parts = []
+    for n in sorted(rec.get("notices") or [], key=lambda x: x["rcept_dt"]):
+        if n.get("txt"):
+            parts += ["", f"<정관의 변경 안건 · 소집공고 {n['rcept_dt']}_{n['rcept_no']}>", D.amend_excerpt(n["txt"]), "</정관의 변경 안건>"]
+    return parts
+
+
+def no_charter_text(rec: dict, t: dict, code: str) -> str:
+    """어느 해 정관도 읽을 수 없는 회사 — 사업보고서 '배당관련 예측가능성' 표 + 소집공고 안건."""
+    sec = (rec.get("report_dividend_section") or {}).get("text") or ""
+    parts = [f"회사: {t['corp_name']} ({code}) · 결산월 {t.get('settle_month')}",
+             "정관 원문을 읽을 수 없다(사업보고서마다 첨부 정관 PDF 가 Azure Information Protection 으로 잠겨 있다). "
+             "대신 아래 자료로 **지금 정관의 결산배당 기준일 규정**을 판별하라. 주주총회 안건은 원안대로 가결된 것으로 본다"
+             "(가결 여부는 따로 확인한다). '변경 후' 칸의 문구를 정관의 현재 문구로 보고, quotes 는 아래 글에서 글자 그대로 복사한다.",
+             "", f"<사업보고서 {t['rcept_no']} — 6. 배당에 관한 사항 · 나. 배당관련 예측가능성 제공에 관한 사항>", sec,
+             "</사업보고서>"]
+    return "\n".join(parts + notice_parts(rec))
+
+
+def agent_dir(sfx: str) -> Path:
+    return INTERIM / f"s09f_agent_{sfx or 'kospi'}"
+
+
+def pack(sfx: str, codes: list[str] | None = None):
+    """API 대신 서브에이전트 — 회사마다 전년도 정관 발췌(없으면 사업보고서 표) + 그 뒤 소집공고 안건을 in/{code}.txt 로,
+    지시.md 는 scripts/agent_guides/s09f.md 틀로. 서브에이전트 → out/{code}.json → ingest.
+    codes 를 주면 그 회사를 다시 싼다(예전 out 을 지운다). 안 주면 판별이 비어 있는 회사만."""
+    import s09a_dividend_excerpt as X
+    import s09b_dividend_tag_llm as L
+    from _common import write_agent_guide
+    out = read_json(OUT_F)
+    targets = {r["stock_code"]: r for r in read_json(X.interim_of(sfx, "s09_targets.json"))}
+    d = agent_dir(sfx)
+    (d / "in").mkdir(parents=True, exist_ok=True)
+    (d / "out").mkdir(parents=True, exist_ok=True)
+    write_agent_guide("s09f", d, last="AFTER-AGM")
+    n_in = 0
+    for code, rec in out.items():
+        if codes and code not in codes:
+            continue
+        # 정관이 없는 회사(report+notices)는 안건까지 한 번에 판별해 안건마다 output 이 없다 — 본 판별만 본다
+        empty = not rec.get("output") or (bool(rec.get("charter_fulltext_txt"))
+                                          and any(n.get("txt") and not n.get("output") for n in rec.get("notices") or []))
+        if not codes and not empty:
+            continue
+        t = targets[code]
+        if not rec.get("charter_fulltext_txt"):
+            u = no_charter_text(rec, t, code)
+        else:
+            llm_f = ROOT / rec["charter_folder"] / "charter_llm.txt"
+            if llm_f.exists():                         # 전사본이 있으면 그것 (ingest 와 같은 규칙)
+                rec["charter_fulltext_txt"] = llm_f.relative_to(ROOT).as_posix()
+            elif rec.get("charter_n_images"):
+                print(f"{code} {t['corp_name']}: 스캔 이미지 정관인데 전사본(charter_llm.txt)이 없다 — 먼저 전사, 건너뜀")
+                continue
+            tt = dict(t, charter_fulltext_txt=rec["charter_fulltext_txt"], charter_content_type=rec["charter_content_type"],
+                      charter_att_date=rec["charter_att_date"])
+            e = X.excerpt_of(tt)
+            u = "\n".join([f"(전년도 사업보고서 {rec['prev_rcept_dt']} {rec['prev_report_nm']} 첨부 정관)",
+                           L.user_text(e, tt, "excerpt")] + notice_parts(rec))
+        (d / "in" / f"{code}.txt").write_text(L.wrap_long(u) + "\n", encoding="utf-8")
+        (d / "out" / f"{code}.json").unlink(missing_ok=True)
+        n_in += 1
+        print(f"{code} {t['corp_name']}: 안건 {sum(1 for n in rec.get('notices') or [] if n.get('txt'))}건 · {len(u):,}자")
+    write_json(OUT_F, out)                             # 전사본으로 바꾼 charter_fulltext_txt
+    print(f"{n_in}사 → {(d / 'in').relative_to(ROOT)} · 지시 {(d / '지시.md').relative_to(ROOT)}")
+
+
 def tag():
     import s09a_dividend_excerpt as X
     import s09b_dividend_tag_llm as L
@@ -246,18 +327,7 @@ def tag():
         if not rec.get("charter_fulltext_txt"):
             # 어느 해 정관도 읽을 수 없는 회사 — 사업보고서 '배당관련 예측가능성' 표 + 소집공고 '정관의 변경' 안건으로 판별
             t = targets[code]
-            sec = (rec.get("report_dividend_section") or {}).get("text") or ""
-            parts = [f"회사: {t['corp_name']} ({code}) · 결산월 {t.get('settle_month')}",
-                     "정관 원문을 읽을 수 없다(사업보고서마다 첨부 정관 PDF 가 Azure Information Protection 으로 잠겨 있다). "
-                     "대신 아래 자료로 **지금 정관의 결산배당 기준일 규정**을 판별하라. 주주총회 안건은 원안대로 가결된 것으로 본다"
-                     "(가결 여부는 따로 확인한다). '변경 후' 칸의 문구를 정관의 현재 문구로 보고, quotes 는 아래 글에서 글자 그대로 복사한다.",
-                     "", f"<사업보고서 {t['rcept_no']} — 6. 배당에 관한 사항 · 나. 배당관련 예측가능성 제공에 관한 사항>", sec,
-                     "</사업보고서>"]
-            for n in sorted(rec.get("notices") or [], key=lambda x: x["rcept_dt"]):
-                if n.get("txt"):
-                    parts += ["", f"<정관의 변경 안건 · 소집공고 {n['rcept_dt']}_{n['rcept_no']}>",
-                              D.amend_excerpt(n["txt"]), "</정관의 변경 안건>"]
-            ut = "\n".join(parts)
+            ut = no_charter_text(rec, t, code)
             if not rec.get("output"):
                 msg = c.messages.create(model=L.MODEL, max_tokens=L.MAX_TOKENS,
                                         system=[{"type": "text", "text": sp, "cache_control": {"type": "ephemeral"}}],
@@ -319,7 +389,7 @@ def ingest(sfx: str):
     import s09b_dividend_tag_llm as L
     import s09d_dividend_after_agm as D
     out = read_json(OUT_F)
-    d = INTERIM / f"s09f_agent_{sfx}" / "out"
+    d = agent_dir(sfx) / "out"
     for code, rec in out.items():
         f = d / f"{code}.json"
         if not f.exists():
@@ -348,15 +418,17 @@ def ingest(sfx: str):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "transcribe", "tag", "ingest"])
+    ap.add_argument("cmd", choices=["fetch", "transcribe", "tag", "pack", "ingest"])
     ap.add_argument("--sfx", default="", help="코스닥 등 다른 표 — fetch 만 (판별은 API 대신 서브에이전트, docs/04 참고)")
-    ap.add_argument("--codes", default="", help="fetch 대상 종목코드 (쉼표) — 없으면 CODES")
+    ap.add_argument("--codes", default="", help="fetch·pack 대상 종목코드 (쉼표) — fetch 는 없으면 CODES, pack 은 없으면 판별이 빈 회사")
     a = ap.parse_args()
     if a.sfx:
         from s09a_dividend_excerpt import interim_of
         OUT_F = interim_of(a.sfx, "s09f_prev.json")
     if a.cmd == "fetch":
         fetch(a.sfx, [c.strip() for c in a.codes.split(",") if c.strip()] or None)
+    elif a.cmd == "pack":
+        pack(a.sfx, [c.strip() for c in a.codes.split(",") if c.strip()] or None)
     elif a.cmd == "ingest":
         ingest(a.sfx or "kospi")
     else:

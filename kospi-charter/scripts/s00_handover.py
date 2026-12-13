@@ -159,7 +159,8 @@ def cmd_check() -> None:
         line(False, "DART 인증키", "kospi-charter 폴더에 .env 가 없거나 DART_API_KEY 가 비어 있음")
     for mod, pkg in [("requests", "requests"), ("pandas", "pandas"), ("bs4", "beautifulsoup4"), ("lxml", "lxml"),
                      ("openpyxl", "openpyxl"), ("PIL", "pillow"), ("krx_kind_data_api", "krx-kind-data-api"),
-                     ("cv2", "opencv-python-headless"), ("numpy", "numpy"), ("winocr", "winocr")]:
+                     ("cv2", "opencv-python-headless"), ("numpy", "numpy"), ("winocr", "winocr"),
+                     ("fitz", "pymupdf")]:
         try:
             __import__(mod)
             line(True, f"패키지 {pkg}")

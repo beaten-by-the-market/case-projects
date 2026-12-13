@@ -36,7 +36,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _common import ROOT, load_env, now_iso, read_json, write_json  # noqa: E402
+from _common import ROOT, load_env, write_agent_guide, now_iso, read_json, write_json  # noqa: E402
 from s09a_dividend_excerpt import paths  # noqa: E402
 
 MODEL = "claude-opus-5-5"
@@ -321,6 +321,7 @@ def pack(a) -> None:
     d = agent_dir()
     (d / "in").mkdir(parents=True, exist_ok=True)
     (d / "out").mkdir(parents=True, exist_ok=True)
+    write_agent_guide("s09b", d)
     items = []
     for code, e in ex.items():
         if code in done:
