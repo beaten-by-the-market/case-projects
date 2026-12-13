@@ -12,6 +12,36 @@
 (같은 파일 [`lecture/단계별보기.html`](lecture/단계별보기.html)을 내려받아 크롬으로 열어도 됩니다.) 1부 · 2부 단계마다 받은 파일의 실제 내용(공시 목록 응답 · 정관 글 · 쪽 그림 · 표 · 대비표)과 업무 흐름 도식이 페이지 안에 들어 있어, 인터넷이 없어도 그대로 보입니다. 단계마다 있는 '열기' 링크는 각자 PC 의 `work/` 사본을 가리켜, 웹에서는 열리지 않습니다.
 강의 진행 안내는 [`lecture/강의안내.md`](lecture/강의안내.md)에 있습니다.
 
+## 처음 쓰는 분 (코딩도 Claude 도 처음일 때)
+
+**보기만 할 때**는 위 '바로 보기' 주소를 크롬으로 열면 됩니다. 설치할 것이 없습니다.
+
+**직접 돌려 볼 때**도 명령어는 직접 치지 않습니다. 아래 '다른 PC 에서 준비하기'는 Claude 가 읽고 하는 차례이고, 사람은 Claude 가 못 하는 것만 합니다.
+
+**본인이 하는 것**
+
+| 무엇 | 어떻게 |
+|---|---|
+| Claude 데스크톱 앱 | https://claude.ai/download 에서 받아 설치하고, 유료 Claude 계정(Pro · Max 또는 회사 계정)으로 로그인합니다. **직접 설치하는 프로그램은 이것 하나**입니다. Git · Python 은 Claude 가 설치합니다 |
+| DART 인증키 | [OpenDART](https://opendart.fss.or.kr) 회원가입 → '인증키 신청'. 본인 명의로, 강의 전날 미리 받아 둡니다 |
+| 인수인계 zip | 강사에게 받아 PC 에 둡니다(약 2GB, 풀지 않습니다) |
+| 빈 폴더 | 예: 바탕화면에 `강의` 폴더를 만듭니다. 디스크는 약 8GB 가 필요합니다 |
+| 키 넣기 | Claude 가 `.env` 파일을 메모장으로 열어 주면 `DART_API_KEY=` 뒤에 키를 붙여 넣고 저장합니다. **키는 대화창에 붙여 넣지 않습니다** |
+| 허용 · 설치 창 | Claude 가 명령을 돌려도 되는지 물으면 읽어 보고 허용합니다. Git 을 설치할 때 Windows 가 '이 앱이 디바이스를 변경하도록 허용하시겠어요?'라고 물으면 '예' |
+
+**Claude 에게 하는 말** — 앱의 Code 탭에서 빈 폴더를 고른 뒤
+
+1. 준비:
+   > https://github.com/beaten-by-the-market/case-projects/tree/kospi-charter/kospi-charter-lecture 의 README 에 있는 '다른 PC 에서 준비하기'대로 이 폴더에 준비해 줘. Git · Python 이 없으면 먼저 설치해 줘. 인수인계 zip 은 (zip 위치)에 있어. 키는 내가 .env 에 직접 넣을게.
+2. 1부: "1부 돌려 줘". 서브에이전트 차례에서 멈추면 "멈춘 단계의 지시.md 대로 서브에이전트로 해 줘".
+3. 2부: "2부 돌려 줘". 멈추면 1부와 같이.
+
+**알아 둘 것**
+
+* 사용 한도에 걸리면 기다렸다가 "이어서 해 줘"라고 합니다. 하던 자리에서 이어 갑니다.
+* 회사 PC 에서 프로그램 설치가 막혀 있으면, 전산 담당에게 Git for Windows 와 Python 3.11 이상 설치를 부탁합니다.
+* 걸리는 시간: 준비는 프로그램 설치를 빼고 약 3~4분, 1부는 서브에이전트까지 약 10분, 2부는 약 5분입니다(아래 '걸리는 시간'). 여기에 Claude 와 주고받는 시간이 더해집니다.
+
 ## 폴더
 
 | 폴더 | 내용 |
@@ -33,10 +63,17 @@
 | 강의 자료 · 원본 프로젝트 | 공개 레포 [`beaten-by-the-market/case-projects`](https://github.com/beaten-by-the-market/case-projects/tree/kospi-charter) 의 `kospi-charter` 브랜치. 이 폴더(`kospi-charter-lecture`)와 원본(`kospi-charter`)이 나란히 있습니다(아래 1) |
 | **인수인계 zip** `kospi-charter-handover-2026-11-16.zip` (약 2GB) | **강사에게 따로 받습니다.** 정관 그림 · 소집공고 원문 · 전사 결과처럼 깃허브에 올리지 않는 파일입니다 |
 | DART 인증키 | [OpenDART](https://opendart.fss.or.kr) 에서 각자 신청합니다(빌려 쓰지 않습니다) |
-| Windows · Git for Windows · Python 3.11 이상 · Claude Code(유료 Claude 계정) | 원본 [`docs/01-수집사양.md` '처음 맡을 때 한 번만'](https://github.com/beaten-by-the-market/case-projects/blob/kospi-charter/kospi-charter/docs/01-수집사양.md) 의 5번과 같습니다 |
+| Windows · Claude 데스크톱 앱(유료 Claude 계정) | 사람이 직접 설치합니다(위 '처음 쓰는 분') |
+| Git for Windows · Python 3.11 이상 | 없으면 Claude 가 설치합니다(아래 0) |
 
-**차례** (`kospi-charter-lecture` 폴더에서 Claude Code 를 열고 시키면 됩니다. 명령은 Git Bash 기준)
+**차례** (빈 폴더에서 Claude Code 를 열고 시키면 됩니다. 1 에서 `kospi-charter-lecture` 폴더가 생긴 뒤로는 그 폴더에서. 명령은 0 만 PowerShell, 나머지는 Git Bash 기준)
 
+0. Git · Python 이 없으면 winget 으로 설치합니다(`git --version` · `python --version` 으로 확인). Git 설치 중 Windows 가 허용을 물으면 사람이 '예'를 누릅니다.
+   ```powershell
+   winget install --id Git.Git -e --accept-source-agreements --accept-package-agreements
+   winget install --id Python.Python.3.13 -e --accept-source-agreements --accept-package-agreements --override "/quiet InstallAllUsers=0 PrependPath=1 Include_launcher=1"
+   ```
+   Python 은 PATH 에 넣도록(`PrependPath=1`) 설치합니다. 설치 직후에는 `git` · `python` 이 새로 연 창에서만 잡히므로, 안 잡히면 Claude 앱을 껐다 켜고 같은 폴더에서 "이어서 준비해 줘"라고 합니다.
 1. case-projects 에서 두 폴더(`kospi-charter` · `kospi-charter-lecture`)만 받습니다.
    ```bash
    git clone --depth 1 --filter=blob:none --sparse -b kospi-charter https://github.com/beaten-by-the-market/case-projects
@@ -58,7 +95,7 @@
    ```
    마지막 줄은 11/16 에 받아 둔 공시 목록을 사본에 넣는다. 오늘 OpenDART 에 다시 물으면 11/16 뒤에 정정공시를 낸 회사는 최종본 접수일이 11/16 뒤가 되어 1년 창에서 빠진다
    (2026-12-13 시험: 캐시 없이 3,333사 · 넣으면 원본과 같은 3,349사).
-4. `work/part1/kospi-charter/.env.example` 을 `.env` 로 저장하고 `DART_API_KEY=` 뒤에 본인 키를 넣습니다. 키는 Claude 대화창에 붙여 넣지 않습니다.
+4. `work/part1/kospi-charter/.env.example` 을 `.env` 로 복사하고 메모장으로 엽니다(`notepad work/part1/kospi-charter/.env`). 사람이 `DART_API_KEY=` 뒤에 본인 키를 붙여 넣고 저장합니다. 키는 Claude 대화창에 붙여 넣지 않습니다.
 5. 준비 확인: `python -X utf8 scripts/s00_handover.py check` — 모두 ○ 면 됩니다.
 6. 2부도 돌릴 거면, **1부를 돌리기 전에** 사본을 하나 더 만들어 둡니다(`work/part2` 폴더를 먼저 만들어야 그 안에 `kospi-charter` 로 들어간다).
    ```bash
