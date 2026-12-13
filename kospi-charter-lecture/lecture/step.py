@@ -232,6 +232,8 @@ NOISE = [
     (re.compile(r"[A-Za-z]:[\\/][^\s'\"]*|~/[^\s'\"]*"), "<경로>"),
     (re.compile(r"\b(?=[0-9]*[a-f])[0-9a-f]{7,40}\b"), "<해시>"),  # 숫자만인 접수번호 · 날짜는 그대로 견준다
     (re.compile(r"\bgit [0-9a-f]{7,40}\b"), "git <해시>"),
+    # s09g 근거 조항 개수는 서브에이전트가 고른 인용 문구에 따라 한두 개씩 다르다 (회사 수 · 잘라 낸 그림 · 근거 없음은 견준다)
+    (re.compile(r"조항 [\d,]+개\(조 단위 [\d,]+ · 창 [\d,]+\)"), "조항 <인용에 따라 다름>"),
     (re.compile(r"\d+(\.\d+)?\s*(초|ms|s)\b"), "<시간>"),
     (re.compile(r"(걸린 시간|벽시계|처리)[^·)]*"), "<시간>"),
     (re.compile(r"\(\d[\d,.]*\s*(MB|KB|GB|B)\)|\d[\d,.]*\s*(MB|KB|GB)\b"), "<크기>"),
@@ -250,8 +252,9 @@ def norm(text: str) -> list[str]:
     skip = False
     for ln in text.splitlines():
         ln = ln.strip()
-        # s09c 집계 중 서브에이전트가 쓰는 칸(판정 경로 · 중간 · 분기배당)의 건수는 돌릴 때마다 흔들린다 — 태그 건수만 견준다
-        if re.match(r'"(route|interim|quarterly)"\s*:\s*\{', ln):
+        # s09c 집계 중 서브에이전트가 쓰는 칸(첫 판정 · 판정 경로 · 중간 · 분기배당 · 확신도 · 인용 확인)의 건수는 돌릴 때마다
+        # 흔들린다(경계에 있는 현대모비스 첫 판정이 정관no ↔ 정관yesorno). 재검토를 거친 최종 태그 건수(tag · tag_after_agm …)만 견준다
+        if re.match(r'"(llm_tag|rule_vs_llm|route|interim|quarterly|confidence|quote_ok)"\s*:\s*\{', ln):
             skip = True
             continue
         if skip:
