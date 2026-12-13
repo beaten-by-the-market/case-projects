@@ -11,7 +11,7 @@
   targets  위 목록 → data/interim/s09i_targets{_sfx}.json
   fetch    OpenDART document.xml(순차, 요청 사이 GAP초 — 분당 80건 이하) → s06 의 parse·find_sections·section_text 로
            '정관의 변경' 절 → data/agm_pre{_sfx}/{종목}_{회사}/{접수일}_{접수번호}/정관의변경.txt  (s06 폴더와 섞지 않는다)
-           원문 zip 캐시 data/raw/opendart_doc_pre/{접수번호}.zip
+           원문 zip 캐시 data/raw/opendart_doc_pre/{접수번호}.zip — 정관의변경.txt 가 이미 있거나 '절 없음' 표시인 공고는 받지 않는다(--reparse 는 표시한 공고도)
   pack     s09c.DIVAMEND(기준일 판별 문구)가 걸린 회사만, s09d 와 같은 입력(첨부 정관 발췌 + 첨부 정관 태그 + 안건 발췌)을
            서브에이전트용 in/{code}.txt 로 (API 를 쓰지 않는다 — 사용자 지시 2026-11-16)
   ingest   out/{code}.json(s09d 스키마) → data/interim/s09i_pre_agm{_sfx}.jsonl  {custom_id: b_{code}, rcept_nos, base_tag, output}
@@ -97,10 +97,13 @@ def fetch(sfx: str, reparse: bool = False) -> None:
             d = A.notice_dir(n, t["stock_code"])
             txt_f = d / "정관의변경.txt"
             raw_f = CACHE / f"{n['rcept_no']}.zip"
-            if not raw_f.exists():
+            # 원문은 절을 뽑을 때만 읽는다 — 정관의변경.txt 가 이미 있거나 '절 없음' 표시가 있으면(--reparse 아닐 때) 받지 않는다.
+            # data/raw/ 는 git · 인수인계 zip 에 없어 새 PC 에서 처음 돌리면 다 받느라 오래 걸렸다(2026-12-13 예행 615초, 결과는 같음).
+            need = not txt_f.exists() and (reparse or not n.get("no_section"))   # reparse: 절 찾기 규칙을 고친 뒤 다시 읽기
+            if need and not raw_f.exists():
                 raw_f.write_bytes(od.get(DOC_URL, params=dict(crtfc_key=key, rcept_no=n["rcept_no"])).content)
                 n_req += 1
-            if not txt_f.exists() and (reparse or not n.get("no_section")):   # reparse: 절 찾기 규칙을 고친 뒤 다시 읽기(원문은 캐시)
+            if need:
                 try:
                     with zipfile.ZipFile(io.BytesIO(raw_f.read_bytes())) as z:
                         name = sorted(z.namelist(), key=len)[0]
