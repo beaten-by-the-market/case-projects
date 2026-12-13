@@ -1,0 +1,9 @@
+2026-12-12T18:53:28 발췌 825사 → data\interim\s09a_excerpts.jsonl
+  발췌 글자 합 4,446,153 / 전문 13,633,933 (33%) · 중앙값 5,131 · 최대 12,958
+  본문 없음 2 · 핵심 문구 없음(weak) 0
+    456040 OCI no_text=True weak=False full=334
+    272550 삼양패키징 no_text=True weak=False full=331
+
+real	0m4.096s
+user	0m0.015s
+sys	0m0.030s

@@ -1,0 +1,21 @@
+  annual_reports: 3350
+  market: {'코스피': 824, '코스닥': 1778, '기타': 642, '코넥스': 106}
+  amend_tag: {'(없음)': 2655, '[기재정정]': 549, '[첨부추가]': 61, '[첨부정정]': 85}
+  fiscal_year: {'2025': 3284, '2026': 66}
+  settle_month: {'2': 1, '3': 24, '4': 4, '5': 4, '6': 22, '7': 3, '8': 5, '9': 8, '11': 2, '12': 3277}
+  rcept_no_new_changed: 85
+  kospi_rows: 824
+  kospi_absent: 4
+  kospi_charter_status: {'ok': 824}
+  charter_docs: 824
+  charter_content_type: {'text': 628, 'image': 164, 'pdf': 31, 'mixed': 1}
+  charter_images: 3186
+  charter_ocr_docs: 165
+  charter_pdf_docs: 31
+  charter_llm_docs: 181
+  agm_notices: 272
+  agm_notices_with_charter_amend: 158
+  agm_notice_errors: 0
+  kospi_rows_agm_count: {'0': 604, '1': 183, '2': 27, '3': 6, '4': 3, '5': 1}
+  kospi_rows_agm_charter_amend_count: {'0': 681, '1': 128, '2': 15}
+링크 파일 확인: 없는 경로 0건

@@ -1,0 +1,12 @@
+# 강의 사본 — 원본 프로젝트(깃허브판) + 인수인계 zip 으로 각자 세운다 (README '다른 PC 에서 준비하기')
+work/
+
+# reset_set.py 가 지우기 전에 남기는 데이터 복사본
+lecture/backup_*/
+
+# 인수인계 zip · 자격증명
+*.zip
+.env
+
+__pycache__/
+*.pyc

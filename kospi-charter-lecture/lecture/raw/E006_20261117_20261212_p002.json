@@ -1,0 +1,252 @@
+{
+ "status": "000",
+ "message": "정상",
+ "page_no": 2,
+ "page_count": 100,
+ "total_count": 122,
+ "total_page": 2,
+ "list": [
+  {
+   "corp_code": "00602279",
+   "corp_name": "그린플러스",
+   "stock_code": "186230",
+   "corp_cls": "K",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261123000378",
+   "flr_nm": "그린플러스",
+   "rcept_dt": "20261123",
+   "rm": ""
+  },
+  {
+   "corp_code": "01276594",
+   "corp_name": "신한알파리츠",
+   "stock_code": "293940",
+   "corp_cls": "Y",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261123000289",
+   "flr_nm": "신한알파리츠",
+   "rcept_dt": "20261123",
+   "rm": ""
+  },
+  {
+   "corp_code": "00313649",
+   "corp_name": "현대바이오",
+   "stock_code": "048410",
+   "corp_cls": "K",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261123000248",
+   "flr_nm": "현대바이오",
+   "rcept_dt": "20261123",
+   "rm": ""
+  },
+  {
+   "corp_code": "01063556",
+   "corp_name": "질경이",
+   "stock_code": "233990",
+   "corp_cls": "N",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261123000160",
+   "flr_nm": "질경이",
+   "rcept_dt": "20261123",
+   "rm": ""
+  },
+  {
+   "corp_code": "01235296",
+   "corp_name": "셀리드",
+   "stock_code": "299660",
+   "corp_cls": "K",
+   "report_nm": "[기재정정]주주총회소집공고",
+   "rcept_no": "20261123000140",
+   "flr_nm": "셀리드",
+   "rcept_dt": "20261123",
+   "rm": ""
+  },
+  {
+   "corp_code": "01797440",
+   "corp_name": "에스케이증권제11호기업인수목적",
+   "stock_code": "472230",
+   "corp_cls": "E",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261123000061",
+   "flr_nm": "에스케이증권제11호기업인수목적",
+   "rcept_dt": "20261123",
+   "rm": ""
+  },
+  {
+   "corp_code": "01798980",
+   "corp_name": "유안타제15호기업인수목적",
+   "stock_code": "473050",
+   "corp_cls": "E",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261123000057",
+   "flr_nm": "유안타제15호기업인수목적",
+   "rcept_dt": "20261123",
+   "rm": ""
+  },
+  {
+   "corp_code": "00261373",
+   "corp_name": "마크로젠",
+   "stock_code": "038290",
+   "corp_cls": "K",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261120000436",
+   "flr_nm": "마크로젠",
+   "rcept_dt": "20261120",
+   "rm": ""
+  },
+  {
+   "corp_code": "01394377",
+   "corp_name": "이지스밸류플러스리츠",
+   "stock_code": "334890",
+   "corp_cls": "Y",
+   "report_nm": "[기재정정]주주총회소집공고",
+   "rcept_no": "20261119000422",
+   "flr_nm": "이지스밸류플러스리츠",
+   "rcept_dt": "20261119",
+   "rm": ""
+  },
+  {
+   "corp_code": "00622787",
+   "corp_name": "바이오노트",
+   "stock_code": "377740",
+   "corp_cls": "Y",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261119000304",
+   "flr_nm": "바이오노트",
+   "rcept_dt": "20261119",
+   "rm": ""
+  },
+  {
+   "corp_code": "00182696",
+   "corp_name": "대한조선",
+   "stock_code": "439260",
+   "corp_cls": "Y",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261119000303",
+   "flr_nm": "대한조선",
+   "rcept_dt": "20261119",
+   "rm": ""
+  },
+  {
+   "corp_code": "01010615",
+   "corp_name": "세나테크놀로지",
+   "stock_code": "061090",
+   "corp_cls": "K",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261119000067",
+   "flr_nm": "세나테크놀로지",
+   "rcept_dt": "20261119",
+   "rm": ""
+  },
+  {
+   "corp_code": "00753643",
+   "corp_name": "주성코퍼레이션",
+   "stock_code": "109070",
+   "corp_cls": "Y",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261119000059",
+   "flr_nm": "주성코퍼레이션",
+   "rcept_dt": "20261119",
+   "rm": ""
+  },
+  {
+   "corp_code": "00297448",
+   "corp_name": "플래스크",
+   "stock_code": "041590",
+   "corp_cls": "K",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261118000320",
+   "flr_nm": "플래스크",
+   "rcept_dt": "20261118",
+   "rm": ""
+  },
+  {
+   "corp_code": "00353610",
+   "corp_name": "이니텍",
+   "stock_code": "053350",
+   "corp_cls": "K",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261118000304",
+   "flr_nm": "이니텍",
+   "rcept_dt": "20261118",
+   "rm": ""
+  },
+  {
+   "corp_code": "00407814",
+   "corp_name": "CG인바이츠",
+   "stock_code": "083790",
+   "corp_cls": "K",
+   "report_nm": "[기재정정]주주총회소집공고",
+   "rcept_no": "20261118000134",
+   "flr_nm": "CG인바이츠",
+   "rcept_dt": "20261118",
+   "rm": ""
+  },
+  {
+   "corp_code": "00113410",
+   "corp_name": "CJ대한통운",
+   "stock_code": "000120",
+   "corp_cls": "Y",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261118000109",
+   "flr_nm": "CJ대한통운",
+   "rcept_dt": "20261118",
+   "rm": ""
+  },
+  {
+   "corp_code": "00862880",
+   "corp_name": "새빗켐",
+   "stock_code": "107600",
+   "corp_cls": "K",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261118000048",
+   "flr_nm": "새빗켐",
+   "rcept_dt": "20261118",
+   "rm": ""
+  },
+  {
+   "corp_code": "00201432",
+   "corp_name": "비츠로시스",
+   "stock_code": "054220",
+   "corp_cls": "K",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261117000261",
+   "flr_nm": "비츠로시스",
+   "rcept_dt": "20261117",
+   "rm": ""
+  },
+  {
+   "corp_code": "00190756",
+   "corp_name": "와이엔텍",
+   "stock_code": "067900",
+   "corp_cls": "K",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261117000146",
+   "flr_nm": "와이엔텍",
+   "rcept_dt": "20261117",
+   "rm": ""
+  },
+  {
+   "corp_code": "01468061",
+   "corp_name": "레뷰코퍼레이션",
+   "stock_code": "443250",
+   "corp_cls": "K",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261117000128",
+   "flr_nm": "레뷰코퍼레이션",
+   "rcept_dt": "20261117",
+   "rm": ""
+  },
+  {
+   "corp_code": "01791561",
+   "corp_name": "하나31호기업인수목적",
+   "stock_code": "469900",
+   "corp_cls": "E",
+   "report_nm": "주주총회소집공고",
+   "rcept_no": "20261117000018",
+   "flr_nm": "하나31호기업인수목적",
+   "rcept_dt": "20261117",
+   "rm": ""
+  }
+ ]
+}

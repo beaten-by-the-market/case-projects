@@ -1,0 +1,98 @@
+{
+ "status": "000",
+ "message": "정상",
+ "page_no": 32,
+ "page_count": 100,
+ "total_count": 3108,
+ "total_page": 32,
+ "list": [
+  {
+   "corp_code": "00913689",
+   "corp_name": "세경하이테크",
+   "stock_code": "148150",
+   "corp_cls": "K",
+   "report_nm": "[기재정정]사업보고서 (2024.12)",
+   "rcept_no": "20260227005450",
+   "flr_nm": "세경하이테크",
+   "rcept_dt": "20260227",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00961507",
+   "corp_name": "케일럼",
+   "stock_code": "258610",
+   "corp_cls": "K",
+   "report_nm": "[기재정정]사업보고서 (2024.12)",
+   "rcept_no": "20260225003751",
+   "flr_nm": "케일럼",
+   "rcept_dt": "20260225",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00961507",
+   "corp_name": "케일럼",
+   "stock_code": "258610",
+   "corp_cls": "K",
+   "report_nm": "[기재정정]사업보고서 (2023.12)",
+   "rcept_no": "20260225003629",
+   "flr_nm": "케일럼",
+   "rcept_dt": "20260225",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00586120",
+   "corp_name": "푸르덴셜파이낸셜인크",
+   "stock_code": "",
+   "corp_cls": "E",
+   "report_nm": "사업보고서 (2025.12)",
+   "rcept_no": "20260223004068",
+   "flr_nm": "푸르덴셜파이낸셜인크",
+   "rcept_dt": "20260223",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00648721",
+   "corp_name": "SNT에너지",
+   "stock_code": "100840",
+   "corp_cls": "Y",
+   "report_nm": "[기재정정]사업보고서 (2025.12)",
+   "rcept_no": "20260220002472",
+   "flr_nm": "SNT에너지",
+   "rcept_dt": "20260220",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00340111",
+   "corp_name": "티맥스소프트",
+   "stock_code": "",
+   "corp_cls": "E",
+   "report_nm": "사업보고서 (2025.12)",
+   "rcept_no": "20260220000679",
+   "flr_nm": "티맥스소프트",
+   "rcept_dt": "20260220",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00398792",
+   "corp_name": "SNT모티브",
+   "stock_code": "064960",
+   "corp_cls": "Y",
+   "report_nm": "사업보고서 (2025.12)",
+   "rcept_no": "20260219002256",
+   "flr_nm": "SNT모티브",
+   "rcept_dt": "20260219",
+   "rm": "연"
+  },
+  {
+   "corp_code": "00134477",
+   "corp_name": "SNT다이내믹스",
+   "stock_code": "003570",
+   "corp_cls": "Y",
+   "report_nm": "사업보고서 (2025.12)",
+   "rcept_no": "20260219002133",
+   "flr_nm": "SNT다이내믹스",
+   "rcept_dt": "20260219",
+   "rm": "연"
+  }
+ ]
+}
