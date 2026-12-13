@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261207000356",
+ "corp_code": "00197759",
+ "corp_name": "미래산업",
+ "stock_code": "025560",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261207",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000356",
+ "agm_kind": "임시",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261207000356.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261207000356.xml",
+   "bytes": 56573,
+   "sha256": "76c253a671d5163be8ececd8ae76899114d9424bea20404161b71590ef9c9f29"
+  }
+ ],
+ "folder": "data/agm/025560_미래산업/20261207_20261207000356",
+ "fetched_at": "2026-12-13T12:39:33"
+}

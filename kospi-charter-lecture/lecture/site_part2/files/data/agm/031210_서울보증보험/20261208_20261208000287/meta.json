@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261208000287",
+ "corp_code": "00112998",
+ "corp_name": "서울보증보험",
+ "stock_code": "031210",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261208",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000287",
+ "agm_kind": "임시",
+ "has_charter_amend": true,
+ "detect": "code",
+ "n_sections": 1,
+ "section_chars": 509,
+ "charter_amend_txt": "data/agm/031210_서울보증보험/20261208_20261208000287/정관의변경.txt",
+ "main_xml": "20261208000287.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261208000287.xml",
+   "bytes": 134553,
+   "sha256": "ab3a89549d0ec2f8497fb973ed5ee7144988eb03fbc8bf0d34aaa7520d6ba58f"
+  }
+ ],
+ "folder": "data/agm/031210_서울보증보험/20261208_20261208000287",
+ "fetched_at": "2026-12-13T12:39:36"
+}

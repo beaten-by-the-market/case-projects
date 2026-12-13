@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261126000354",
+ "corp_code": "00141149",
+ "corp_name": "영진약품",
+ "stock_code": "003520",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261126",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000354",
+ "agm_kind": "임시",
+ "has_charter_amend": true,
+ "detect": "code",
+ "n_sections": 1,
+ "section_chars": 889,
+ "charter_amend_txt": "data/agm/003520_영진약품/20261126_20261126000354/정관의변경.txt",
+ "main_xml": "20261126000354.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261126000354.xml",
+   "bytes": 81899,
+   "sha256": "bbb17f39b8ba8e716b5c9e52ee97a7462ceeb32b104301c0341825eaa271ad4e"
+  }
+ ],
+ "folder": "data/agm/003520_영진약품/20261126_20261126000354",
+ "fetched_at": "2026-12-13T12:39:28"
+}

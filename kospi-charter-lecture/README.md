@@ -16,7 +16,7 @@
 
 | 폴더 | 내용 |
 |---|---|
-| `lecture/` | 강의 안내 · 단계별 보기(html)와 그것을 만드는 스크립트 · 시연 세트 14사(`lecture_set.csv`) · 세트 지우기(`reset_set.py`) · 결과 확인(`check_set.py`) · 세트를 뺀 대시보드 사본(`site_reset/`, 만드는 스크립트 `make_reset_site.py`) |
+| `lecture/` | 강의 안내 · 단계별 보기(html)와 그것을 만드는 스크립트 · 시연 세트 14사(`lecture_set.csv`) · 세트 지우기(`reset_set.py`) · 결과 확인(`check_set.py`) · 웹에서 여는 대시보드 사본(`site_reset/` 세트를 뺀 것 · `site_part1/` 1부 결과 · `site_part2/` 2부 결과, 만드는 스크립트 `make_site_copy.py`) |
 | `part1/` · `part2/` | 단계를 묶은 실행 스크립트. 서브에이전트(Claude) 차례에서 멈춘다 — `a` → 서브에이전트 → `b` → 서브에이전트 → `c` |
 | `run_logs/part1` · `part2` | 예행 때의 실행 기록 |
 | `seed/2026-11-16/` | 기준일 11/16 에 받아 둔 OpenDART 공시 목록 응답 · KIND 상장회사 목록(7MB, 공개 데이터). 원본은 깃허브에 넣지 않는 캐시라, 이것이 없으면 다른 PC 에서 1부 목록이 원본과 달라진다(아래 3) |

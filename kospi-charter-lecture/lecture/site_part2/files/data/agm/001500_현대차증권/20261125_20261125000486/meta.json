@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261125000486",
+ "corp_code": "00137997",
+ "corp_name": "현대차증권",
+ "stock_code": "001500",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261125",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000486",
+ "agm_kind": "임시",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261125000486.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261125000486.xml",
+   "bytes": 70330,
+   "sha256": "d76ccf3168a1c64f151af6bc443d1c391482465ad142ba85d76149d25460bccd"
+  }
+ ],
+ "folder": "data/agm/001500_현대차증권/20261125_20261125000486",
+ "fetched_at": "2026-12-13T12:39:27"
+}

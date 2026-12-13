@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261118000109",
+ "corp_code": "00113410",
+ "corp_name": "CJ대한통운",
+ "stock_code": "000120",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261118",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118000109",
+ "agm_kind": "임시",
+ "has_charter_amend": true,
+ "detect": "code",
+ "n_sections": 1,
+ "section_chars": 750,
+ "charter_amend_txt": "data/agm/000120_CJ대한통운/20261118_20261118000109/정관의변경.txt",
+ "main_xml": "20261118000109.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261118000109.xml",
+   "bytes": 94606,
+   "sha256": "46163eb87a2a20c11ec978ee11c518b565c5d17931660f0891d3fa532bc6c70e"
+  }
+ ],
+ "folder": "data/agm/000120_CJ대한통운/20261118_20261118000109",
+ "fetched_at": "2026-12-13T12:39:23"
+}

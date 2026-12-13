@@ -13,6 +13,7 @@ run 20_s09e scripts/s09e_agm_result_kind.py
 run 21_s09c scripts/s09c_dividend_build.py
 run 21_s09c_absent scripts/s09c_dividend_build.py --sfx absent
 run 21_s09g scripts/s09g_dividend_evidence.py
+run 21_s08 scripts/s08_site.py
 run 21_s10 scripts/s10_dividend_site.py
 run 22_compare scripts/s09n_carry_over.py compare --prev 2026-11-16
 echo DONE

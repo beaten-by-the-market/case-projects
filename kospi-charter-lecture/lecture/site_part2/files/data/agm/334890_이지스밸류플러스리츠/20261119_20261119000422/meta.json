@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261119000422",
+ "corp_code": "01394377",
+ "corp_name": "이지스밸류플러스리츠",
+ "stock_code": "334890",
+ "report_nm": "[기재정정]주주총회소집공고",
+ "rcept_dt": "20261119",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119000422",
+ "agm_kind": "정기",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261119000422.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261119000422.xml",
+   "bytes": 177927,
+   "sha256": "768b390afdb1ed0f7627b69028afe8b59672df46ac3f8b6aa985e2bed453445b"
+  }
+ ],
+ "folder": "data/agm/334890_이지스밸류플러스리츠/20261119_20261119000422",
+ "fetched_at": "2026-12-13T12:39:24"
+}

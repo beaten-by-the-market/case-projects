@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261119000059",
+ "corp_code": "00753643",
+ "corp_name": "주성코퍼레이션",
+ "stock_code": "109070",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261119",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119000059",
+ "agm_kind": "임시",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261119000059.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261119000059.xml",
+   "bytes": 74432,
+   "sha256": "ce0cfa483a7c63370c75a3a0f2ed58447a1eb0799749df67180ae233d59ed51e"
+  }
+ ],
+ "folder": "data/agm/109070_주성코퍼레이션/20261119_20261119000059",
+ "fetched_at": "2026-12-13T12:39:23"
+}

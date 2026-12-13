@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261204000458",
+ "corp_code": "00127158",
+ "corp_name": "씨아이테크",
+ "stock_code": "004920",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261204",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000458",
+ "agm_kind": "임시",
+ "has_charter_amend": true,
+ "detect": "code",
+ "n_sections": 1,
+ "section_chars": 200,
+ "charter_amend_txt": "data/agm/004920_씨아이테크/20261204_20261204000458/정관의변경.txt",
+ "main_xml": "20261204000458.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261204000458.xml",
+   "bytes": 57644,
+   "sha256": "0e63bd4012e16d5babe21e05932f6032fb78080fd8a784b9ee4ba40159cd988f"
+  }
+ ],
+ "folder": "data/agm/004920_씨아이테크/20261204_20261204000458",
+ "fetched_at": "2026-12-13T12:39:31"
+}

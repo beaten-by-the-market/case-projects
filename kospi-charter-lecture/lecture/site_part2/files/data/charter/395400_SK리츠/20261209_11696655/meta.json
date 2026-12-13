@@ -1,0 +1,24 @@
+{
+ "corp_code": "01535150",
+ "corp_name": "SK리츠",
+ "stock_code": "395400",
+ "att_title": "2026.12.09 정관",
+ "att_date": "20261209",
+ "rcpNo": "20261209000476",
+ "dcmNo": "11696655",
+ "att_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000476&dcmNo=11696655",
+ "viewer_urls": [
+  "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261209000476&dcmNo=11696655&eleId=1&offset=606&length=31372&dtd=dart4.xsd"
+ ],
+ "n_nodes": 1,
+ "content_type": "text",
+ "text_chars": 17459,
+ "n_images": 0,
+ "n_image_errors": 0,
+ "images": [],
+ "folder": "data/charter/395400_SK리츠/20261209_11696655",
+ "fetched_at": "2026-12-13T12:38:44",
+ "used_by_rcept_no": [
+  "20261209000476"
+ ]
+}

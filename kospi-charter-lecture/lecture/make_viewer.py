@@ -251,11 +251,11 @@ def part1() -> tuple[str, list[tuple[str, str]]]:
               table(sset, ["순서", "구분", "회사", "종목코드", "정관 형태", "첨부 정관 태그", "지금 태그", "보여 줄 것"]),
               "엑셀", wide=True),
          card("대시보드로 보기: 세트를 뺀 상태와 다 받은 뒤", None, None,
-              '<p class="dash"><a class="open" href="site_reset/index.html" target="_blank" rel="noopener">세트를 뺀 대시보드</a>'
-              '<a class="open" href="../../kospi-charter/site/index.html" target="_blank" rel="noopener">원래 대시보드 (다 받은 뒤)</a></p>'
-              "<p>두 화면에서 같은 회사를 검색해 본다. 예: <b>현대모비스</b>는 세트를 뺀 대시보드에서는 '조회 결과가 없습니다', 원래 대시보드에서는 정관no 와 근거 조문이 나온다.</p>",
-              "", "세트를 뺀 대시보드는 표에서 14사 행만 뺀 사본이다(<code>lecture/make_reset_site.py</code>). 맨 위 요약 숫자는 다시 세지 않았다. "
-              "1부를 다 돌리면 사본의 대시보드(<code>site/</code>)가 원래 대시보드와 같아진다.")])
+              '<p class="dash"><a class="open" href="site_reset/index.html" target="_blank" rel="noopener">세트를 뺀 대시보드</a><a class="open" href="site_part1/index.html" target="_blank" rel="noopener">1부 결과 대시보드 (다 받은 뒤)</a></p>'
+              "<p>두 화면에서 같은 회사를 검색해 본다. 예: <b>현대모비스</b>는 세트를 뺀 대시보드에서는 '조회 결과가 없습니다', 1부 결과 대시보드에서는 정관no 와 근거 조문이 나온다.</p>",
+              "", "둘 다 1부 강의 사본의 대시보드(<code>site/</code>)를 <code>lecture/make_site_copy.py</code> 로 복사한 것이다. "
+              "세트를 뺀 쪽은 표에서 14사 행만 뺐고 맨 위 요약 숫자는 다시 세지 않았다. "
+              '원본 프로젝트의 대시보드: <a href="../../kospi-charter/site/index.html" target="_blank" rel="noopener">원래 대시보드</a>.')])
 
     # 1-2
     kakao = by["카카오"]
@@ -385,7 +385,10 @@ def part1() -> tuple[str, list[tuple[str, str]]]:
              table([r for r in cd if r["stock_code"] in codes], ["corp_name", "tag", "tag_current", "basis_kind", "basis_article", "confidence"],
                    ["회사", "첨부 정관", "지금", "근거 종류", "근거 조문", "확신도"], mark=lambda r: r["tag"] != r["tag_current"]),
              "엑셀", "칠한 행 = 첨부 정관 태그와 지금 태그가 다른 회사(주총 안건 · 전년도 정관으로 바뀜)", wide=True),
-        card("웹페이지", R / "site" / "index.html", R, "<p>'배당기준일' 탭 → 회사 검색 → 근거 문구 · 근거 그림 · DART/KIND 링크</p>", "크롬 (사본 폴더에서 <code>python -m http.server</code> → localhost:8000/site/)"),
+        card("웹페이지 (대시보드)", R / "site" / "index.html", R,
+             '<p class="dash"><a class="open" href="site_part1/index.html" target="_blank" rel="noopener">1부 결과 대시보드 열기</a></p>' + "<p>'배당기준일' 탭 → 회사 검색 → 근거 문구 · 근거 그림 · DART/KIND 링크. 14사가 다시 들어와 있다.</p>",
+             "크롬 (사본 폴더에서 <code>python -m http.server</code> → localhost:8000/site/)",
+             "위 링크는 1부를 다 돌린 사본의 대시보드를 강의 자료로 복사해 둔 것(웹에서도 열린다). '파일 열기'는 이 PC 의 사본을 연다."),
     ]
     add("p1-7a", "1-6+", "태그 달기와 웹페이지 (짧게)",
         "배당 조항을 발췌 → 서브에이전트가 태그 판별 → 주총 안건 · 가결을 반영해 '지금 태그' → 웹페이지.",
@@ -550,7 +553,11 @@ def part2() -> tuple[str, list[tuple[str, str]]]:
     cols = [c for c in ("stock_code", "corp_name", "table", "change", "tag_before", "tag_after", "reason") if yoy and c in yoy[0]]
     cards = [card(f"작년 대비: dividend_yoy.csv ({', '.join(f'{k} {v:,}' for k, v in cnt.items())})", R / "data/final/dividend_yoy.csv", R,
                   table(other, cols), "엑셀", "판정이 바뀐 회사 0 · 빠진 회사 1(상장폐지)", wide=True),
-             card("작년 판 보관본", PV.parent, R, listing(PV.parent), "탐색기", "<code>s09n archive</code> 가 만든다. 작년 결과 표 · 중간 파일 · 웹페이지 데이터")]
+             card("작년 판 보관본", PV.parent, R, listing(PV.parent), "탐색기", "<code>s09n archive</code> 가 만든다. 작년 결과 표 · 중간 파일 · 웹페이지 데이터"),
+             card("웹페이지 (대시보드): 1부 결과와 2부 결과", R / "site" / "index.html", R,
+                  '<p class="dash"><a class="open" href="site_part1/index.html" target="_blank" rel="noopener">1부 결과 (11/16 기준)</a><a class="open" href="site_part2/index.html" target="_blank" rel="noopener">2부 결과 (12/12 기준)</a></p>' +
+                  "<p>두 화면을 나란히 연다. 예: <b>신한알파리츠</b>는 2부에서 새 사업보고서(2026.11.27)로 근거가 바뀌고, <b>CJ대한통운</b>은 11/18 임시주총 공고가 소집공고 표에 새로 들어온다.</p>",
+                  "크롬", "2부 사본의 대시보드(<code>site/</code>)는 <code>run_p2c.sh</code> 의 s10 이 12/12 기준으로 다시 만든다. 위 링크는 그것을 강의 자료로 복사해 둔 것이다.")]
     add("p2-5", "2-5", "작년과 비교",
         "세 표를 종목코드로 합쳐 작년 '지금 태그'와 올해 '지금 태그'를 견준다: 같음 · 바뀜 · 새로 들어옴 · 빠짐.",
         code("s09c") + " → " + code("s10") + " → " + code("s09n compare --prev 2026-11-16"), cards)

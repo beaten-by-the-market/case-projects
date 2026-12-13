@@ -1,0 +1,26 @@
+{
+ "rcept_no": "20261211000262",
+ "corp_code": "01204056",
+ "corp_name": "하이브",
+ "stock_code": "352820",
+ "report_nm": "주주총회소집공고",
+ "rcept_dt": "20261211",
+ "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000262",
+ "agm_kind": "임시",
+ "has_charter_amend": false,
+ "detect": "",
+ "n_sections": 0,
+ "section_chars": 0,
+ "charter_amend_txt": null,
+ "main_xml": "20261211000262.xml",
+ "encoding": "utf-8",
+ "files": [
+  {
+   "name": "20261211000262.xml",
+   "bytes": 131897,
+   "sha256": "5e53daa891d7a8c09478197d43e0106d1b3022a78740a47b33a449f195ceb72e"
+  }
+ ],
+ "folder": "data/agm/352820_하이브/20261211_20261211000262",
+ "fetched_at": "2026-12-13T12:39:37"
+}
