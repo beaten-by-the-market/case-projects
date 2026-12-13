@@ -169,8 +169,8 @@ def card(title: str, path: Path | None, root: Path | None, body: str, how: str =
 def step(sid: str, num: str, title: str, does: str, runs: str, cards: list[str], tip: str = "") -> str:
     tp = f'<p class="tip">{tip}</p>' if tip else ""
     return (f'<section id="{sid}"><h3><span class="num">{num}</span>{title}</h3>'
-            f'<div class="does"><b>하는 일</b> {does}</div>'
-            f'<div class="runs"><b>돌리는 것</b> {runs}</div>{tp}'
+            f'<div class="does"><b>하는 일</b><span>{does}</span></div>'
+            f'<div class="runs"><b>돌리는 것</b><span>{runs}</span></div>{tp}'
             f'<div class="cards">{"".join(cards)}</div></section>')
 
 
@@ -188,7 +188,7 @@ def part0() -> tuple[str, list]:
              "<b>첨부 정관 태그</b>(4)는 사업보고서에 붙은 정관 그대로의 판정, <b>지금 태그</b>(7)는 그 뒤 주총에서 바뀐 것까지 반영한 판정이다."),
     ]
     sec = (f'<section id="p0"><h3><span class="num">0</span>어떤 데이터를 어디서 받아, 어느 단계에서 어떻게 쓰나</h3>'
-           f'<div class="does"><b>하는 일</b> 1부 · 2부의 모든 단계를 한 장에. 원천 넷(OpenDART API · DART 공시 화면 · KIND · Claude)에서 받은 데이터가 일곱 단계를 거쳐 웹페이지의 지금 태그가 된다.</div>'
+           f'<div class="does"><b>하는 일</b><span>1부 · 2부의 모든 단계를 한 장에. 원천 넷(OpenDART API · DART 공시 화면 · KIND · Claude)에서 받은 데이터가 일곱 단계를 거쳐 웹페이지의 지금 태그가 된다.</span></div>'
            f'<div class="cards">{"".join(cards)}</div></section>')
     return '<div class="part"><h2>0. 한눈에</h2><p>강의를 시작하며: 무엇을 어디서 받아 어디에 쓰는지 먼저 본다.</p></div>' + sec, []
 
