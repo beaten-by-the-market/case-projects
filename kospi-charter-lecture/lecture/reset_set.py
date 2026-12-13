@@ -11,7 +11,8 @@
     2. DART 화면 캐시         data/raw/dart_main/{접수번호}.html · dart_att/{rcpNo}_{dcmNo}.html → 실제로 DART 에 다시 접속해 받는 모습을 보인다
        + s03_main.json 의 그 접수번호 기록 — s03 은 작년과 같은 보고서면 이 기록을 쓰고 받지 않는다(2026-12-13 부터)
     3. 전사 결과              s04d_pages.json · data/raw/llm_ocr*/results.jsonl 의 그 정관 쪽 → s04d pack 이 '전사할 쪽'으로 다시 묶는다
-    4. 태그 판별 결과         s09b_results*.jsonl 의 그 회사 줄 · s09b_agent*/out/{코드}.json → s09b pack 이 다시 판별 대상으로 잡는다
+       + 서브에이전트가 쓴 그 쪽 전사(s04d_agent · absent/ocr_agent 의 out/) — 남기면 다시 돌릴 때 전사 없이 옛 글이 들어간다(2026-12-14)
+    4. 태그 판별 결과         s09b_results*.jsonl 의 그 회사 줄 · s09b_agent*/out/{코드}.json · s09f_agent_kospi/out/{코드}.json → 다시 판별
     5. 앞선 소집공고 표시     s09i_targets · s09j_targets 의 그 회사 공고에 붙은 no_section · txt · error → fetch 가 원문(캐시)을 다시 읽는다
        (남기면 '절 없음'으로 표시된 뒤 대체 규칙으로 읽힌 공고(조비)가 다시 생기지 않는다 — 2026-12-13 단계별 보기를 만들다 찾음)
   재검토 기록(s09_review*)은 두므로 s09c 를 돌리면 원래 판정이 그대로 되돌아와야 한다(회귀 확인).
@@ -115,6 +116,15 @@ def main() -> int:
         print(f"   {pf_s}: {len(gone)}쪽 · {rf_s}: {n_res}줄")
         if gone:
             page_jobs.append((pf, rf, pages, gone, res))
+    stale_pages = []
+    for ad in ("data/interim/s04d_agent", "data/interim/absent/ocr_agent"):
+        pk = root / ad / "packets.json"
+        if pk.exists():
+            for items in json.loads(pk.read_text(encoding="utf-8")).get("packets", {}).values():
+                for it in items:
+                    if any(f"/{c}_" in it.get("folder", "") for c in codes):  # 회사 코드로 (폴더가 이미 지워졌어도)
+                        stale_pages += [f for f in (root / ad / "out" / f"{it['id']}.txt", root / ad / "out" / f"{it['id']}.err.txt") if f.exists()]
+    print(f"   서브에이전트가 쓴 그 쪽 전사: {len(stale_pages)}개")
 
     # 4 · 판별 결과
     print("\n4) 태그 판별 결과")
@@ -129,9 +139,8 @@ def main() -> int:
         if len(keep) != len(recs):
             res_jobs.append((p, keep))
     # 서브에이전트 출력에 남은 옛 판별 — 남겨 두면 ingest 가 새로 판별하지 않고 옛 결과를 그대로 넣는다(2026-12-12 강의 예행에서 찾음)
-    stale = [f for d in ("data/interim/s09b_agent", "data/interim/s09b_agent_absent")
-             for c in sorted(codes) for f in sorted((root / d / "out").glob(f"{c}.*json"))] \
-        if any((root / d / "out").exists() for d in ("data/interim/s09b_agent", "data/interim/s09b_agent_absent")) else []
+    agent_dirs = ("data/interim/s09b_agent", "data/interim/s09b_agent_absent", "data/interim/s09f_agent_kospi")
+    stale = [f for d in agent_dirs if (root / d / "out").exists() for c in sorted(codes) for f in sorted((root / d / "out").glob(f"{c}.*json"))]
     print(f"   서브에이전트 출력에 남은 옛 판별: {len(stale)}개 {[f.name for f in stale]}")
 
     # 5 · 앞선 소집공고 표시
@@ -166,7 +175,7 @@ def main() -> int:
             save(rf); write_jsonl(rf, [x for x in res if x.get("custom_id") not in gone])
     for p, keep in res_jobs:
         save(p); write_jsonl(p, keep)
-    for f in stale:
+    for f in stale + stale_pages:
         save(f); f.unlink()
     for tf, ts in tg_jobs:
         save(tf)

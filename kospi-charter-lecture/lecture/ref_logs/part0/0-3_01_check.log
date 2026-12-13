@@ -1,0 +1,19 @@
+새 컴퓨터 준비 확인
+  ○ 파이썬 3.13.7 — 3.11 이상
+  ○ 운영체제 Windows — 보조 글자 인식(s04c PDF 스캔 쪽 · s09g 근거 그림 위치 · s09k)이 Windows 기능
+  ○ DART 인증키 11개 — .env
+  ○ 패키지 requests
+  ○ 패키지 pandas
+  ○ 패키지 beautifulsoup4
+  ○ 패키지 lxml
+  ○ 패키지 openpyxl
+  ○ 패키지 pillow
+  ○ 패키지 krx-kind-data-api
+  ○ 패키지 opencv-python-headless
+  ○ 패키지 numpy
+  ○ 패키지 winocr
+  ○ 패키지 pymupdf
+  ○ Windows 한국어 OCR — 설정 → 시간 및 언어 → 언어 및 지역 → 한국어 언어팩(광학 문자 인식 포함)
+  ○ 전사 결과 3개 — 인수인계 zip 을 unpack — 다음 해 전사 이어받기에 꼭 필요
+  ○ 정관 이미지 9,348장 — 없어도 다음 해 작업은 된다(참고용)
+준비 끝
