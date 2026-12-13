@@ -53,7 +53,7 @@ STEPS: list[dict] = [
     # 0 · 준비
     dict(id="0-1", part=0, title="준비: 실습 자료 받기 · 사본 세우기", kind="setup",
          say="https://github.com/beaten-by-the-market/case-projects/tree/kospi-charter/kospi-charter-lecture 의 README 에 있는 '다른 PC 에서 준비하기'대로 이 폴더에 준비해 줘. Git · Python 이 없으면 먼저 설치해 줘. 인수인계 zip 은 (zip 위치)에 있어. 키는 내가 .env 에 직접 넣을게.",
-         does="Claude 가 README 를 읽고 Git · Python 설치(없을 때) → 실습 자료 받기 → 1부 사본 만들기 → 패키지 설치 → zip 풀기 → 11/16 목록 넣기까지 한다. 끝나면 Claude 앱에서 <code>case-projects\\kospi-charter-lecture</code> 폴더를 다시 연다.",
+         does="Claude 가 README 를 읽고 Git · Python 설치(없을 때) → 실습 자료 받기 → 1부 사본 만들기 → 패키지 설치 → zip 풀기 → 11/16 목록 넣기까지 한다. 끝나면 Claude 앱에서 <code>case-projects\\kospi-charter-lecture</code> 폴더를 다시 열고 \"단계별 보기 열어 줘\" → 내 PC 판에서 0-2 부터.",
          cmds=[C("ready", "!ready")]),
     dict(id="0-2", part=0, title="키 넣기 (사람이 직접)", kind="person",
          does="Claude 가 <code>.env</code> 파일을 메모장으로 열어 준다. <b>사람이</b> <code>DART_API_KEY=</code> 뒤에 OpenDART 인증키를 붙여 넣고 저장한다. 키는 대화창에 붙여 넣지 않는다.",
@@ -456,7 +456,7 @@ def show_agents(s: dict, ag: list[dict]) -> None:
 # ── 단계 하나 ──────────────────────────────────────────────────────────────────
 def viewer() -> None:
     r = subprocess.run([sys.executable, "-X", "utf8", str(HERE / "make_viewer.py"), "--mine"], capture_output=True, text=True, encoding="utf-8")
-    print("\n단계별 보기를 내 결과로 다시 만들었다 → lecture/단계별보기_내PC.html (열려 있으면 새로고침)" if r.returncode == 0
+    print("\n단계별 보기를 내 결과로 다시 만들었다 → lecture/단계별보기_내PC.html (열어 두었으면 몇 초 안에 스스로 바뀐다)" if r.returncode == 0
           else "\n(단계별 보기를 다시 만들지 못했다: " + (r.stderr.strip().splitlines() or ["?"])[-1] + ")")
 
 
@@ -531,7 +531,7 @@ def open_mine() -> int:
         viewer()
     import webbrowser
     webbrowser.open(f.resolve().as_uri())
-    print(f"브라우저로 열었다: lecture/{f.name} — 단계가 끝날 때마다 새로고침한다")
+    print(f"브라우저로 열었다: lecture/{f.name} — 단계가 끝나면 몇 초 안에 스스로 새로고침된다")
     return 0
 
 
