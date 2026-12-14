@@ -474,6 +474,7 @@ def do_step(sid: str, finish: bool, redo: bool, force: bool) -> int:
         print(f"이미 한 단계다 ({st[sid]['at']}). 다시 하려면 --redo")
         return 0
     print(f"■ {sid} {s['title']}")
+    print("하는 일: " + re.sub(r"<[^>]+>", "", s["does"]).replace("\\\\", "\\"))
     if finish:
         if s["kind"] != "agent" or st.get(sid, {}).get("status") != "agents":
             print("× 서브에이전트 차례인 단계가 아니다 — 먼저 단계를 시작한다")

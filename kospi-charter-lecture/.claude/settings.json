@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -X utf8 lecture/step.py *)",
+      "PowerShell(python -X utf8 lecture/step.py *)",
+      "Edit(/work/**)"
+    ]
+  }
+}
