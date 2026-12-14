@@ -34,6 +34,7 @@ LOGS = REPO / "run_logs" / "steps"
 STATE = LOGS / "state.json"
 REF = HERE / "ref_logs"
 AS_OF2 = "2026-12-12"
+ZIP_URL = "https://drive.google.com/file/d/1z_emv-B8XQLAH56qw53FuQ2hITYIYMmk/view?usp=sharing"  # 인수인계 zip (2026-11-16 판, Google Drive)
 PREV = "2026-11-16"
 
 
@@ -53,7 +54,9 @@ STEPS: list[dict] = [
     # 0 · 준비
     dict(id="0-1", part=0, title="준비: 실습 자료 받기 · 사본 세우기", kind="setup",
          say="https://github.com/beaten-by-the-market/case-projects/tree/main/kospi-charter-lecture 의 README 에 있는 '다른 PC 에서 준비하기'대로 이 폴더에 준비해 줘. Git · Python 이 없으면 먼저 설치해 줘. 인수인계 zip 은 (zip 위치)에 있어. 키는 내가 .env 에 직접 넣을게.",
-         does="Claude 가 README 를 읽고 Git · Python 설치(없을 때) → 실습 자료 받기 → 1부 사본 만들기 → 패키지 설치 → zip 풀기 → 11/16 목록 넣기까지 한다. 끝나면 Claude 앱에서 <code>case-projects\\kospi-charter-lecture</code> 폴더를 다시 열고 \"단계별 보기 열어 줘\" → 내 PC 판에서 0-2 부터.",
+         does=f"먼저 인수인계 zip 을 <a href=\"{ZIP_URL}\" target=\"_blank\" rel=\"noopener\">Google Drive 에서 내려받는다</a>(약 1.9GB, 풀지 않는다). "
+              "파란 상자 문장의 '(zip 위치)'를 내려받은 파일 위치로 바꾼다(예: '다운로드 폴더의 kospi-charter-handover-2026-11-16.zip'). "
+              "Claude 가 README 를 읽고 Git · Python 설치(없을 때) → 실습 자료 받기 → 1부 사본 만들기 → 패키지 설치 → zip 풀기 → 11/16 목록 넣기까지 한다. 끝나면 Claude 앱에서 <code>case-projects\\kospi-charter-lecture</code> 폴더를 다시 열고 \"단계별 보기 열어 줘\" → 내 PC 판에서 0-2 부터.",
          cmds=[C("ready", "!ready")]),
     dict(id="0-2", part=0, title="키 넣기 (사람이 직접)", kind="person",
          does="Claude 가 <code>.env</code> 파일을 메모장으로 열어 준다. <b>사람이</b> <code>DART_API_KEY=</code> 뒤에 OpenDART 인증키를 붙여 넣고 저장한다. 키는 대화창에 붙여 넣지 않는다.",

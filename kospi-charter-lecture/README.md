@@ -24,7 +24,7 @@
 |---|---|
 | Claude 데스크톱 앱 | https://claude.ai/download 에서 받아 설치하고, 유료 Claude 계정(Pro · Max 또는 회사 계정)으로 로그인합니다. **직접 설치하는 프로그램은 이것 하나**입니다. Git · Python 은 Claude 가 설치합니다 |
 | DART 인증키 | [OpenDART](https://opendart.fss.or.kr) 회원가입 → '인증키 신청'. 본인 명의로, 강의 전날 미리 받아 둡니다 |
-| 인수인계 zip | 실습 진행자에게 받아 PC 에 둡니다(약 2GB, 풀지 않습니다) |
+| 인수인계 zip | [Google Drive 에서 내려받아](https://drive.google.com/file/d/1z_emv-B8XQLAH56qw53FuQ2hITYIYMmk/view?usp=sharing) PC 에 둡니다(약 1.9GB, 풀지 않습니다). '바이러스 검사를 할 수 없습니다'가 나오면 '무시하고 다운로드' |
 | 빈 폴더 | `C:\실습` 처럼 **C 드라이브 바로 아래, 이름에 띄어쓰기 없는 폴더**를 만듭니다. 바탕화면 · 문서는 OneDrive 로 동기화되는 PC 가 있어(파일 10만 개 · 약 8GB) 피합니다. 디스크는 약 8GB 가 필요합니다 |
 | 키 넣기 | Claude 가 `.env` 파일을 메모장으로 열어 주면 `DART_API_KEY=` 뒤에 키를 붙여 넣고 저장합니다. **키는 대화창에 붙여 넣지 않습니다** |
 | 허용 · 설치 창 | Claude 가 명령을 돌려도 되는지 물으면 읽어 보고 허용합니다. Git 을 설치할 때 Windows 가 '이 앱이 디바이스를 변경하도록 허용하시겠어요?'라고 물으면 '예' |
@@ -64,7 +64,7 @@
 | 무엇 | 어디서 |
 |---|---|
 | 강의 자료 · 원본 프로젝트 | 공개 레포 [`beaten-by-the-market/case-projects`](https://github.com/beaten-by-the-market/case-projects) 의 `main` 브랜치. 이 폴더(`kospi-charter-lecture`)와 원본(`kospi-charter`)이 나란히 있습니다(아래 1) |
-| **인수인계 zip** `kospi-charter-handover-2026-11-16.zip` (약 2GB) | **실습 진행자에게 따로 받습니다.** 정관 그림 · 소집공고 원문 · 전사 결과처럼 깃허브에 올리지 않는 파일입니다 |
+| **인수인계 zip** `kospi-charter-handover-2026-11-16.zip` (약 1.9GB) | **[Google Drive 에서 받습니다](https://drive.google.com/file/d/1z_emv-B8XQLAH56qw53FuQ2hITYIYMmk/view?usp=sharing).** 정관 그림 · 소집공고 원문 · 전사 결과처럼 깃허브에 올리지 않는 파일입니다 |
 | DART 인증키 | [OpenDART](https://opendart.fss.or.kr) 에서 각자 신청합니다(빌려 쓰지 않습니다) |
 | Windows · Claude 데스크톱 앱(유료 Claude 계정) | 사람이 직접 설치합니다(위 '처음 쓰는 분') |
 | Git for Windows · Python 3.11 이상 | 없으면 Claude 가 설치합니다(아래 0) |

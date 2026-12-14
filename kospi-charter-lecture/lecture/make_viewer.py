@@ -33,6 +33,7 @@ VER_JS = HERE / "단계별보기_내PC.js"  # 내 PC 판의 판 번호 — 열�
 LOGDIR = ST.LOGS if MINE else ST.REF  # 단계마다 명령 기록 (run_logs/steps · lecture/ref_logs)
 STATE = ST.load_state() if MINE else (json.loads((ST.REF / "state.json").read_text(encoding="utf-8")) if (ST.REF / "state.json").exists() else {})
 PAGES = "https://beaten-by-the-market.github.io/case-projects/kospi-charter-lecture/lecture/단계별보기.html"
+ZIP_URL = ST.ZIP_URL  # 인수인계 zip (Google Drive)
 E = html.escape
 
 
@@ -811,7 +812,10 @@ def main() -> None:
                  f'단계가 끝나면 <b>이 페이지가 몇 초 안에 스스로 새로고침된다</b>(보던 자리 그대로). 먼저 돌려 본 결과: <a href="{PAGES}" target="_blank" rel="noopener">웹 판</a>.</p>')
     else:
         intro = ('<div class="start"><b>이 페이지는 이렇게 씁니다</b><ol>'
-                 "<li><b>맨 처음 한 번:</b> 아래 0-1 의 파란 상자 문장을 복사해 Claude 앱에 붙여 넣으세요. Claude 가 실습 자료를 내 PC 에 받아 줍니다.</li>"
+                 f"<li><b>맨 처음 한 번:</b> 먼저 인수인계 zip 을 <a href=\"{ZIP_URL}\" target=\"_blank\" rel=\"noopener\">Google Drive 에서 내려받으세요</a>"
+                 "(약 1.9GB, 압축은 풀지 않습니다. '바이러스 검사를 할 수 없습니다'가 나오면 '무시하고 다운로드'). "
+                 "그다음 아래 0-1 의 파란 상자 문장을 복사해 Claude 앱에 붙여 넣고, 문장 속 '(zip 위치)'를 내려받은 파일 위치로 바꾸세요. "
+                 "Claude 가 실습 자료를 내 PC 에 받아 줍니다.</li>"
                  "<li><b>준비가 끝나면:</b> Claude 앱 Code 탭에서 폴더를 <code>C:\\실습\\case-projects\\kospi-charter-lecture</code> 로 바꾸고 "
                  "<b>\"단계별 보기 열어 줘\"</b>라고 입력하세요. 이 페이지와 똑같이 생긴 <b>내 PC 판</b>이 열리고, 거기에는 <b>내가 돌린 결과</b>가 나옵니다.</li>"
                  "<li><b>0-2 부터는 내 PC 판을 보며</b> 파란 상자 문장을 하나씩 입력합니다.</li></ol>"
