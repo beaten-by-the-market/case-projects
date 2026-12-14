@@ -87,7 +87,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 <div>
 <h3>기존 담당자에게 받는 것</h3>
 <ul>
-<li><b>인수인계 zip</b> (<code>kospi-charter-handover-2026-11-16.zip</code>, 약 2GB). 깃허브에 올리지 않는 파일입니다. 그림(스캔) 정관 이미지, 주주총회 소집공고 원문, 그림 정관을 글자로 옮긴 결과가 들어 있습니다. 글자로 옮긴 결과는 내년에 꼭 있어야 합니다.</li>
+<li><b>인수인계 zip</b> (<code>kospi-charter-handover-2026-11-16.zip</code>, 약 2GB). 깃허브에 올리지 않는 파일입니다. 그림(스캔) 정관 이미지, 주주총회 소집공고 원문, 그림 정관을 글자로 옮긴 결과가 들어 있습니다. 글자로 옮긴 결과는 내년에 꼭 있어야 합니다.<br>2026-11-16 판은 여기서 받습니다: <a href="https://drive.google.com/file/d/1z_emv-B8XQLAH56qw53FuQ2hITYIYMmk/view?usp=sharing">Google Drive에서 받기</a> (약 1.9GB). 파일이 커서 '바이러스 검사를 할 수 없습니다'가 나오면 '무시하고 다운로드'를 누릅니다.</li>
 </ul>
 </div>
 <div>
@@ -123,6 +123,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 <p class="note" id="copied" aria-live="polite"></p></div></li>
 <li><div><h3>중간에 묻는 것에 답합니다</h3><p>작업은 여러 번에 나눠 진행됩니다. DART 공시 사이트에서 문서를 천천히 받아야 해서 받는 데만 시간이 꽤 걸립니다. Claude가 확인을 구하면 답하고, 다음 단계로 넘어가라고 말하면 됩니다.</p></div></li>
 <li><div><h3>결과를 보고 세 가지를 정합니다</h3><p>맨 아래 「마지막에 정할 세 가지」를 보세요. 정한 뒤 "올려 줘"라고 말해야 웹페이지에 반영됩니다.</p></div></li>
+<li><div><h3>다음 담당자에게 넘길 zip을 만듭니다</h3><p>결과를 올린 뒤 "다음 담당자용 인수인계 zip 만들어 줘"라고 말합니다. Claude가 올해 결과(글자로 옮긴 정관, 정관 그림, 소집공고 원문)를 zip 하나로 묶습니다. 이 zip을 Google Drive 같은 곳에 올리고, 이 페이지와 <code>docs/01-수집사양.md</code>의 「기존 담당자에게 받는 것」 링크를 새 zip으로 바꿔 달라고 Claude에게 말합니다. <b>이것이 없으면 그다음 해 담당자가 시작하지 못합니다.</b></p></div></li>
 </ol>
 </div></section>
 
@@ -182,6 +183,8 @@ td:first-child{font-weight:600;white-space:nowrap}
 <li><b>DART는 천천히.</b> DART 공시 사이트는 1분에 받을 수 있는 횟수가 정해져 있습니다. 한꺼번에 여러 작업을 돌리지 않도록 Claude가 지킵니다.</li>
 <li><b>DART 인증키</b>가 만료됐으면 OpenDART에서 새로 받아 <code>.env</code>를 고칩니다(「처음 맡을 때 한 번만」의 키 넣기).</li>
 <li><b>결과는 Claude가 확인한 것입니다.</b> 웹페이지의 "재검토"는 사람이 아니라 Claude가 근거 문서로 다시 본 것입니다.</li>
+<li><b>아직 실제 1년 치로는 돌려 보지 않았습니다.</b> 올해 자료로 기준일만 옮겨 시험했습니다. 1년 뒤에는 거의 모든 회사가 새 사업보고서를 내고, 정관을 다시 스캔해 붙인 회사는 Claude가 그림을 새로 옮겨 적어야 합니다. 이 부분은 아직 한 번도 해 보지 않아, 예상보다 오래 걸릴 수 있습니다. 여유를 두고 시작하세요.</li>
+<li><b>허용 창.</b> Claude가 명령을 돌리거나 결과 파일을 쓸 때 허용을 물을 수 있습니다. 자주 쓰는 작업은 묻지 않게 설정해 두었지만, 그래도 창이 뜨면 내용을 읽고 허용하면 됩니다. 파일 편집은 '편집 허용(앞으로 묻지 않기)'을 골라도 됩니다.</li>
 </ul>
 </div></section>
 
@@ -218,7 +221,9 @@ python -X utf8 scripts/s09n_carry_over.py carry --prev 2026-11-16 --apply
 #   s09b pack → 서브에이전트 → ingest · s09i · s09j · s09d · s09e · s09f
 # 3 · 4
 #   s09c · s09h · s09k · s09g · s08 · s10 · s10c · s10d
-python -X utf8 scripts/s09n_carry_over.py compare --prev 2026-11-16</code></pre>
+python -X utf8 scripts/s09n_carry_over.py compare --prev 2026-11-16
+# 5 — 결과를 올린 뒤, 다음 담당자에게 (zip 을 올리고 이 페이지 · docs/01 의 링크를 바꾼다)
+python -X utf8 scripts/s00_handover.py pack --out ../kospi-charter-handover-2027-11-16.zip</code></pre>
 </details>
 </div></section>
 
